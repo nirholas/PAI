@@ -5,7 +5,7 @@ bolted on — it is the reason the project exists. This document describes
 how security updates flow, how to report vulnerabilities, what is in and
 out of scope, and — honestly — where PAI's defenses end.
 
-See also: [PRIVACY.md](PRIVACY.md) · [ETHICS.md](ETHICS.md)
+See also: [PRIVACY.md](docs/src/PRIVACY.md) · [ETHICS.md](ETHICS.md)
 
 ---
 
@@ -94,7 +94,7 @@ pending)*. Brief recap:
 - **Casual anti-virus and EDR on borrowed hardware** — PAI runs entirely
   from RAM / USB and does not touch the internal OS.
 - **Upstream telemetry** — no distro analytics, no model-usage pings,
-  no crash reporters. See [PRIVACY.md](PRIVACY.md).
+  no crash reporters. See [PRIVACY.md](docs/src/PRIVACY.md).
 
 **PAI is NOT designed to defend against:**
 

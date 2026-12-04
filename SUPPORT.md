@@ -6,7 +6,7 @@ Thanks for using PAI. Here's how to get help.
 
 - [README.md](README.md) — project overview and quick start
 - [docs/src/](docs/src/) — full documentation
-- [FAQ.md](docs/src/FAQ.md) — frequently asked questions
+- [FAQ](docs/src/reference/faq.md): frequently asked questions
 - [KNOWN_ISSUES.md](docs/src/KNOWN_ISSUES.md) — known issues and workarounds
 
 ## Questions
