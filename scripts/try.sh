@@ -366,6 +366,17 @@ confirm_qemu_install() {
     esac
 }
 
+# run_installer <command...>: run a package manager. When the script itself is
+# arriving on stdin, give the installer the terminal instead, so that neither
+# it nor a maintainer script it runs can swallow the rest of this script.
+run_installer() {
+    if [[ "$SCRIPT_ON_STDIN" == true ]]; then
+        "$@" < /dev/tty
+    else
+        "$@"
+    fi
+}
+
 install_qemu_linux() {
     if [[ ! -f /etc/os-release ]]; then
         die "Cannot detect Linux distribution. Please install QEMU manually:\n  sudo apt-get install qemu-system-x86 qemu-utils" 1
@@ -404,7 +415,7 @@ install_qemu_linux() {
     echo ""
     confirm_qemu_install
 
-    "${cmd[@]}" || die "QEMU installation failed." 3
+    run_installer "${cmd[@]}" || die "QEMU installation failed." 3
 }
 
 install_qemu_macos() {
@@ -425,7 +436,7 @@ install_qemu_macos() {
     echo ""
     confirm_qemu_install
 
-    "$brew_bin" install qemu || die "QEMU installation failed." 3
+    run_installer "$brew_bin" install qemu || die "QEMU installation failed." 3
 }
 
 if ! command -v "$QEMU_BIN" &>/dev/null; then

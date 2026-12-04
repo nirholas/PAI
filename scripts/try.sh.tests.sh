@@ -110,10 +110,16 @@ fi
 echo "qemu $*" >> "$FAKE_LOG"
 EOF
 
-# "Installing" QEMU means the binary shows up on PATH afterwards.
+# "Installing" QEMU means the binary shows up on PATH afterwards. Package
+# managers and the maintainer scripts they run may read stdin, so the stand-in
+# drains it whenever it is not a terminal. Under `curl ... | bash` that stdin
+# would be the rest of try.sh unless try.sh points the installer elsewhere.
 cat > "$FAKE_BIN/sudo" <<'EOF'
 #!/usr/bin/env bash
 echo "sudo $*" >> "$FAKE_LOG"
+if [[ ! -t 0 ]]; then
+    cat > /dev/null
+fi
 cp "$QEMU_STUB" "$FAKE_BIN/qemu-system-x86_64"
 EOF
 chmod +x "$FAKE_BIN/curl" "$FAKE_BIN/sudo" "$QEMU_STUB"
