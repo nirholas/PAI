@@ -50,7 +50,10 @@ a real USB boot.
 3. Caches the ISO so re-running is instant.
 4. Installs QEMU if missing — asks first, never silently.
 5. Launches QEMU with hardware acceleration, 8 GB RAM, 4 vCPUs.
-6. Forwards `localhost:8080` on your host to Open WebUI inside the VM.
+6. Forwards `localhost:8080` on your host to Open WebUI inside the VM. PAI's
+   firewall denies incoming connections, so the forward only answers after you
+   run `sudo ufw allow 8080/tcp` in a terminal inside the VM. Firefox inside
+   the VM reaches the chat UI without that step.
 7. Cleans up the cached ISO on exit (pass `--keep` to preserve).
 
 ## Flags

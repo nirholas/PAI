@@ -185,6 +185,51 @@ else
     fail "every build hook and /usr/local/bin tool has the executable bit (missing on: $(echo "$NOT_EXECUTABLE" | tr '\n' ' '))"
 fi
 
+# ─── Firewall hook ────────────────────────────────────────────────────────────
+# `ufw --force reset` leaves ENABLED=no in /etc/ufw/ufw.conf, and with that
+# setting ufw.service starts at boot and loads nothing. The hook cannot run
+# `ufw enable` (it would load rules into the build host's kernel), so it has to
+# flip the setting itself. Debian also enables ssh.service as soon as
+# openssh-server is installed, so the hook has to mask it for the README's
+# "no SSH server enabled by default" to hold. Every build tree needs both.
+echo ""
+echo "=== firewall hook: on at boot, SSH off, in every build tree ==="
+
+FIREWALL_HOOKS=(
+    "config/hooks/live/0500-firewall.hook.chroot"
+    "arm64/config/hooks/live/0500-firewall.hook.chroot"
+    "shared/hooks/live/0500-firewall.hook.chroot"
+)
+for hook in "${FIREWALL_HOOKS[@]}"; do
+    code="$(grep -v '^[[:space:]]*#' "$REPO_ROOT/$hook")"
+    if grep -qE "sed -i .*ENABLED=yes.* /etc/ufw/ufw\.conf" <<< "$code"; then
+        pass "$hook sets ENABLED=yes so UFW loads its rules at boot"
+    else
+        fail "$hook sets ENABLED=yes so UFW loads its rules at boot"
+    fi
+    if grep -q "ufw default deny incoming" <<< "$code"; then
+        pass "$hook denies incoming connections by default"
+    else
+        fail "$hook denies incoming connections by default"
+    fi
+    if grep -q "systemctl mask ssh.service" <<< "$code" && grep -q "systemctl mask ssh.socket" <<< "$code"; then
+        pass "$hook masks the SSH server"
+    else
+        fail "$hook masks the SSH server"
+    fi
+    if grep -qE "(^|[[:space:];&|])ufw (--force )?enable" <<< "$code"; then
+        fail "$hook does not run 'ufw enable' against the build host's kernel"
+    else
+        pass "$hook does not run 'ufw enable' against the build host's kernel"
+    fi
+done
+if cmp -s "$REPO_ROOT/${FIREWALL_HOOKS[0]}" "$REPO_ROOT/${FIREWALL_HOOKS[1]}" \
+    && cmp -s "$REPO_ROOT/${FIREWALL_HOOKS[0]}" "$REPO_ROOT/${FIREWALL_HOOKS[2]}"; then
+    pass "the three copies of the firewall hook are identical"
+else
+    fail "the three copies of the firewall hook are identical"
+fi
+
 echo ""
 echo "════════════════════════════════"
 echo "Results: $PASS passed, $FAIL failed, $TOTAL total"

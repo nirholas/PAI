@@ -14,6 +14,24 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
 
 ## [Unreleased]
 
+### Security
+
+- **The firewall now actually starts on the amd64 and arm64 images.** Their
+  `0500-firewall` hook ran `ufw --force reset`, which leaves `ENABLED=no` in
+  `/etc/ufw/ufw.conf`, and then only enabled the systemd unit. With that
+  setting `ufw.service` exits at boot without loading a single rule, so the
+  "deny incoming" policy the README promises was never applied and Open WebUI
+  (port 8080, no login) was reachable from the local network. The hook now
+  writes `ENABLED=yes`, as the `shared/` copy used by the desktop and web
+  editions already did.
+- **The SSH server is masked on the amd64 and arm64 images.** `openssh-server`
+  is in the package list and Debian enables it on install, so sshd was
+  listening despite "No SSH server enabled by default". Unmask it yourself
+  if you want it: `sudo systemctl unmask --now ssh.service`.
+- If you built an ISO from the root `build.sh` or `arm64/build.sh` before
+  this change, rebuild it. On a running system, `sudo ufw enable` and
+  `sudo systemctl mask --now ssh.service ssh.socket` apply the same fix.
+
 ### Fixed
 
 - **Docker builds now deliver the ISO.** `build.sh` and `arm64/build.sh`
@@ -68,6 +86,10 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
 
 ### Changed
 
+- With the firewall active, the port `try.sh` forwards from the host
+  (`http://localhost:8080`) only answers after `sudo ufw allow 8080/tcp` is
+  run inside the VM. Firefox inside the VM is unaffected. `try.sh` now says
+  so when it launches.
 - `flash.sh` takes `--arch amd64|arm64` to choose which image to download.
   `arm64/scripts/flash.sh` is now the same script with `arm64` as its
   default, so ARM64 downloads are SHA256-verified too. It previously
@@ -214,7 +236,7 @@ stack that runs entirely on-device.
 
 - [Release runbook](docs/src/RELEASE.md)
 - [Upgrade / migration guide](docs/src/MIGRATION.md)
-- [Project roadmap](prompts/roadmap/)
+- [Project roadmap](ROADMAP.md)
 
 [Unreleased]: https://github.com/nirholas/pai/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/nirholas/pai/releases/tag/v0.1.0

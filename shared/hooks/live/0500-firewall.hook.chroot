@@ -20,14 +20,18 @@ ufw allow in on lo
 # Allow SSH only if user explicitly enables it later
 # ufw allow ssh  ← intentionally commented out
 
-# Activate UFW on boot. Write ENABLED=yes directly rather than running
-# `ufw enable`, which would apply kernel-level iptables rules during the
-# chroot stage and could interfere with the build host's networking.
+# Activate UFW on boot. `ufw --force reset` above leaves ENABLED=no, and with
+# that setting ufw.service starts at boot and loads no rules at all. Write
+# ENABLED=yes directly rather than running `ufw enable`, which would apply
+# kernel-level iptables rules during the chroot stage and could interfere
+# with the build host's networking.
 sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
 systemctl enable ufw 2>/dev/null || true
 
-# Mask SSH by default — privacy-first live USB should not expose a remote
-# login surface. Users who want SSH can unmask it explicitly at runtime.
+# Mask SSH by default: a privacy-first live USB should not expose a remote
+# login surface, and Debian enables ssh.service as soon as openssh-server is
+# installed. Users who want SSH can unmask it explicitly at runtime
+# (sudo systemctl unmask --now ssh.service).
 systemctl mask ssh.service 2>/dev/null || true
 systemctl mask ssh.socket 2>/dev/null || true
 

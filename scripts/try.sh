@@ -577,9 +577,13 @@ echo ""
 QEMU_PID=$!
 
 echo ""
-echo -e "► PAI is booting in a VM window."
-echo -e "► In about 30 seconds, open ${BOLD}http://localhost:${OPT_PORT}${NC} in your browser to"
-echo -e "  access Open WebUI. (The same URL works from inside the VM too.)"
+echo -e "► PAI is booting in a VM window. Once the desktop is up, Firefox inside"
+echo -e "  the VM opens the chat UI on its own."
+echo -e "► To use the chat UI from this machine's browser instead, open a terminal in"
+echo -e "  the VM (Alt+Return) and allow the forwarded port through PAI's firewall,"
+echo -e "  which denies incoming connections by default:"
+echo -e "    ${BOLD}sudo ufw allow 8080/tcp${NC}"
+echo -e "  then browse to ${BOLD}http://localhost:${OPT_PORT}${NC} here."
 echo -e "► Close the VM window or press Ctrl+C in this terminal to quit."
 if [[ -n "$OPT_ISO" ]]; then
     echo -e "► Nothing is written to your host. Booting your ISO at:"

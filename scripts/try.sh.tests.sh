@@ -269,6 +269,8 @@ check "matching hash: exits 0" exit_is 0
 check "matching hash: reports it verified" out_has "SHA256 verified"
 check "matching hash: boots the downloaded ISO" called "^qemu .*-cdrom $CACHED_ISO_DIR/pai-0.1.0-amd64.iso"
 check "forwards the default port to the chat UI" called "^qemu .*hostfwd=tcp::8080-:8080"
+check "says the VM firewall has to allow the forwarded port" out_has "sudo ufw allow 8080/tcp"
+check "names the host URL the forward answers on" out_has "http://localhost:8080"
 check "--keep leaves the ISO in the cache" test -f "$CACHED_ISO_DIR/pai-0.1.0-amd64.iso"
 
 # Same cache, so the second run must not download again.
