@@ -335,6 +335,8 @@ This is not a silver bullet. PAI raises the cost of surveillance significantly, 
 
 Want to kick the tires before flashing a USB? PAI boots fine in a virtual machine — handy for testing, demos, or development.
 
+> **Note:** prebuilt ISOs are not published yet, so the ISO download links in this section have nothing to fetch. [Build from source](#build-from-source) first and use `output/live-image-amd64.hybrid.iso` wherever a step says "the PAI ISO".
+
 ### UTM (macOS, Apple Silicon + Intel)
 
 [UTM](https://mac.getutm.app/) is a free QEMU-based VM app for macOS.

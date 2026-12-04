@@ -69,7 +69,10 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
   `VERSION: readonly variable` instead of offering to install QEMU.
 - `curl -fsSL https://pai.direct/try | bash` asks "Install QEMU now?" on the
   terminal. Piped into bash it used to read its own source as the answer.
-  Without a terminal it prints the install command and stops.
+  Without a terminal it prints the install command and stops. The package
+  installer is given the terminal as its input too, so it can no longer
+  swallow the rest of the piped script and leave you with QEMU installed
+  but no VM.
 - `try.sh` explains itself when the latest release has no ISO attached.
   Without `jq` installed it exited 1 with no message at all.
 - **The website builds again.** `npm run build` in `website/` crashed while
