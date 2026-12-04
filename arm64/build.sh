@@ -88,6 +88,26 @@ du -sh chroot/ || true
 
 lb binary
 
+# ── Export the ISO ─────────────────────────────────────────────────────────
+# lb binary leaves the image in the working directory. Native and cloud
+# builds pick it up from there. Inside the Docker builder that directory is
+# discarded with the container, so Dockerfile.build sets PAI_OUTPUT_DIR to
+# the bind-mounted output directory and the image is copied out to it.
+ISO="live-image-arm64.hybrid.iso"
+if [[ ! -f "$ISO" ]]; then
+    echo "[pai] ERROR: lb binary finished but $ISO was not produced" >&2
+    exit 1
+fi
+if [[ -n "${PAI_OUTPUT_DIR:-}" ]]; then
+    mkdir -p "$PAI_OUTPUT_DIR"
+    cp -f "$ISO" "$PAI_OUTPUT_DIR/"
+    (cd "$PAI_OUTPUT_DIR" && sha256sum "$ISO" > "$ISO.sha256")
+    echo "[pai] ISO exported to $PAI_OUTPUT_DIR/$ISO"
+    echo "[pai] SHA256: $(cut -d' ' -f1 "$PAI_OUTPUT_DIR/$ISO.sha256")"
+else
+    echo "[pai] ISO built: $PWD/$ISO"
+fi
+
 # ── Raspberry Pi Imager artifacts ──────────────────────────────────────────
 # The arm64 ISO built above is UEFI/grub-efi — it boots a Pi only via uboot
 # shims. Raspberry Pi Imager consumes a raw .img.xz with a FAT32

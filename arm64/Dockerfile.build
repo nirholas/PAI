@@ -32,5 +32,9 @@ RUN chmod +x build.sh config/hooks/live/*.hook.chroot \
     config/includes.chroot_after_packages/usr/local/bin/pai-ssh-setup \
     scripts/flash-usb.sh scripts/flash.sh
 
+# build.sh copies the finished ISO here. Bind-mount a host directory on it
+# (docker run -v "$PWD/output:/pai/output") or the image is lost with the container.
+ENV PAI_OUTPUT_DIR=/pai/output
+
 # Must run with: docker run --privileged
 CMD ["bash", "build.sh"]

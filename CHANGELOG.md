@@ -14,6 +14,18 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Docker builds now deliver the ISO.** `build.sh` and `arm64/build.sh`
+  stopped after `lb binary`, so the README command
+  `docker run --privileged --rm -v "$PWD/output:/output" pai-builder` finished
+  with an empty `output/` and the image was thrown away with the container.
+  The builder images now set `PAI_OUTPUT_DIR` (`/output` for amd64,
+  `/pai/output` for arm64) and the build copies
+  `live-image-<arch>.hybrid.iso` plus a `.sha256` file there. Native builds
+  are unchanged: the ISO stays in the build directory. A build that ends
+  without an ISO now exits non-zero instead of reporting success.
+
 ## [0.1.0] — 2026-04-21
 
 First public release of PAI — a bootable USB Linux distribution for private,
