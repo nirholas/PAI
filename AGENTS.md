@@ -44,7 +44,7 @@ The repository root has no package manifest: the ISO is built with Debian live-b
 - Individual suites: `scripts/build.sh.tests.sh` (ISO export, file modes, firewall hook), `scripts/flash.sh.tests.sh`, `scripts/flash-usb.sh.tests.sh`, `scripts/try.sh.tests.sh`, `scripts/pai.tests.sh`, `scripts/test-doc-links.mjs` (README links, hook table, project tree), `scripts/test-imager-manifest.mjs`.
 - The suites replace `lb`, `lsblk`, `dd`, `curl`, `sudo` and QEMU with stand-ins on `PATH`. They never build an image, write to a device or install anything.
 - Build the ISO: `docker build -f Dockerfile.build -t pai-builder .` then `docker run --privileged --rm -v "$PWD/output:/output" pai-builder`. It needs about 32 GB of disk and downloads several GB.
-- Website: `cd website && npm ci && npm run build`.
+- Website: `cd website && npm ci && npm test && npm run build`. `npm test` renders an Open Graph image, the step that breaks the whole build when the image renderer cannot load.
 - `scripts/flash.ps1.tests.ps1` and `scripts/try.ps1.tests.ps1` are Pester v5 suites for the Windows scripts and need PowerShell.
 
 ## Things that must stay in sync

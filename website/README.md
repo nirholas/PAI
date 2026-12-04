@@ -10,6 +10,7 @@ npm run dev      # http://localhost:4321
 npm run build    # static output → dist/
 npm run preview  # serve dist/
 npm run lint     # eslint + prettier check
+npm test         # renders an Open Graph image and checks the SHA-256 worker
 ```
 
 ## Directory map

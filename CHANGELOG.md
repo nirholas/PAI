@@ -72,6 +72,11 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
   Without a terminal it prints the install command and stops.
 - `try.sh` explains itself when the latest release has no ISO attached.
   Without `jq` installed it exited 1 with no message at all.
+- **The website builds again.** `npm run build` in `website/` crashed while
+  prerendering `/og/*.png` with `Dynamic require of "fs" is not supported`:
+  `@vercel/og` 1.x cannot be imported from Node ESM. The Open Graph images
+  are now rendered with `satori` and `@resvg/resvg-wasm` directly, the two
+  libraries that package wraps. `npm test` in `website/` covers it.
 - `docs/examples.md` no longer starts its build commands with `> `, which
   made a pasted line redirect output into a file named `git` instead of
   running. `docs/getting-started.md` now walks through check, build, try
