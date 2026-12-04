@@ -662,7 +662,7 @@ ollama run llama3.1 "Explain quantum computing in simple terms"
 - [ ] **Persistent encrypted storage** — opt-in LUKS partition on USB for saving models and chat history across sessions
 - [ ] **GPU passthrough** — detect and use discrete GPU for faster inference when available
 - [ ] **Model pre-bundling** — include a small model (e.g., Phi-3 Mini) in the ISO for instant offline use
-- [x] **Landing page** — [pai.direct](https://pai.direct) with OS detection and one-click flash instructions (Cloudflare Pages)
+- [x] **Landing page**: [pai.direct](https://pai.direct) with OS detection and one-click flash instructions (Cloudflare Pages)
 - [ ] **GitHub Actions CI** — automated ISO builds on every tagged release
 - [ ] **Secure Boot support** — signed bootloader for machines with Secure Boot enabled
 - [ ] **ARM64 build** — Raspberry Pi and Apple Silicon support

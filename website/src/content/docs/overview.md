@@ -6,10 +6,9 @@ order: 10
 editPath: "README.md"
 ---
 
-# 🔒 PAI — PAI
-
+# 🔒 PAI  
+  
 ![header](/branding/readme-header.svg)
-
 
 
 
@@ -19,6 +18,17 @@ editPath: "README.md"
 ---
 
 ## Quick Start
+
+> **Prebuilt ISOs are not published yet.** The website at **[pai.direct](https://pai.direct)** and the docs at **[docs.pai.direct](https://docs.pai.direct)** are live, and the flasher scripts are served from `pai.direct`, but `get.pai.direct` (the ISO mirror) has no images to serve: the [v0.1.0 release](https://github.com/nirholas/PAI/releases/tag/v0.1.0) carries checksums only. Until ISOs are published, **[building from source](#build-from-source)** with `Dockerfile.build` is the primary path:
+>
+> ```bash
+> git clone https://github.com/nirholas/pai.git && cd pai
+> docker build -f Dockerfile.build -t pai-builder .
+> docker run --privileged --rm -v "$PWD/output:/output" pai-builder
+> # ISO appears at output/live-image-amd64.hybrid.iso (with a .sha256 next to it)
+> ```
+>
+> Then flash it with the auto-flasher: `sudo bash scripts/flash.sh --local-iso output/live-image-amd64.hybrid.iso`, or boot it in a VM first with `bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso`. The download commands below fetch the published ISO and work once one is released.
 
 ```bash
 # One-command download and flash (Linux/macOS):
@@ -41,7 +51,7 @@ Then reboot, select USB from your boot menu (F12/F2/DEL), and you're in.
 
 ---
 
-## What is PAI?
+## What is PAI? 
 
 PAI is a **bootable live USB operating system** built on Debian 12 that gives you a private, portable AI workstation. Plug it into any x86_64 PC, boot from USB, and you have:
 
@@ -123,35 +133,34 @@ PAI is built using [Debian live-build](https://live-team.pages.debian.net/live-m
 
 1. **Bootstrap** — debootstraps a minimal Debian 12 root filesystem
 2. **Chroot** — installs packages and runs hook scripts inside the chroot:
-   - `0100` — Installs Ollama (with GPU lib cleanup for CPU-only operation)
-   - `0200` — Deploys Chat UI + systemd services
-   - `0300` — Configures Sway desktop environment
-   - `0350` — Sets up passwordless auto-login
-   - `0400` — Plymouth boot splash
-   - `0450` — MAC address spoofing service
-   - `0500` — UFW firewall hardening
-   - `0550` — Tor transparent proxy (opt-in)
-   - `0600` — Electrum Bitcoin wallet
-   - `0610` — Monero wallet
-   - `0650` — AI tools suite
-   - `0710` — Development languages
-   - `0730` — Git tools
-   - `0740` — Terminal enhancements
-   - `0750` — Media applications
-   - `0800` — Network privacy tools
-   - `0830` — Encryption (GnuPG, LUKS)
-   - `0840` — System utilities
+   - `0050`: profile system
+   - `0100`: Ollama (pinned release, GPU libs stripped for CPU-only operation)
+   - `0150`: pre-pulls the default model so first boot works offline
+   - `0160`, `0400`: Plymouth boot splash
+   - `0200`: Open WebUI (the chat UI) and its systemd service
+   - `0300`: Sway desktop environment
+   - `0350`: passwordless auto-login
+   - `0450`: MAC address spoofing service
+   - `0500`: UFW firewall hardening
+   - `0550`: Tor transparent proxy (opt-in)
+   - `0600`: Electrum Bitcoin wallet
+   - `0620`: offline wallet toolkits
+   - `0650`: AI tools (whisper.cpp)
+   - `0710`: development languages
+   - `0740`: terminal enhancements
+   - `0750`: media applications
+   - `0800`: network privacy tools
+   - `0830`: encryption (GnuPG, LUKS)
+   - `0840`: system utilities
+   - `0900`: opt-in encrypted persistence
 3. **Cleanup** — strips GPU libs (~2GB), docs, man pages, non-English locales, caches
 4. **Binary** — compresses the filesystem into squashfs, generates hybrid ISO
 
-### ISO Variants
+### ISO Size
 
-| Build | Size | Packages | Disk Required |
-|---|---|---|---|
-| **Minimal** | ~912 MB | ~20 packages (Sway, Firefox, Ollama, networking) | 32 GB |
-| **Full** | ~4–6 GB | 100+ packages (all hooks enabled) | 64 GB+ |
+There is one amd64 image. `build.sh` installs every package in `config/package-lists/pai.list.chroot`, runs every hook in `config/hooks/live/`, and bakes the default Ollama model (`llama3.2:1b`) into the image so the first boot needs no network.
 
-The minimal build is the current default. It boots in under 30 seconds and runs Ollama + Chat UI with ~1.5 GB of free RAM on a 4 GB machine.
+The result is measured in gigabytes, not megabytes: the v0.1.0 images were 8 to 9 GB each ([DOWNLOADS.txt](DOWNLOADS.txt)). Check yours with `ls -lh output/*.iso` before picking a USB drive, and allow about 32 GB of free disk for the build itself.
 
 ---
 
@@ -187,7 +196,7 @@ There is no forensic residue. The machine returns to its pre-boot state.
 
 **MAC spoofing** randomizes your hardware address on every boot. The access point, ISP, and any local network observer sees a different device each time. Combined with Tor, your traffic is encrypted through three relays — no single relay knows both your identity and your destination.
 
-**Firewall** denies all incoming connections by default. Ollama and the Chat UI listen only on `localhost` — they are not accessible from the network, even on the local subnet.
+**Firewall** denies all incoming connections by default. Ollama binds to `127.0.0.1`. The Chat UI listens on port 8080 and the firewall keeps it off the network, so neither is reachable from other machines, even on the local subnet. The SSH server is installed but masked: nothing accepts remote logins unless you unmask it.
 
 ### Layer 3: Local-Only AI
 
@@ -197,7 +206,7 @@ The AI runs **entirely on-device** using [Ollama](https://ollama.com/). No token
 - **Model storage**: Pulled into RAM or persistent storage on first use
 - **Network**: Ollama never phones home. It binds to `127.0.0.1:11434`
 - **Supported models**: Any GGUF-compatible model — Llama 3.1, Mistral, Phi-3, Gemma, Qwen, DeepSeek, etc.
-- **Chat UI**: Lightweight HTML interface served by Python's `http.server` on `localhost:8080`
+- **Chat UI**: [Open WebUI](https://github.com/open-webui/open-webui), branded as PAI, served on `localhost:8080`
 
 The trade-off is speed — CPU inference on a laptop is 5–20 tokens/sec depending on the model and hardware. A 7B parameter model runs comfortably on 8 GB RAM. For faster inference, use a machine with more cores or AVX-512 support.
 
@@ -249,9 +258,9 @@ This is not a silver bullet. PAI raises the cost of surveillance significantly, 
 | Software | Purpose |
 |---|---|
 | [Ollama](https://ollama.com/) | Local LLM inference engine — runs Llama, Mistral, Phi, Gemma, etc. |
-| Chat UI | Lightweight web interface for conversing with Ollama models |
+| Chat UI | [Open WebUI](https://github.com/open-webui/open-webui), branded as PAI, for conversing with Ollama models |
 | Firefox ESR | Privacy-focused web browser with hardened policies |
-| PCManFM | Lightweight file manager |
+| Thunar | Lightweight file manager |
 | Mousepad | Simple text editor |
 | File Roller | Archive manager (zip, tar, gzip) |
 
@@ -316,9 +325,17 @@ Want to kick the tires before flashing a USB? PAI boots fine in a virtual machin
 
 ### QEMU (Linux / macOS / Windows)
 
+On Linux and macOS, `scripts/try.sh` picks the accelerator and offers to install QEMU if it is missing. The chat UI opens in Firefox inside the VM. The script also forwards it to `http://localhost:8080` on your host, which answers once you run `sudo ufw allow 8080/tcp` inside the VM (PAI's firewall denies incoming connections by default):
+
+```bash
+bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso
+```
+
+Or run QEMU yourself. Use the path of the ISO you built (or `pai.iso` once you have downloaded a published one):
+
 ```bash
 qemu-system-x86_64 \
-  -cdrom pai.iso \
+  -cdrom output/live-image-amd64.hybrid.iso \
   -m 4096 \
   -smp 2 \
   -enable-kvm    # Linux only; omit on macOS/Windows
@@ -335,15 +352,23 @@ qemu-system-x86_64 \
 
 ## Flash to USB
 
+> **Note:** prebuilt ISOs are not published yet, so the download URLs used by the methods below have nothing to fetch. [Build from source](#build-from-source) first, then use Method 1 with `--local-iso` (or Methods 2-4 with your locally built ISO).
+
 ### Requirements
 
-- **USB drive**: 2 GB minimum (8 GB+ recommended for downloading models)
+- **USB drive**: larger than the ISO. The v0.1.0 images were 8 to 9 GB, so use a 16 GB drive or bigger (32 GB+ if you want room for persistence and extra models)
 - **Target machine**: x86_64 (Intel or AMD, 64-bit)
 - **RAM**: 2 GB minimum, 4 GB+ recommended for AI inference
 
 ### Method 1: Auto-Flasher Script (Linux/macOS)
 
-The auto-flasher downloads the ISO, detects USB drives, and writes it — one command:
+The auto-flasher detects USB drives, gets the ISO, verifies it, and writes it. To flash the ISO you built:
+
+```bash
+sudo bash scripts/flash.sh --local-iso output/live-image-amd64.hybrid.iso
+```
+
+To download the published ISO instead (once one is released):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash
@@ -351,9 +376,12 @@ curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh 
 
 The script will:
 1. Detect your OS
-2. Scan for removable USB drives
-3. Show you the options and ask you to confirm
-4. Stream the ISO directly to the drive (no local file needed)
+2. List the drives attached over USB (internal disks are never offered)
+3. Ask which drive to use, then ask you to type `YES` before erasing it
+4. Use your `--local-iso` file, or download the ISO to a temporary file and check its SHA256 against the release `SHA256SUMS`
+5. Write the ISO to the drive with `dd` and `sync`
+
+The questions are read from your terminal, so the piped form works too. Add `--arch arm64` to download the ARM64 image, and pass options through the pipe with `sudo bash -s -- --local-iso PATH`.
 
 > **Always inspect scripts before piping to bash**: `curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | less`
 
@@ -425,28 +453,33 @@ docker run --privileged --rm \
   -v "$PWD/output:/output" \
   pai-builder
 
-# ISO appears at output/live-image-amd64.hybrid.iso
+# ISO appears at output/live-image-amd64.hybrid.iso, with its checksum in
+# output/live-image-amd64.hybrid.iso.sha256
 ls -lh output/*.iso
 ```
+
+The `-v "$PWD/output:/output"` mount is what gets the ISO out of the container: `build.sh` copies the finished image to `/output`, and without the mount `--rm` discards it. Building natively on Debian instead (`sudo ./build.sh`, see [building from source](docs/src/advanced/building-from-source.md)) leaves the ISO in the repository root.
 
 ### Build Architecture
 
 ```
 Dockerfile.build
 ├── debian:bookworm-slim (base)
-├── live-build, debootstrap, squashfs-tools, xorriso
+├── live-build, debootstrap, debian-archive-keyring
+├── squashfs-tools, xorriso
 ├── grub-pc-bin, grub-efi-amd64-bin
-├── isolinux, syslinux-common
-└── mtools, dosfstools, ca-certificates, curl, python3
+├── mtools, dosfstools, ca-certificates, curl, python3
+└── PAI_OUTPUT_DIR=/output (where build.sh copies the ISO)
 
 build.sh (runs inside container)
 ├── lb config (Debian bookworm, amd64, hybrid ISO)
 ├── lb bootstrap (debootstrap minimal rootfs)
 ├── lb chroot (install packages + run hooks)
 │   ├── config/package-lists/pai.list.chroot
-│   └── config/hooks/live/0100–0840-*.hook.chroot
+│   └── config/hooks/live/*.hook.chroot
 ├── Cleanup (strip GPU libs, docs, locales, caches)
-└── lb binary (squashfs → ISO)
+├── lb binary (squashfs → ISO)
+└── Copy live-image-amd64.hybrid.iso and its .sha256 to /output
 ```
 
 ### Build in the Cloud (Google Cloud — $300 free credits)
@@ -482,7 +515,7 @@ gcloud compute instances delete pai-builder --zone=us-central1-a
 
 On an `n2-standard-32` the minimal build finishes in **~3–4 minutes** instead of 15–30 on a laptop. Full builds land in 8–12 minutes. At ~$1.55/hour, a build run costs roughly **$0.10**.
 
-See [docs/build-in-cloud.md](docs/build-in-cloud.md) for AWS/Azure equivalents, cost tuning, and tips for iterating on custom flavors.
+See [docs/src/build-in-cloud.md](docs/src/build-in-cloud.md) for AWS/Azure equivalents, cost tuning, and tips for iterating on custom flavors.
 
 ### Customizing the Build
 
@@ -503,24 +536,30 @@ config/includes.chroot_after_packages/
 
 | Hook | What It Does |
 |---|---|
-| `0100-install-ollama` | Installs Ollama binary, pre-creates `ollama` user, strips CUDA/ROCm/Vulkan GPU libs |
-| `0200-install-open-webui` | Deploys HTML Chat UI, creates systemd services for Ollama + Chat UI |
+| `0010-grub-profiles` | Binary-stage hook: writes the PAI GRUB theme and boot menu |
+| `0050-install-profile-system` | Installs the boot profile system (`pai-profile.service`, `profile.d` snippets) |
+| `0100-install-ollama` | Installs a pinned, checksum-verified Ollama release, pre-creates the `ollama` user, strips CUDA/ROCm/Vulkan GPU libs |
+| `0150-prepull-ollama-models` | Pre-pulls the default model (`llama3.2:1b`) into the image so the first boot works offline |
+| `0160-plymouth-default-theme` | Makes the PAI theme the default Plymouth splash and rebuilds the initramfs |
+| `0200-install-open-webui` | Installs Open WebUI in a Python venv, brands it as PAI, enables `open-webui.service` |
 | `0300-configure-desktop` | Sway config: Alt+Return=terminal, Alt+d=launcher, waybar, dark theme |
-| `0350-auto-login` | Creates `user` with passwordless sudo, auto-login tty1 → sway |
+| `0350-auto-login` | Auto-login on tty1 straight into Sway for the live `pai` user |
 | `0400-plymouth-theme` | Boot splash screen |
 | `0450-mac-spoof` | MAC randomization on every boot via NetworkManager + systemd service |
 | `0500-firewall` | UFW: deny incoming, allow outgoing, localhost-only for services |
-| `0550-tor-config` | Tor transparent proxy — opt-in via `sudo pai-privacy on` |
+| `0550-tor-config` | Tor transparent proxy, opt-in via `sudo pai-privacy on` |
 | `0600-configure-electrum` | Bitcoin wallet with sane defaults (dark theme, auto-connect) |
-| `0610-install-monero-wallet` | Monero wallet installation |
-| `0650-install-ai-tools` | Additional AI/ML tools |
-| `0710-install-dev-languages` | Development language runtimes |
-| `0730-install-git-tools` | Git, Git LFS, SSH configuration |
+| `0620-install-wallet-toolkits` | Offline wallet toolkits (Solana, Ethereum, BIP39 mnemonic generator) |
+| `0650-install-ai-tools` | Builds whisper.cpp for local speech-to-text, installs `jq` |
+| `0710-install-dev-languages` | Node.js LTS, Go, Rust, Python `pip` and `venv` |
 | `0740-configure-terminal` | Terminal enhancements and shell configuration |
 | `0750-configure-media` | Media players and codecs |
 | `0800-configure-networking-privacy` | Advanced network privacy settings |
 | `0830-configure-encryption-privacy` | GnuPG (SHA-512/AES-256 defaults), LUKS configuration |
 | `0840-configure-utilities` | System utilities and CLI tools |
+| `0900-configure-persistence` | Opt-in encrypted persistence: state-marker service, save on shutdown, `pai-save` |
+
+The ARM64 tree (`arm64/config/hooks/live/`) carries its own, longer hook set.
 
 ---
 
@@ -598,7 +637,7 @@ ollama run llama3.1 "Explain quantum computing in simple terms"
 - [ ] **Persistent encrypted storage** — opt-in LUKS partition on USB for saving models and chat history across sessions
 - [ ] **GPU passthrough** — detect and use discrete GPU for faster inference when available
 - [ ] **Model pre-bundling** — include a small model (e.g., Phi-3 Mini) in the ISO for instant offline use
-- [x] **Landing page** — `pai.direct` with OS detection and one-click flash instructions
+- [x] **Landing page**: [pai.direct](https://pai.direct) with OS detection and one-click flash instructions (Cloudflare Pages)
 - [ ] **GitHub Actions CI** — automated ISO builds on every tagged release
 - [ ] **Secure Boot support** — signed bootloader for machines with Secure Boot enabled
 - [ ] **ARM64 build** — Raspberry Pi and Apple Silicon support
@@ -611,25 +650,28 @@ ollama run llama3.1 "Explain quantum computing in simple terms"
 
 ```
 pai/
-├── Dockerfile.build            # Docker image for building the ISO
-├── build.sh                    # Main build script (runs inside Docker)
+├── Dockerfile.build            # Docker image for building the amd64 ISO
+├── build.sh                    # amd64 build script (runs inside Docker)
 ├── config/
-│   ├── hooks/live/             # Build hooks (0100–0840), run in chroot
+│   ├── hooks/live/             # Build hooks (0010 to 0900), run in the chroot
 │   ├── includes.chroot_after_packages/  # Files copied into the rootfs
 │   │   ├── etc/                # System configs (systemd, firefox, profile.d)
-│   │   ├── opt/                # Application data (chat UI)
+│   │   ├── opt/                # Application data
 │   │   └── usr/                # Binaries and scripts (pai-*, wallpaper)
 │   └── package-lists/
-│       └── pai.list.chroot   # APT packages to install
+│       └── pai.list.chroot     # APT packages to install
+├── arm64/                      # Parallel ARM64 build tree (own Dockerfile.build and build.sh)
+├── desktop/                    # Desktop edition, built on shared/
+├── web/                        # Web/kiosk edition, built on shared/
+├── shared/                     # Hooks, includes and packages common to the editions
 ├── docs/
-│   ├── USB-FLASHING.md         # Comprehensive flash guide
-│   └── LANDING-PAGE.md         # Landing page design spec
-├── prompts/                    # Build prompts and design docs (00–33)
+│   └── src/                    # Documentation source for docs.pai.direct
 ├── scripts/
-│   └── flash.sh                # Auto-flasher: download + detect USB + dd
-├── .github/
-│   └── workflows/build.yml     # CI build pipeline
-├── LICENSE                     # GPL v3
+│   ├── flash.sh                # Auto-flasher: detect USB, verify the ISO, dd
+│   ├── try.sh                  # Boot the ISO in a QEMU VM
+│   └── pai                     # CLI wrapper (flash, try, verify, doctor)
+├── website/                    # pai.direct (Astro)
+├── LICENSE
 └── README.md                   # This file
 ```
 
@@ -642,8 +684,8 @@ PAI is open source under the [GNU General Public License v3](LICENSE).
 Read the full contribution guide before opening a PR:
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — dev setup, branching, commit style, PR checklist
-- **[GOVERNANCE.md](GOVERNANCE.md)** — decision-making, maintainership, funding
-- **[MAINTAINERS.md](MAINTAINERS.md)** — who maintains PAI
+- **[Governance](docs/src/governance.md)**: decision-making, maintainership, funding
+- **[Maintainers](docs/src/MAINTAINERS.md)**: who maintains PAI
 
 ### Quick start
 
@@ -691,9 +733,9 @@ git push origin feat/my-change
 - **No dependencies** — single binary, no Python, no CUDA runtime
 - **Model library** — Llama, Mistral, Phi, Gemma, Qwen, CodeLlama, DeepSeek, and hundreds more
 
-### Why Not Open WebUI?
+### Why Open WebUI?
 
-Open WebUI is excellent but requires ~1.2 GB of Node.js dependencies and a Python backend. For a minimal live USB where every megabyte counts, a lightweight HTML chat interface served by Python's built-in `http.server` achieves the same UX at a fraction of the size.
+The chat UI is [Open WebUI](https://github.com/open-webui/open-webui), installed into its own Python virtualenv by the `0200-install-open-webui` hook and served on `localhost:8080`. It talks to Ollama over `127.0.0.1:11434`, keeps model management and chat history in one place, and needs no account or network connection.
 
 ---
 
@@ -737,10 +779,47 @@ PAI's promises around security, privacy, and intended use live in three document
 
 ## License
 
-PAI is free software released under the [GNU General Public License v3.0](LICENSE).
+All rights reserved. See [LICENSE](LICENSE).
 
-You are free to use, modify, and distribute PAI. All included software retains its respective license (Debian packages are DFSG-compliant, Ollama is MIT-licensed).
+## Documentation
+
+Full documentation site: **https://docs.pai.direct**
+
+Website: **https://pai.direct** · Cloud demo (wallet sign-in companion app): **https://pai.ninabrekkerese.workers.dev** ([demo/](demo/README.md)) · Hosting and deploys: [docs/src/deployment.md](docs/src/deployment.md)
+
+- [Getting started](docs/getting-started.md) covers install and first run.
+- [Examples](docs/examples.md) has copy-paste snippets.
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/PAI&type=Date)](https://www.star-history.com/#nirholas/PAI&Date)
+
+<!-- three.ws:growth -->
+## Support the project
+
+If PAI saves you time, **[star it on GitHub](https://github.com/nirholas/PAI)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
+
+Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=PAI%3A%20A%20complete%20private%20computer%20on%20a%20USB%20stick&url=https%3A%2F%2Fgithub.com%2Fnirholas%2FPAI) · [Share on Bluesky](https://bsky.app/intent/compose?text=PAI%3A%20A%20complete%20private%20computer%20on%20a%20USB%20stick%20https%3A%2F%2Fgithub.com%2Fnirholas%2FPAI) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2FPAI) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2FPAI&t=PAI%3A%20A%20complete%20private%20computer%20on%20a%20USB%20stick) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2FPAI&title=PAI%3A%20A%20complete%20private%20computer%20on%20a%20USB%20stick)
+
+## Built for AI agents too
+
+Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/PAI` and it has the context it needs.
+
+## More from the same author
+
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme): the full catalog, grouped by topic
+- [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments
+- Questions or ideas: [open an issue](https://github.com/nirholas/PAI/issues) or [start a discussion](https://github.com/nirholas/PAI/discussions)
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=nirholas/PAI)](https://github.com/nirholas/PAI/graphs/contributors)
+
+<!-- /three.ws:growth -->
+
+<!-- nirholas:watermark -->
 
 ---
 
 
+<!-- /nirholas:watermark -->
