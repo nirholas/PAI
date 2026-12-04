@@ -166,12 +166,30 @@ curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh 
 ### What the Script Does
 
 1. Detects the OS (Linux/macOS)
-2. Lists available removable USB drives
+2. Lists the drives attached over USB (internal disks are never offered)
 3. Prompts the user to select a drive
 4. Confirms the selection (shows drive size/model as a safety check)
-5. Downloads the latest ISO from GitHub Releases
-6. Writes it to the selected drive with `dd`
-7. Runs `sync` to ensure all data is flushed
+5. Downloads the ISO for the chosen architecture from `get.pai.direct` to a
+   temporary file, or uses the file given with `--local-iso`
+6. Verifies its SHA256 against `SHA256SUMS` from the latest GitHub release
+   (or the value given with `--sha256`) and refuses to flash on a mismatch
+7. Writes it to the selected drive with `dd`
+8. Runs `sync` to ensure all data is flushed
+
+The prompts are read from your terminal, so the piped form above works even
+though the script itself arrives on stdin. Without a terminal (cron, CI) the
+script stops before touching anything.
+
+Useful options:
+
+| Option | Effect |
+|---|---|
+| `--arch amd64\|arm64` | Which image to download. Use the architecture of the machine that will boot the drive. Default: `arm64` for this copy of the script. |
+| `--local-iso PATH` | Flash an ISO you built or downloaded yourself instead of downloading. |
+| `--sha256 HEX` | Expected SHA256 of the ISO. |
+
+Pass options through the pipe with `bash -s --`, for example
+`curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/arm64/scripts/flash.sh | sudo bash -s -- --local-iso ./live-image-arm64.hybrid.iso`.
 
 See [`scripts/flash.sh`](../scripts/flash.sh) for the implementation.
 

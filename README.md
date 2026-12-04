@@ -380,7 +380,13 @@ qemu-system-x86_64 \
 
 ### Method 1: Auto-Flasher Script (Linux/macOS)
 
-The auto-flasher downloads the ISO, detects USB drives, and writes it — one command:
+The auto-flasher detects USB drives, gets the ISO, verifies it, and writes it. To flash the ISO you built:
+
+```bash
+sudo bash scripts/flash.sh --local-iso output/live-image-amd64.hybrid.iso
+```
+
+To download the published ISO instead (once one is released):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash
@@ -388,9 +394,12 @@ curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh 
 
 The script will:
 1. Detect your OS
-2. Scan for removable USB drives
-3. Show you the options and ask you to confirm
-4. Stream the ISO directly to the drive (no local file needed)
+2. List the drives attached over USB (internal disks are never offered)
+3. Ask which drive to use, then ask you to type `YES` before erasing it
+4. Use your `--local-iso` file, or download the ISO to a temporary file and check its SHA256 against the release `SHA256SUMS`
+5. Write the ISO to the drive with `dd` and `sync`
+
+The questions are read from your terminal, so the piped form works too. Add `--arch arm64` to download the ARM64 image, and pass options through the pipe with `sudo bash -s -- --local-iso PATH`.
 
 > **Always inspect scripts before piping to bash**: `curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | less`
 

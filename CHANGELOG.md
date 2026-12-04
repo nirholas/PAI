@@ -25,6 +25,33 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
   `live-image-<arch>.hybrid.iso` plus a `.sha256` file there. Native builds
   are unchanged: the ISO stays in the build directory. A build that ends
   without an ISO now exits non-zero instead of reporting success.
+- **`curl ... | sudo bash` flashing works again.** Piped into bash,
+  `flash.sh` read its own source as the answer to "Select drive number" and
+  died with `Invalid selection`. Prompts now come from the terminal when the
+  script arrives on stdin, and the script stops with a clear message when
+  there is no terminal to confirm on.
+- `flash.sh` only offers drives whose transport is USB. It used to match
+  `usb` anywhere in the `lsblk` line, so an internal disk with "usb" in its
+  model name was listed as a flash target. The drive list also shows the
+  full model name instead of dropping its first word.
+- `flash.sh --local-iso` checks that the file exists (and matches `--sha256`
+  when given) before it asks anything, instead of after the drive has been
+  confirmed and unmounted.
+- `flash.sh` finds the download's checksum in the release `SHA256SUMS`,
+  which lists `pai-<version>-<arch>.iso`. It looked for `pai.iso`, a name no
+  release uses, so every download would have ended in "Could not determine
+  expected SHA256".
+- `scripts/flash-usb.sh` flashes the image `build.sh` produces
+  (`live-image-<arch>.hybrid.iso` in the build directory or `output/`). It
+  only looked for `pai.iso` and told you to run `./build.sh` even right
+  after a successful build. An ISO path can be passed as a second argument.
+
+### Changed
+
+- `flash.sh` takes `--arch amd64|arm64` to choose which image to download.
+  `arm64/scripts/flash.sh` is now the same script with `arm64` as its
+  default, so ARM64 downloads are SHA256-verified too. It previously
+  streamed the amd64 `pai.iso` URL straight onto the drive unverified.
 
 ## [0.1.0] — 2026-04-21
 
