@@ -45,6 +45,22 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
   (`live-image-<arch>.hybrid.iso` in the build directory or `output/`). It
   only looked for `pai.iso` and told you to run `./build.sh` even right
   after a successful build. An ISO path can be passed as a second argument.
+- `try.sh` no longer crashes when QEMU is missing. It sourced
+  `/etc/os-release`, whose `VERSION` collided with the script's own readonly
+  `VERSION`, so on Debian, Ubuntu and Fedora the run died with
+  `VERSION: readonly variable` instead of offering to install QEMU.
+- `curl -fsSL https://pai.direct/try | bash` asks "Install QEMU now?" on the
+  terminal. Piped into bash it used to read its own source as the answer.
+  Without a terminal it prints the install command and stops.
+- `try.sh` explains itself when the latest release has no ISO attached.
+  Without `jq` installed it exited 1 with no message at all.
+
+### Added
+
+- `try.sh --iso PATH` boots a local ISO in QEMU, so an image built from
+  source can be tried in a VM before any release ISO is published. Nothing is
+  downloaded or cached and the file is never deleted. `--sha256` is an
+  optional check.
 
 ### Changed
 

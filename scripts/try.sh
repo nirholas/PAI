@@ -13,6 +13,7 @@
 #   bash scripts/try.sh --port 9090             # Forward to a different port
 #   bash scripts/try.sh --headless              # No GUI, VNC access only
 #   bash scripts/try.sh --no-kvm                # Force TCG (slow, for debugging)
+#   bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso   # Boot an ISO you built
 #
 # Exit codes:
 #   0 — success
@@ -42,6 +43,42 @@ info()    { echo -e "${CYAN}$1${NC}"; }
 warn()    { echo -e "${YELLOW}$1${NC}"; }
 success() { echo -e "${GREEN}$1${NC}"; }
 
+# need_value <flag> <remaining arg count>: fail cleanly when a flag that takes
+# a value is the last word on the command line.
+need_value() {
+    if [[ "$2" -lt 2 ]]; then
+        die "$1 requires a value. See --help." 1
+    fi
+}
+
+# Under `curl ... | bash` stdin is the script itself, so a plain `read` would
+# swallow the next line of code instead of waiting for the keyboard. In that
+# case questions are asked on the controlling terminal.
+SCRIPT_ON_STDIN=false
+if [[ -z "${BASH_SOURCE[0]:-}" ]]; then
+    SCRIPT_ON_STDIN=true
+fi
+
+# can_ask: is there somewhere to read an answer from?
+can_ask() {
+    if [[ "$SCRIPT_ON_STDIN" == true ]]; then
+        { : < /dev/tty; } 2>/dev/null
+    else
+        return 0
+    fi
+}
+
+# ask <prompt>: read one line of input into REPLY. Fails at end of input, so
+# a closed stdin is never mistaken for pressing Enter on a default.
+ask() {
+    REPLY=""
+    if [[ "$SCRIPT_ON_STDIN" == true ]]; then
+        read -rp "$1" REPLY < /dev/tty
+    else
+        read -rp "$1" REPLY
+    fi
+}
+
 usage() {
     cat <<'EOF'
 PAI — Try Private AI in a VM
@@ -49,8 +86,11 @@ PAI — Try Private AI in a VM
 Usage: try.sh [OPTIONS]
 
 Options:
+  --iso <path>          Boot a local ISO (for example one you built from
+                        source) instead of downloading the latest release
   --iso-url <url>       Override ISO download URL (requires --sha256)
-  --sha256 <hex>        Expected SHA256 hash (required with --iso-url)
+  --sha256 <hex>        Expected SHA256 hash (required with --iso-url,
+                        optional check with --iso)
   --ram <MB>            VM memory in MiB (default: 8192, minimum: 4096)
   --cpus <n>            Number of vCPUs (default: min(4, nproc/2))
   --port <N>            Host port forwarded to Open WebUI (default: 8080)
@@ -66,6 +106,7 @@ Examples:
   curl -fsSL https://pai.direct/try | bash
   bash scripts/try.sh --ram 16384 --cpus 8
   bash scripts/try.sh --keep --port 9090
+  bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso
 
 Exit codes:
   0 — success
@@ -78,6 +119,7 @@ EOF
 }
 
 # ─── Defaults ─────────────────────────────────────────────────────────────────
+OPT_ISO=""
 OPT_ISO_URL=""
 OPT_SHA256=""
 OPT_RAM=8192
@@ -91,11 +133,12 @@ OPT_FORCE_LOW_RAM=false
 # ─── Argument parsing ─────────────────────────────────────────────────────────
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --iso-url)    OPT_ISO_URL="$2"; shift 2 ;;
-        --sha256)     OPT_SHA256="$2"; shift 2 ;;
-        --ram)        OPT_RAM="$2"; shift 2 ;;
-        --cpus)       OPT_CPUS="$2"; shift 2 ;;
-        --port)       OPT_PORT="$2"; shift 2 ;;
+        --iso)        need_value "$1" "$#"; OPT_ISO="$2"; shift 2 ;;
+        --iso-url)    need_value "$1" "$#"; OPT_ISO_URL="$2"; shift 2 ;;
+        --sha256)     need_value "$1" "$#"; OPT_SHA256="$2"; shift 2 ;;
+        --ram)        need_value "$1" "$#"; OPT_RAM="$2"; shift 2 ;;
+        --cpus)       need_value "$1" "$#"; OPT_CPUS="$2"; shift 2 ;;
+        --port)       need_value "$1" "$#"; OPT_PORT="$2"; shift 2 ;;
         --keep)       OPT_KEEP=true; shift ;;
         --no-kvm|--no-hvf|--no-whpx) OPT_NO_ACCEL=true; shift ;;
         --headless)   OPT_HEADLESS=true; shift ;;
@@ -107,6 +150,14 @@ while [[ $# -gt 0 ]]; do
 done
 
 # ─── Validate parameters ─────────────────────────────────────────────────────
+if [[ -n "$OPT_ISO" && -n "$OPT_ISO_URL" ]]; then
+    die "Pass either --iso or --iso-url, not both" 1
+fi
+
+if [[ -n "$OPT_ISO" && ! -f "$OPT_ISO" ]]; then
+    die "ISO not found: $OPT_ISO" 1
+fi
+
 if [[ -n "$OPT_ISO_URL" && -z "$OPT_SHA256" ]]; then
     die "--sha256 is required when --iso-url is specified" 1
 fi
@@ -162,13 +213,25 @@ if ! [[ "$OPT_CPUS" =~ ^[0-9]+$ ]] || [[ "$OPT_CPUS" -lt 1 ]]; then
     die "--cpus must be a positive integer" 1
 fi
 
+# sha256_of <file>: lowercase hex digest.
+sha256_of() {
+    if [[ "$PLATFORM" == "linux" ]]; then
+        sha256sum "$1" | awk '{print $1}'
+    else
+        shasum -a 256 "$1" | awk '{print $1}'
+    fi
+}
+
 # ─── Cache directory ──────────────────────────────────────────────────────────
+# Only downloads are cached. A local ISO is booted from where it is.
 if [[ "$PLATFORM" == "linux" ]]; then
     CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/pai"
 elif [[ "$PLATFORM" == "macos" ]]; then
     CACHE_DIR="$HOME/Library/Caches/pai"
 fi
-mkdir -p "$CACHE_DIR"
+if [[ -z "$OPT_ISO" ]]; then
+    mkdir -p "$CACHE_DIR"
+fi
 
 # ─── Banner ───────────────────────────────────────────────────────────────────
 echo -e "${BOLD}"
@@ -179,7 +242,7 @@ echo "╚═══════════════════════�
 echo -e "${NC}"
 
 # ─── Resolve ISO URL and SHA256 ───────────────────────────────────────────────
-if [[ -z "$OPT_ISO_URL" ]]; then
+if [[ -z "$OPT_ISO" && -z "$OPT_ISO_URL" ]]; then
     info "Fetching latest release info from GitHub..."
     RELEASE_JSON=$(curl -fsSL "$GITHUB_API" 2>/dev/null) || die "Failed to fetch release info from GitHub API" 2
 
@@ -191,22 +254,39 @@ if [[ -z "$OPT_ISO_URL" ]]; then
         fi
         SHA256SUMS_URL=$(echo "$RELEASE_JSON" | jq -r '[.assets[] | select(.name == "SHA256SUMS")] | first | .browser_download_url // empty')
     else
-        # Fallback: grep/sed (works without jq but fragile with unusual filenames)
-        OPT_ISO_URL=$(echo "$RELEASE_JSON" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*amd64[^"]*\.iso"' | head -1 | sed 's/.*"browser_download_url"[[:space:]]*:[[:space:]]*"//;s/"$//')
+        # Fallback: grep/sed (works without jq but fragile with unusual filenames).
+        # asset_url <name regex>: first matching browser_download_url, or
+        # nothing. A release without that asset is a normal answer here, so
+        # grep finding no match must not abort the script under pipefail.
+        asset_url() {
+            echo "$RELEASE_JSON" \
+                | { grep -o "\"browser_download_url\"[[:space:]]*:[[:space:]]*\"[^\"]*$1\"" || true; } \
+                | head -1 \
+                | sed 's/.*"browser_download_url"[[:space:]]*:[[:space:]]*"//;s/"$//'
+        }
+        OPT_ISO_URL=$(asset_url 'amd64[^"]*\.iso')
         if [[ -z "$OPT_ISO_URL" ]]; then
-            OPT_ISO_URL=$(echo "$RELEASE_JSON" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*\.iso"' | head -1 | sed 's/.*"browser_download_url"[[:space:]]*:[[:space:]]*"//;s/"$//')
+            OPT_ISO_URL=$(asset_url '\.iso')
         fi
-        SHA256SUMS_URL=$(echo "$RELEASE_JSON" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*SHA256SUMS"' | head -1 | sed 's/.*"browser_download_url"[[:space:]]*:[[:space:]]*"//;s/"$//')
+        SHA256SUMS_URL=$(asset_url 'SHA256SUMS')
     fi
 
     if [[ -z "$OPT_ISO_URL" ]]; then
-        die "No ISO asset found in the latest release" 2
+        echo "" >&2
+        warn "No ISO asset found in the latest release." >&2
+        echo "Prebuilt ISOs may not be published yet. Build one and boot it instead:" >&2
+        echo "  git clone https://github.com/nirholas/pai.git && cd pai" >&2
+        echo "  docker build -f Dockerfile.build -t pai-builder ." >&2
+        echo "  docker run --privileged --rm -v \"\$PWD/output:/output\" pai-builder" >&2
+        echo "  bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso" >&2
+        echo "" >&2
+        die "No ISO to download. Use --iso with a locally built ISO." 2
     fi
 
     if [[ -n "$SHA256SUMS_URL" ]]; then
         SHA256SUMS_CONTENT=$(curl -fsSL "$SHA256SUMS_URL" 2>/dev/null) || die "Failed to download SHA256SUMS" 2
         ISO_FILENAME=$(basename "$OPT_ISO_URL")
-        OPT_SHA256=$(echo "$SHA256SUMS_CONTENT" | grep -F "$ISO_FILENAME" | awk '{print $1}')
+        OPT_SHA256=$(echo "$SHA256SUMS_CONTENT" | { grep -F "$ISO_FILENAME" || true; } | head -1 | awk '{print $1}')
     fi
 
     if [[ -z "$OPT_SHA256" ]]; then
@@ -214,21 +294,33 @@ if [[ -z "$OPT_ISO_URL" ]]; then
     fi
 fi
 
-ISO_FILENAME=$(basename "$OPT_ISO_URL")
-ISO_PATH="$CACHE_DIR/$ISO_FILENAME"
+if [[ -n "$OPT_ISO" ]]; then
+    ISO_PATH="$OPT_ISO"
+    info "ISO: $ISO_PATH (local file)"
+else
+    ISO_FILENAME=$(basename "$OPT_ISO_URL")
+    ISO_PATH="$CACHE_DIR/$ISO_FILENAME"
+    info "ISO: $ISO_FILENAME"
+    info "SHA256: $OPT_SHA256"
+fi
 
-info "ISO: $ISO_FILENAME"
-info "SHA256: $OPT_SHA256"
+# ─── Local ISO: optional verification, never downloaded or deleted ───────────
+NEED_DOWNLOAD=true
+if [[ -n "$OPT_ISO" ]]; then
+    NEED_DOWNLOAD=false
+    if [[ -n "$OPT_SHA256" ]]; then
+        info "Verifying SHA256..."
+        if [[ "$(sha256_of "$ISO_PATH")" != "$OPT_SHA256" ]]; then
+            die "SHA256 mismatch on $ISO_PATH. The file was left in place." 2
+        fi
+        success "SHA256 verified."
+    fi
+fi
 
 # ─── Check cache ─────────────────────────────────────────────────────────────
-NEED_DOWNLOAD=true
-if [[ -f "$ISO_PATH" ]]; then
-    info "Found cached ISO at $ISO_PATH — verifying..."
-    if [[ "$PLATFORM" == "linux" ]]; then
-        CACHED_SHA=$(sha256sum "$ISO_PATH" | awk '{print $1}')
-    else
-        CACHED_SHA=$(shasum -a 256 "$ISO_PATH" | awk '{print $1}')
-    fi
+if [[ -z "$OPT_ISO" && -f "$ISO_PATH" ]]; then
+    info "Found cached ISO at $ISO_PATH. Verifying..."
+    CACHED_SHA=$(sha256_of "$ISO_PATH")
 
     if [[ "$CACHED_SHA" == "$OPT_SHA256" ]]; then
         success "Cache hit — SHA256 verified."
@@ -249,11 +341,7 @@ if [[ "$NEED_DOWNLOAD" == true ]]; then
 
     # Verify SHA256
     info "Verifying SHA256..."
-    if [[ "$PLATFORM" == "linux" ]]; then
-        DL_SHA=$(sha256sum "$ISO_PATH" | awk '{print $1}')
-    else
-        DL_SHA=$(shasum -a 256 "$ISO_PATH" | awk '{print $1}')
-    fi
+    DL_SHA=$(sha256_of "$ISO_PATH")
 
     if [[ "$DL_SHA" != "$OPT_SHA256" ]]; then
         rm -f "$ISO_PATH"
@@ -263,14 +351,31 @@ if [[ "$NEED_DOWNLOAD" == true ]]; then
 fi
 
 # ─── Check / Install QEMU ────────────────────────────────────────────────────
+# confirm_qemu_install: ask before installing anything. Without a terminal
+# there is nobody to ask, so stop and leave the command for the user to run.
+confirm_qemu_install() {
+    if ! can_ask; then
+        die "No terminal to confirm the install on. Run the install command above, then run try.sh again." 3
+    fi
+    if ! ask "Install QEMU now? [Y/n] "; then
+        die "No answer received. Run the install command above, then run try.sh again." 3
+    fi
+    case "${REPLY:-Y}" in
+        [Yy]|[Yy]es) ;;
+        *) die "QEMU installation cancelled." 4 ;;
+    esac
+}
+
 install_qemu_linux() {
     if [[ ! -f /etc/os-release ]]; then
         die "Cannot detect Linux distribution. Please install QEMU manually:\n  sudo apt-get install qemu-system-x86 qemu-utils" 1
     fi
 
-    # shellcheck source=/dev/null
-    source /etc/os-release
-    local distro_id="${ID:-unknown}"
+    # Parse ID rather than sourcing the file: os-release also sets VERSION,
+    # which is readonly in this script, and sourcing it aborts the run.
+    local distro_id
+    distro_id="$(sed -n 's/^ID=//p' /etc/os-release | head -1 | tr -d "\"'")"
+    distro_id="${distro_id:-unknown}"
 
     local -a cmd=()
     local cmd_display=""
@@ -297,11 +402,7 @@ install_qemu_linux() {
     warn "QEMU is not installed. PAI needs it to run the VM."
     echo -e "Install command: ${BOLD}${cmd_display}${NC}"
     echo ""
-    read -rp "Install QEMU now? [Y/n] " answer
-    case "${answer:-Y}" in
-        [Yy]|[Yy]es|"") ;;
-        *) die "QEMU installation cancelled." 4 ;;
-    esac
+    confirm_qemu_install
 
     "${cmd[@]}" || die "QEMU installation failed." 3
 }
@@ -322,11 +423,7 @@ install_qemu_macos() {
     warn "QEMU is not installed. PAI needs it to run the VM."
     echo -e "Install command: ${BOLD}brew install qemu${NC}"
     echo ""
-    read -rp "Install QEMU now? [Y/n] " answer
-    case "${answer:-Y}" in
-        [Yy]|[Yy]es|"") ;;
-        *) die "QEMU installation cancelled." 4 ;;
-    esac
+    confirm_qemu_install
 
     "$brew_bin" install qemu || die "QEMU installation failed." 3
 }
@@ -450,7 +547,9 @@ cleanup() {
     rm -f "$QMP_SOCK"
 
     echo ""
-    if [[ "$OPT_KEEP" == true ]]; then
+    if [[ -n "$OPT_ISO" ]]; then
+        info "Your ISO is untouched at: $ISO_PATH"
+    elif [[ "$OPT_KEEP" == true ]]; then
         info "ISO preserved at: $ISO_PATH"
     else
         rm -f "$ISO_PATH"
@@ -482,10 +581,15 @@ echo -e "► PAI is booting in a VM window."
 echo -e "► In about 30 seconds, open ${BOLD}http://localhost:${OPT_PORT}${NC} in your browser to"
 echo -e "  access Open WebUI. (The same URL works from inside the VM too.)"
 echo -e "► Close the VM window or press Ctrl+C in this terminal to quit."
-echo -e "► Nothing is written to your host. The ISO is cached at:"
-echo -e "  ${CYAN}${ISO_PATH}${NC}"
-if [[ "$OPT_KEEP" != true ]]; then
-    echo -e "  (pass --keep to preserve it)"
+if [[ -n "$OPT_ISO" ]]; then
+    echo -e "► Nothing is written to your host. Booting your ISO at:"
+    echo -e "  ${CYAN}${ISO_PATH}${NC}"
+else
+    echo -e "► Nothing is written to your host. The ISO is cached at:"
+    echo -e "  ${CYAN}${ISO_PATH}${NC}"
+    if [[ "$OPT_KEEP" != true ]]; then
+        echo -e "  (pass --keep to preserve it)"
+    fi
 fi
 
 if [[ "$OPT_HEADLESS" == true ]]; then

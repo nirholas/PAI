@@ -21,6 +21,19 @@ a real USB boot.
     irm https://pai.direct/try.ps1 | iex
     ```
 
+!!! note "No prebuilt ISO yet?"
+
+    The script downloads the ISO attached to the latest GitHub release. While
+    a release carries checksums only, it stops with `No ISO asset found in the
+    latest release`. Build the ISO and boot that instead:
+
+    ```bash
+    git clone https://github.com/nirholas/pai.git && cd pai
+    docker build -f Dockerfile.build -t pai-builder .
+    docker run --privileged --rm -v "$PWD/output:/output" pai-builder
+    bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso
+    ```
+
 ## Requirements
 
 - 8 GB RAM (4 GB minimum, pass `--ram 4096` and `--force-low-ram`)
@@ -44,8 +57,9 @@ a real USB boot.
 
 | Flag | Default | Purpose |
 |---|---|---|
+| `--iso <path>` | none | Boot a local ISO (Linux/macOS `try.sh`), for example one you [built from source](../advanced/building-from-source.md). Nothing is downloaded and the file is never deleted |
 | `--iso-url <url>` | latest release | Override the ISO download source |
-| `--sha256 <hex>` | from SHA256SUMS | Required if `--iso-url` is set |
+| `--sha256 <hex>` | from SHA256SUMS | Required if `--iso-url` is set; optional check with `--iso` |
 | `--ram <MB>` | 8192 | VM memory |
 | `--cpus <n>` | min(4, nproc/2) | vCPU count |
 | `--keep` | off | Don't delete the cached ISO |
