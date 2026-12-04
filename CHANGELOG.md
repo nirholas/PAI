@@ -54,6 +54,10 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
   Without a terminal it prints the install command and stops.
 - `try.sh` explains itself when the latest release has no ISO attached.
   Without `jq` installed it exited 1 with no message at all.
+- `pai flash` and `pai try` run on Debian and Ubuntu. The `pai` wrapper
+  started the bash flashers with `sh`, which is dash there, so both
+  commands died with `set: Illegal option -o pipefail`. `pai flash --help`
+  and `pai try --help` now show the options the underlying script accepts.
 
 ### Added
 

@@ -104,28 +104,30 @@ cmd_version() {
   printf 'Latest PAI release: %s\n' "$(fetch_latest_version)"
 }
 
+# flash.sh and try.sh are bash scripts. Handing them to sh fails wherever sh
+# is not bash (dash on Debian and Ubuntu rejects `set -o pipefail`).
 cmd_flash() {
-  if [ "${1-}" = "--help" ]; then
-    printf 'Usage: pai flash\n\nFlash PAI to a USB drive interactively.\n'
-    return 0
-  fi
   _flash_script="${PAI_LIBEXEC}/flash.sh"
   if [ ! -f "$_flash_script" ]; then
     die "flash.sh not found at ${_flash_script}"
   fi
-  exec sh "$_flash_script" "$@"
+  need_cmd bash
+  if [ "${1-}" = "--help" ]; then
+    printf 'Usage: pai flash [options]\n\nFlash PAI to a USB drive interactively. Needs root: sudo pai flash\n\n'
+  fi
+  exec bash "$_flash_script" "$@"
 }
 
 cmd_try() {
-  if [ "${1-}" = "--help" ]; then
-    printf 'Usage: pai try\n\nLaunch PAI in a local VM using QEMU.\n'
-    return 0
-  fi
   _try_script="${PAI_LIBEXEC}/try.sh"
   if [ ! -f "$_try_script" ]; then
     die "try.sh not found at ${_try_script}"
   fi
-  exec sh "$_try_script" "$@"
+  need_cmd bash
+  if [ "${1-}" = "--help" ]; then
+    printf 'Usage: pai try [options]\n\nLaunch PAI in a local VM using QEMU.\n\n'
+  fi
+  exec bash "$_try_script" "$@"
 }
 
 cmd_verify() {
