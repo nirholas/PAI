@@ -162,6 +162,29 @@ check_docs "amd64" "$REPO_ROOT/Dockerfile.build" pai-builder \
 check_docs "arm64" "$REPO_ROOT/arm64/Dockerfile.build" pai-builder-arm64 \
     "$REPO_ROOT/arm64/README.md"
 
+# ─── File modes ───────────────────────────────────────────────────────────────
+# live-build copies includes into the image with the mode they have on disk,
+# and the Dockerfiles only chmod a hand-picked list. Anything that has to run
+# must therefore be executable in git itself, or a native build ships it as a
+# plain file.
+echo ""
+echo "=== hooks and installed tools are executable in git ==="
+
+NOT_EXECUTABLE="$(git -C "$REPO_ROOT" ls-files -s -- \
+        'config/hooks/live' 'arm64/config/hooks/live' 'shared/hooks/live' \
+        'desktop/config/hooks/live' 'web/config/hooks/live' \
+        'config/includes.chroot_after_packages/usr/local/bin' \
+        'arm64/config/includes.chroot_after_packages/usr/local/bin' \
+        'shared/includes/usr/local/bin' \
+        'desktop/config/includes.chroot_after_packages/usr/local/bin' \
+        'web/config/includes.chroot_after_packages/usr/local/bin' \
+    | awk '$1 == "100644" { print $4 }')"
+if [[ -z "$NOT_EXECUTABLE" ]]; then
+    pass "every build hook and /usr/local/bin tool has the executable bit"
+else
+    fail "every build hook and /usr/local/bin tool has the executable bit (missing on: $(echo "$NOT_EXECUTABLE" | tr '\n' ' '))"
+fi
+
 echo ""
 echo "════════════════════════════════"
 echo "Results: $PASS passed, $FAIL failed, $TOTAL total"
