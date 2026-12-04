@@ -54,6 +54,18 @@ Build instructions:
 - **AMD64**: [`docs/src/advanced/building-from-source.md`](docs/src/advanced/building-from-source.md)
 - **ARM64**: [`arm64/README.md`](arm64/README.md)
 
+Before changing anything, run the test suites. They need `fakeroot` and
+`node` in addition to the packages above, and they never build an image or
+touch a device:
+
+```bash
+sudo apt-get install -y fakeroot nodejs
+bash scripts/run-tests.sh
+```
+
+A bug fix should come with a test that fails without it. The suites live
+next to the scripts they cover (`scripts/*.tests.sh`, `scripts/test-*.mjs`).
+
 > **Tip:** Use the Docker build path (`Dockerfile.build`) when you need
 > byte-for-byte reproducibility. The host-native path is faster for quick
 > iteration.
@@ -105,6 +117,7 @@ Before marking a PR ready for review, confirm:
 - [ ] No generated artifacts committed (ISOs, squashfs images, `*.iso`,
       `output/`)
 - [ ] `shellcheck` passes on any modified scripts
+- [ ] `bash scripts/run-tests.sh` passes (no root, Docker or network needed)
 - [ ] CI is green
 
 Fill in the PR description template. A good description saves review

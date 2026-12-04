@@ -83,25 +83,22 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut
 
 <section id="start">
   <h2 class="sec">Get started</h2>
-  <p class="sub">Install it, then run your first command.</p>
-  <pre><code>git clone https://github.com/nirholas/PAI.git</code></pre>
-  
+  <p class="sub">Prebuilt ISOs are not published yet. Clone, check your checkout, build the ISO, then flash it.</p>
+  <pre><code>git clone https://github.com/nirholas/PAI.git &amp;&amp; cd PAI
+bash scripts/run-tests.sh
+docker build -f Dockerfile.build -t pai-builder .
+docker run --privileged --rm -v &quot;$PWD/output:/output&quot; pai-builder
+sudo bash scripts/flash.sh --local-iso output/live-image-amd64.hybrid.iso</code></pre>
   <p><a href="./getting-started.md">Read the full getting started guide</a></p>
 </section>
 
 <section id="examples">
   <h2 class="sec">Examples</h2>
   <p class="sub">Taken directly from this repository's documentation.</p>
-  <pre><code>&gt; git clone https://github.com/nirholas/pai.git &amp;&amp; cd pai
-&gt; docker build -f Dockerfile.build -t pai-builder .
-&gt; docker run --privileged --rm -v &quot;$PWD/output:/output&quot; pai-builder
-&gt; # ISO appears at output/live-image-amd64.hybrid.iso
-&gt;</code></pre><pre><code># One-command download and flash (Linux/macOS):
-curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash</code></pre><pre><code># Download the ISO
-curl -LO https://github.com/nirholas/pai/releases/latest/download/pai.iso
-
-# Flash to USB (replace /dev/sdX with your USB device)
-sudo dd if=pai.iso of=/dev/sdX bs=4M status=progress &amp;&amp; sync</code></pre>
+  <pre><code># Boot the ISO you built in a VM before flashing it
+bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso</code></pre><pre><code># Verify the ISO you built
+cd output &amp;&amp; sha256sum -c live-image-amd64.hybrid.iso.sha256</code></pre><pre><code># Flash by hand (replace /dev/sdX with your USB device)
+sudo dd if=output/live-image-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress &amp;&amp; sync</code></pre>
   <p><a href="./examples.md">More examples</a></p>
 </section>
 

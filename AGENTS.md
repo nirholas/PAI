@@ -36,11 +36,22 @@ A complete private computer on a USB stick. PAI is a bootable Debian 12 Linux di
 
 ## Setup
 
-No package manifest is checked in. Follow the installation steps in `README.md`.
+The repository root has no package manifest: the ISO is built with Debian live-build inside Docker (`Dockerfile.build` + `build.sh`, see `README.md`). The website under `website/` is a separate Astro project with its own `package.json`.
 
 ## Commands
 
-No build, test or lint scripts are declared in the tree. Verify changes by running the project as `README.md` describes.
+- `bash scripts/run-tests.sh` runs every test suite that needs neither root, Docker nor a network connection. Run it before and after a change. Exit 0 means all passed, 1 means a suite failed, 2 means a suite could not run because a tool (`fakeroot`, `node`, `script`, `setsid`) is missing.
+- Individual suites: `scripts/build.sh.tests.sh` (ISO export, file modes, firewall hook), `scripts/flash.sh.tests.sh`, `scripts/flash-usb.sh.tests.sh`, `scripts/try.sh.tests.sh`, `scripts/pai.tests.sh`, `scripts/test-doc-links.mjs` (README links, hook table, project tree), `scripts/test-imager-manifest.mjs`.
+- The suites replace `lb`, `lsblk`, `dd`, `curl`, `sudo` and QEMU with stand-ins on `PATH`. They never build an image, write to a device or install anything.
+- Build the ISO: `docker build -f Dockerfile.build -t pai-builder .` then `docker run --privileged --rm -v "$PWD/output:/output" pai-builder`. It needs about 32 GB of disk and downloads several GB.
+- Website: `cd website && npm ci && npm run build`.
+- `scripts/flash.ps1.tests.ps1` and `scripts/try.ps1.tests.ps1` are Pester v5 suites for the Windows scripts and need PowerShell.
+
+## Things that must stay in sync
+
+- `config/` (amd64) and `arm64/config/` are parallel trees, and `shared/` feeds the `desktop/` and `web/` editions. A fix to a hook in one tree usually belongs in the others. `scripts/build.sh.tests.sh` enforces this for the firewall hook.
+- `scripts/flash.sh` and `arm64/scripts/flash.sh` may differ only in the `ARCH=` default. `scripts/flash-usb.sh` and `arm64/scripts/flash-usb.sh` are identical.
+- The README "Hook Reference" table and "Project Structure" tree are checked against the tree by `scripts/test-doc-links.mjs`.
 
 ## Conventions
 

@@ -72,6 +72,10 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
   Without a terminal it prints the install command and stops.
 - `try.sh` explains itself when the latest release has no ISO attached.
   Without `jq` installed it exited 1 with no message at all.
+- `docs/examples.md` no longer starts its build commands with `> `, which
+  made a pasted line redirect output into a file named `git` instead of
+  running. `docs/getting-started.md` now walks through check, build, try
+  and flash instead of ending at `git clone`.
 - `pai flash` and `pai try` run on Debian and Ubuntu. The `pai` wrapper
   started the bash flashers with `sh`, which is dash there, so both
   commands died with `set: Illegal option -o pipefail`. `pai flash --help`
@@ -79,6 +83,9 @@ Release process is documented in [docs/src/RELEASE.md](docs/src/RELEASE.md).
 
 ### Added
 
+- `bash scripts/run-tests.sh` runs every offline test suite (build export,
+  flashers, `try.sh`, the `pai` wrapper, documentation links) in one go. No
+  root, Docker or network needed.
 - `try.sh --iso PATH` boots a local ISO in QEMU, so an image built from
   source can be tried in a VM before any release ISO is published. Nothing is
   downloaded or cached and the file is never deleted. `--sha256` is an

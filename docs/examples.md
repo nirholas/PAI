@@ -1,86 +1,70 @@
 # PAI examples
 
-Private AI on a bootable USB drive. Your secure, offline-first AI assistant — carry it anywhere, leave no trace.
+Copy-paste snippets for building, trying and flashing PAI. Run them from the root of a checkout unless a snippet says otherwise.
 
-## Example 1
-
-```bash
-> git clone https://github.com/nirholas/pai.git && cd pai
-> docker build -f Dockerfile.build -t pai-builder .
-> docker run --privileged --rm -v "$PWD/output:/output" pai-builder
-> # ISO appears at output/live-image-amd64.hybrid.iso
->
-```
-
-## Example 2
+## Build the amd64 ISO
 
 ```bash
-# One-command download and flash (Linux/macOS):
-curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash
+git clone https://github.com/nirholas/PAI.git && cd PAI
+docker build -f Dockerfile.build -t pai-builder .
+docker run --privileged --rm -v "$PWD/output:/output" pai-builder
+# ISO appears at output/live-image-amd64.hybrid.iso, checksum next to it
 ```
 
-## Example 3
+## Build the ARM64 ISO
 
 ```bash
-# Download the ISO
-curl -LO https://github.com/nirholas/pai/releases/latest/download/pai.iso
-
-# Flash to USB (replace /dev/sdX with your USB device)
-sudo dd if=pai.iso of=/dev/sdX bs=4M status=progress && sync
+cd arm64
+docker build -f Dockerfile.build -t pai-builder-arm64 .
+docker run --privileged --rm -v "$PWD/output:/pai/output" pai-builder-arm64
+# ISO appears at arm64/output/live-image-arm64.hybrid.iso
 ```
 
-## Example 4
+On an x86 host, register QEMU binfmt handlers first and pass `--platform linux/arm64` to both commands. See [arm64/README.md](https://github.com/nirholas/PAI/blob/main/arm64/README.md).
 
-```text
-USB plugged in → BIOS/UEFI selects USB → GRUB/ISOLINUX loads kernel
-    → Debian live-boot mounts squashfs from USB
-    → systemd starts services:
-        1. MAC address randomization (pai-mac-spoof.service)
-        2. UFW firewall (deny incoming, allow outgoing, localhost only)
-        3. Ollama LLM server (localhost:11434)
-        4. Chat UI web server (localhost:8080)
-        5. NetworkManager (Wi-Fi/Ethernet)
-    → Auto-login on tty1 → Sway (Wayland) launches
-    → Firefox ESR opens to localhost:8080 (Chat UI)
+## Verify the ISO you built
+
+```bash
+cd output && sha256sum -c live-image-amd64.hybrid.iso.sha256
 ```
 
-## Example 5
+## Boot the ISO in a VM
 
-```text
-┌─────────────────────────────────────────────┐
-│              Security Defaults              │
-├─────────────────────────────────────────────┤
-│ ✓ MAC randomized on every boot              │
-│ ✓ Firewall: deny incoming, localhost only   │
-│ ✓ No SSH server enabled by default          │
-│ ✓ GPG configured with SHA-512 + AES-256     │
-│ ✓ Tor pre-configured (opt-in activation)    │
-│ ✓ WireGuard available for VPN tunnels       │
-│ ✓ LUKS available for encrypted volumes      │
-│ ✓ No telemetry, no analytics, no phoning    │
-│   home — ever                               │
-│ ✓ Firefox ESR with hardened policies        │
-│ ✓ Automatic memory wipe on shutdown         │
-└─────────────────────────────────────────────┘
+```bash
+bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso
 ```
 
-## Example 6
+More memory and CPUs, on a different host port:
+
+```bash
+bash scripts/try.sh --iso output/live-image-amd64.hybrid.iso --ram 16384 --cpus 8 --port 9090
+```
+
+Or with QEMU directly:
 
 ```bash
 qemu-system-x86_64 \
-  -cdrom pai.iso \
+  -cdrom output/live-image-amd64.hybrid.iso \
   -m 4096 \
   -smp 2 \
   -enable-kvm    # Linux only; omit on macOS/Windows
 ```
 
-## Example 7
+## Flash the ISO you built
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash
+sudo bash scripts/flash.sh --local-iso output/live-image-amd64.hybrid.iso
 ```
 
-## Example 8
+With the checksum checked before anything is erased:
+
+```bash
+sudo bash scripts/flash.sh \
+  --local-iso output/live-image-amd64.hybrid.iso \
+  --sha256 "$(cut -d' ' -f1 output/live-image-amd64.hybrid.iso.sha256)"
+```
+
+## Flash by hand with dd (Linux)
 
 ```bash
 # Find your USB device
@@ -89,9 +73,34 @@ lsblk -d -o NAME,SIZE,MODEL,TRAN | grep usb
 # Unmount if mounted
 sudo umount /dev/sdX*
 
-# Flash
-sudo dd if=pai.iso of=/dev/sdX bs=4M status=progress && sync
+# Flash (replace /dev/sdX with your USB device)
+sudo dd if=output/live-image-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress && sync
 ```
 
+## Download and flash a published ISO
 
-Every snippet above is taken from the [repository documentation](https://github.com/nirholas/PAI#readme).
+These work once an ISO is published. Until then the script stops and tells you to use `--local-iso`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash
+```
+
+For an ARM64 machine:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash -s -- --arch arm64
+```
+
+## Inside PAI
+
+```bash
+# Route all traffic through Tor, and turn it off again
+sudo pai-privacy on
+sudo pai-privacy off
+
+# Pull another model and chat from the terminal
+ollama pull llama3.1
+ollama run llama3.1 "Explain quantum computing in simple terms"
+```
+
+Every snippet above matches the [repository documentation](https://github.com/nirholas/PAI#readme).

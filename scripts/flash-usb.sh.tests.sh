@@ -124,6 +124,15 @@ check_script "scripts/flash-usb.sh" "$REPO_ROOT/scripts/flash-usb.sh" amd64
 check_script "arm64/scripts/flash-usb.sh" "$REPO_ROOT/arm64/scripts/flash-usb.sh" arm64
 
 echo ""
+echo "=== copies ==="
+: > "$OUT"
+if cmp -s "$REPO_ROOT/scripts/flash-usb.sh" "$REPO_ROOT/arm64/scripts/flash-usb.sh"; then
+    pass "scripts/flash-usb.sh and arm64/scripts/flash-usb.sh are identical"
+else
+    fail "scripts/flash-usb.sh and arm64/scripts/flash-usb.sh are identical"
+fi
+
+echo ""
 echo "════════════════════════════════"
 echo "Results: $PASS passed, $FAIL failed, $TOTAL total"
 echo "════════════════════════════════"
