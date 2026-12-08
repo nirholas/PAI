@@ -12,7 +12,7 @@ description: Short, realistic vignettes showing how people use PAI — and the c
 Each vignette is a sketch, not a prescription. The caveats matter as
 much as the setup: PAI is a tool, not a guarantee. If you intend to rely
 on any of these flows for safety, read
-[../../SECURITY.md](../security.md),
+[Security](../security.md),
 [../../PRIVACY.md](../PRIVACY.md), and
 [../../ETHICS.md](../ETHICS.md) first.
 
@@ -29,7 +29,7 @@ scenario-specific guides:
 - [local-ai-assistant.md](local-ai-assistant.md) — private RAG over
   your own documents with a local LLM (AI).
 
-For breakage, see [../troubleshooting.md](../advanced/troubleshooting.md) and
+For breakage, see [Troubleshooting](../advanced/troubleshooting.md) and
 [../../KNOWN_ISSUES.md](../KNOWN_ISSUES.md).
 
 ---
@@ -69,7 +69,7 @@ Sessions can be used offline on flights.
 
 **Caveats / risks:** Small models hallucinate more than large cloud
 models. Performance on a travel laptop is limited; check
-[../../BENCHMARKS.md](../../BENCHMARKS.md) before committing. Hotel
+[Hardware requirements](../usage/hardware.md) before committing. Hotel
 Wi-Fi is still untrusted for anything else you do.
 
 ---
@@ -155,5 +155,5 @@ workshop.
 
 Have your own use case? Open a PR adding it. Keep vignettes short
 (≤15 lines), include the caveats honestly, and cross-link to
-[../troubleshooting.md](../advanced/troubleshooting.md) or
+[Troubleshooting](../advanced/troubleshooting.md) or
 [../../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) where relevant.

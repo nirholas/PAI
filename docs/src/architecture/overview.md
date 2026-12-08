@@ -7,9 +7,7 @@ updated: 2026-04-17
 
 # Architecture Overview
 
-This is the extended tour. The [root ARCHITECTURE.md](../../ARCHITECTURE.md)
-is a one-screen summary; the page you are reading goes one level deeper and
-points into [components.md](components.md) and [data-flow.md](data-flow.md)
+This is the extended tour. This page is the extended tour of how PAI is put together. It points into [components.md](components.md) and [data-flow.md](data-flow.md)
 for specifics.
 
 ## System at a glance
@@ -67,8 +65,7 @@ layer entirely — that is the amnesic guarantee.
 
 ## Persistence overlay
 
-When the user chooses persistence at first boot, [scripts for
-prompt 10](../../prompts/10-encrypted-persistence.md) create a second
+When the user chooses persistence at first boot, [pai-persistence-setup](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-persistence-setup) creates a second
 partition on the USB, format it as **LUKS2** (argon2id, `--sector-size
 4096`), and write a `persistence.conf` inside that selects which paths get
 overlaid. The defaults are:
@@ -87,7 +84,7 @@ on reboot. This is why Ollama model weights survive but `/tmp` does not.
 ## Session
 
 `greetd` autostarts Sway after a successful LUKS unlock (or immediately in
-amnesic mode). The session is defined by `config/sway/config` in the repo
+amnesic mode). The session is defined by [`sway/config`](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/sway/config) in the repo
 and includes:
 
 - Waybar with Tor / Ollama / battery / network indicators.
@@ -137,19 +134,18 @@ See [SECURITY.md](../security.md) for the full threat model.
 
 | Concept                    | Path                                                                               |
 | -------------------------- | ---------------------------------------------------------------------------------- |
-| Build entry points         | [build.sh](../../build.sh), [arm64/build.sh](../../arm64/build.sh)                 |
-| Chroot builder image       | [Dockerfile.build](../../Dockerfile.build)                                         |
-| Per-step prompts           | [prompts/](../../prompts/)                                                         |
-| Per-step scripts (AMD64)   | [scripts/](../../scripts/)                                                         |
-| Per-step scripts (ARM64)   | [arm64/scripts/](../../arm64/scripts/)                                             |
-| Config overlay             | [config/](../../config/)                                                           |
-| MAC spoof dispatcher       | [prompts/05-mac-spoofing.md](../../prompts/05-mac-spoofing.md)                     |
-| Firewall rules             | [prompts/06-firewall-hardening.md](../../prompts/06-firewall-hardening.md)         |
-| LUKS persistence           | [prompts/10-encrypted-persistence.md](../../prompts/10-encrypted-persistence.md)   |
-| Tor integration            | [prompts/11-tor-privacy-mode.md](../../prompts/11-tor-privacy-mode.md)             |
-| Ollama + model manager     | [prompts/12-ollama-integration.md](../../prompts/12-ollama-integration.md)         |
-| Firefox policies           | [config/firefox/policies.json](../../config/firefox/)                              |
-| Sway / Waybar              | [config/sway/](../../config/sway/), [config/waybar/](../../config/waybar/)         |
+| Build entry points         | [build.sh](https://github.com/nirholas/pai/blob/main/build.sh), [arm64/build.sh](https://github.com/nirholas/pai/blob/main/arm64/build.sh)                 |
+| Chroot builder image       | [Dockerfile.build](https://github.com/nirholas/pai/blob/main/Dockerfile.build)                                         |
+| Per-step scripts (AMD64)   | [scripts/](https://github.com/nirholas/pai/tree/main/scripts)                                                         |
+| Per-step scripts (ARM64)   | [arm64/scripts/](https://github.com/nirholas/pai/tree/main/arm64/scripts)                                             |
+| Config overlay             | [config/](https://github.com/nirholas/pai/tree/main/config)                                                           |
+| MAC spoof dispatcher       | [0450-mac-spoof.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0450-mac-spoof.hook.chroot) |
+| Firewall rules             | [0500-firewall.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0500-firewall.hook.chroot) |
+| LUKS persistence           | [pai-persistence-setup](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-persistence-setup) |
+| Tor integration            | [0550-tor-config.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0550-tor-config.hook.chroot) |
+| Ollama + model manager     | [0100-install-ollama.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0100-install-ollama.hook.chroot) |
+| Firefox policies           | [0800-configure-networking-privacy.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0800-configure-networking-privacy.hook.chroot) |
+| Sway / Waybar              | [sway/config](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/sway/config), [waybar/config](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/waybar/config) |
 
 See also [components.md](components.md) for per-component detail and
 [data-flow.md](data-flow.md) for traced flows.

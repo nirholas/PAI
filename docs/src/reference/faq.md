@@ -12,7 +12,7 @@ You're looking at the docs-site FAQ. The repo-root FAQ lives at
 release. If your question isn't here, check
 [known issues](../KNOWN_ISSUES.md), the
 [troubleshooting guide](../usage/troubleshooting.md), or ask via
-[SUPPORT.md](../../SUPPORT.md).
+[SUPPORT.md](https://github.com/nirholas/pai/blob/main/SUPPORT.md).
 
 Terms in **bold-ish** code are links to the [glossary](./glossary.md).
 
@@ -58,7 +58,7 @@ AI + crypto), reproducibly built, and signed with
 
 ### Is PAI free?
 
-Yes. PAI is free and open source. See [LICENSE](../../LICENSE).
+Yes. PAI is free and open source. See [LICENSE](https://github.com/nirholas/pai/blob/main/LICENSE).
 
 ### Who makes PAI?
 
@@ -257,7 +257,7 @@ intent.
 
 ### Can I use PAI commercially?
 
-Yes, within the license. See [LICENSE](../../LICENSE) and
+Yes, within the license. See [LICENSE](https://github.com/nirholas/pai/blob/main/LICENSE) and
 [GOVERNANCE.md](../governance.md).
 
 ---

@@ -26,9 +26,9 @@ deliberate — see [PHILOSOPHY.md](PHILOSOPHY.md).
 
 ## 2. ISO release deployment
 
-ISOs are built in CI by
-[.github/workflows/build.yml](../.github/workflows/build.yml) and
-attached to a GitHub Release when a `v*` tag is pushed. The complete
+ISOs are built with [build.sh](https://github.com/nirholas/pai/blob/main/build.sh) (and `arm64/build.sh`)
+inside the image defined by [Dockerfile.build](https://github.com/nirholas/pai/blob/main/Dockerfile.build), then
+attached to a GitHub Release by the release captain. The complete
 runbook — tag format, signing, announcement, post-release checks —
 lives in [RELEASE.md](RELEASE.md). This page covers only the
 deployment-adjacent concerns.
@@ -41,7 +41,7 @@ re-redistribute the ISO themselves.
 
 ## 3. Website deployment
 
-The website lives under [../website/](../website/) and is built with
+The website lives under [website](https://github.com/nirholas/pai/tree/main/website) and is built with
 [Astro](https://astro.build). Deployment is driven by
 [.github/workflows/pages-deploy.yml](https://github.com/nirholas/PAI/blob/main/.github/workflows/pages-deploy.yml).
 

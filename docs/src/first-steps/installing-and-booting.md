@@ -213,12 +213,6 @@ If you want the most tamper-evident install — the drive **is** PAI and nothing
 
     Expected result: the script prints a green "Flash complete" banner, lists the device path it wrote to (for example `\\.\PhysicalDrive2`), and tells you it is safe to remove the drive.
 
-    ![flash.ps1 running in an elevated PowerShell window, showing the download progress bar](../images/flash-ps1-running.png)
-    *`flash.ps1` mid-run: the script downloads and verifies the ISO, then writes it raw to the USB drive.*
-
-    ![flash.ps1 success banner after writing PAI to a USB drive](../images/flash-ps1-success.png)
-    *The success banner tells you which `PhysicalDriveN` was written and that it is safe to remove.*
-
     ### Rufus (graphical alternative)
 
     If you prefer a graphical tool, **Rufus** is a good fallback. It is free and open source.
@@ -231,8 +225,7 @@ If you want the most tamper-evident install — the drive **is** PAI and nothing
 
     4. When prompted "ISOHybrid image detected", select **Write in DD Image mode**. This is critical — ISO mode will produce a non-bootable drive.
 
-       ![Rufus — DD image mode dialog (graphical alternative). Select "Write in DD Image mode" not "Write in ISO Image mode"](../images/rufus-dd-mode-dialog.png)
-       *Always choose DD Image mode. ISO Image mode produces a drive that will not boot PAI.*
+       Always choose DD Image mode. ISO Image mode produces a drive that will not boot PAI.
 
     5. Confirm the **Partition scheme** shows GPT (preferred) or MBR.
 

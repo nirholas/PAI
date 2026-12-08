@@ -76,7 +76,7 @@ Language codes follow BCP 47 (`es`, `pt-BR`, `zh-Hans`, `zh-Hant`,
    file names and structure.
 3. **Translate** the content. Keep code blocks, command names, and
    file paths in their original form.
-4. **Follow** the style guide in [prompts/documentation/](prompts/documentation/),
+4. **Follow** the style guide in [contributing-to-docs.md](contributing-to-docs.md),
    adapted for your language (formality, punctuation conventions,
    script-specific typography).
 5. **Cross-reference** the glossary (section 9) so key terms stay

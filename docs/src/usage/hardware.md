@@ -41,9 +41,10 @@ Without a GPU, Ollama runs CPU-only — slower, but everything works.
 - **Wi-Fi**: any card Debian stable supports. Broadcom and some
   Realtek chips need the non-free firmware, which is included in
   the PAI image.
-- **Webcams / microphones**: work, but they're blacklisted at
-  udev level by default. Re-enable per session in
-  [../apps/](../apps/) settings.
+- **Webcams / microphones**: use the standard Debian kernel drivers
+  (UVC for webcams, USB audio and PipeWire for microphones). If a
+  microphone is not picked up, see
+  [Microphone not working](../advanced/troubleshooting.md#microphone-not-working).
 
 ## Hardware wallets
 

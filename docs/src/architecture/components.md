@@ -59,9 +59,9 @@ flowchart LR
 - **Upstream**: debian.org.
 - **Version**: pinned to Debian 12 (`bookworm`) via `debootstrap`; security
   updates pulled at build time, no runtime `apt` on the live image.
-- **Config**: chroot built by [Dockerfile.build](../../Dockerfile.build);
-  package set in [scripts/](../../scripts/) (see
-  [prompts/02-base-system.md](../../prompts/02-base-system.md)).
+- **Config**: chroot built by [Dockerfile.build](https://github.com/nirholas/pai/blob/main/Dockerfile.build);
+  package set in
+  [pai-base.list.chroot](https://github.com/nirholas/pai/blob/main/shared/package-lists/pai-base.list.chroot).
 - **Customisation**: minimal task selection, no desktop task, no
   recommended packages by default.
 - **Swap**: for a Trixie rebase, bump the suite string in the build
@@ -72,19 +72,19 @@ flowchart LR
 - **Purpose**: Wayland compositor and session root.
 - **Upstream**: swaywm.org.
 - **Version**: whatever bookworm ships; tracks stable.
-- **Config**: [config/sway/](../../config/sway/).
+- **Config**: [sway/config](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/sway/config).
 - **Customisation**: autostart of Waybar, `mako`, `nm-applet`, PAI-branded
   lockscreen and wallpaper; no screen-sharing portal by default.
 - **Swap**: replace with Hyprland or labwc by swapping `greetd`'s
   `session` command and providing a matching compositor config.
-- **Prompt**: [prompts/04-sway-session.md](../../prompts/).
+- **Source**: [0350-auto-login.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0350-auto-login.hook.chroot).
 
 ## Waybar
 
 - **Purpose**: Status bar with Ollama / Tor / network / battery modules.
 - **Upstream**: github.com/Alexays/Waybar.
 - **Version**: tracks bookworm.
-- **Config**: [config/waybar/](../../config/waybar/).
+- **Config**: [waybar/config](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/waybar/config) and [waybar/style.css](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/waybar/style.css).
 - **Customisation**: custom Tor module (`scripts/waybar-tor.sh`) and
   Ollama module (`scripts/waybar-ollama.sh`) that hit local sockets.
 - **Swap**: any Wayland bar (`yambar`, `eww`) — the scripts work over
@@ -102,7 +102,8 @@ flowchart LR
   non-loopback access.
 - **Swap**: replace with `llama.cpp server` or `llamafile` by editing
   the user unit and the Waybar module.
-- **Prompt**: [prompts/12-ollama-integration.md](../../prompts/12-ollama-integration.md).
+- **Source**: [0100-install-ollama.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0100-install-ollama.hook.chroot) and
+  [ollama.service](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/systemd/system/ollama.service).
 
 ## model-manager
 
@@ -113,7 +114,7 @@ flowchart LR
 - **Config**: none — reads `~/.ollama/models`.
 - **Customisation**: all of it; this is PAI-specific glue.
 - **Swap**: delete and use `ollama pull` directly.
-- **Prompt**: [prompts/13-model-manager.md](../../prompts/).
+- **Source**: [pai-models](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-models) and [pai-recommend-model](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-recommend-model).
 
 ## Tor
 
@@ -121,7 +122,7 @@ flowchart LR
 - **Upstream**: torproject.org.
 - **Version**: Debian bookworm-backports for the current stable Tor.
 - **Config**: `/etc/tor/torrc` assembled in
-  [prompts/11-tor-privacy-mode.md](../../prompts/11-tor-privacy-mode.md);
+  [0550-tor-config.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0550-tor-config.hook.chroot);
   state under `/var/lib/tor` (persisted).
 - **Customisation**: `SocksPort 9050`, `ControlPort 9051` with cookie
   auth; no exit relays; no hidden services by default.
@@ -134,7 +135,7 @@ flowchart LR
 - **Upstream**: launchpad.net/ufw (nftables backend on bookworm).
 - **Version**: distro.
 - **Config**: rules generated in
-  [prompts/06-firewall-hardening.md](../../prompts/06-firewall-hardening.md).
+  [0500-firewall.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0500-firewall.hook.chroot).
 - **Customisation**: allow-list for Tor, DHCP, loopback; explicit drop of
   IPv6 when the user opts out.
 - **Swap**: plain `nftables` rules in `/etc/nftables.conf` — UFW is just
@@ -150,7 +151,8 @@ flowchart LR
   avoid drawing attention with obviously-random prefixes.
 - **Swap**: NetworkManager's built-in `wifi.cloned-mac-address=random`
   works if you trust it; the dispatcher also covers wired NICs.
-- **Prompt**: [prompts/05-mac-spoofing.md](../../prompts/05-mac-spoofing.md).
+- **Source**: [0450-mac-spoof.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0450-mac-spoof.hook.chroot) and
+  [pai-mac-spoof](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-mac-spoof).
 
 ## LUKS2 persistence
 
@@ -158,12 +160,13 @@ flowchart LR
 - **Upstream**: cryptsetup.
 - **Version**: distro (LUKS2 header format, argon2id KDF).
 - **Config**: created at first boot by
-  [scripts/setup-persistence.sh](../../scripts/); labelled `pai-persist`.
+  [scripts/setup-persistence.sh](https://github.com/nirholas/pai/tree/main/scripts); labelled `pai-persist`.
 - **Customisation**: `--sector-size 4096`, `--pbkdf argon2id`, default
   iteration cost tuned for 2 s on a modern laptop.
 - **Swap**: drop to plain dm-crypt for systems where LUKS2 headers are
   unsupported — but you lose header-based recovery.
-- **Prompt**: [prompts/10-encrypted-persistence.md](../../prompts/10-encrypted-persistence.md).
+- **Source**: [pai-persistence-setup](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-persistence-setup) and
+  [pai-persistence](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-persistence).
 
 ## overlayfs
 
@@ -184,8 +187,8 @@ flowchart LR
 - **Upstream**: mozilla.org ESR.
 - **Version**: Debian's `firefox-esr`.
 - **Config**: enterprise policies at
-  [config/firefox/policies.json](../../config/firefox/); `user.js`
-  overlays under the same directory.
+  [0800-configure-networking-privacy.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0800-configure-networking-privacy.hook.chroot)
+  and [etc/firefox-esr/policies](https://github.com/nirholas/pai/tree/main/config/includes.chroot_after_packages/etc/firefox-esr/policies).
 - **Customisation**: telemetry off, Pocket off, DNS-over-HTTPS off (Tor
   handles DNS), WebRTC disabled, letterboxing on, uBlock Origin and
   NoScript pre-installed.

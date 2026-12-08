@@ -6,9 +6,8 @@ description: Every skill under /skills/ with when-to-invoke and when-not-to-invo
 # Skill catalog
 
 A **skill** is a packaged, declarative capability an agent can invoke
-on behalf of a user. The authoritative list is the root
-[`/SKILLS.md`](../../SKILLS.md) catalog and the machine-readable index
-at [`/skills/SKILL.md`](../../skills/SKILL.md). This page is for
+on behalf of a user. The authoritative list is the [Skills](../skills.md#catalog) catalog and the machine-readable index
+at [`/skills/SKILL.md`](https://github.com/nirholas/pai/blob/main/skills/SKILL.md). This page is for
 readers browsing the docs site and adds richer "when to use" guidance.
 
 See [Agents overview](./overview.md) for how skills relate to personas.
@@ -17,7 +16,7 @@ See [Agents overview](./overview.md) for how skills relate to personas.
 
 | Name | Description | Maturity | Link |
 | ---- | ----------- | -------- | ---- |
-| `example-tool` | Template skill demonstrating the PAI `SKILL.md` format. | stable | [/skills/example-tool/SKILL.md](../../skills/example-tool/SKILL.md) |
+| `example-tool` | Template skill demonstrating the PAI `SKILL.md` format. | stable | [/skills/example-tool/SKILL.md](https://github.com/nirholas/pai/blob/main/skills/example-tool/SKILL.md) |
 
 ### `example-tool`
 
@@ -32,8 +31,8 @@ and every required section exists.
 - **Outputs**:
   - A new directory under `/skills/<target_name>/` with a populated
     `SKILL.md`.
-  - A new row in [`/SKILLS.md`](../../SKILLS.md) and
-    [`/skills/SKILL.md`](../../skills/SKILL.md).
+  - A new row in the [Skills catalog](../skills.md#catalog) and
+    [`/skills/SKILL.md`](https://github.com/nirholas/pai/blob/main/skills/SKILL.md).
 - **When to invoke**:
   - The user asks to create a new skill.
   - An agent needs a known-good template to copy.
@@ -49,7 +48,7 @@ and every required section exists.
   - The caller cannot clearly describe triggers, inputs, outputs, and
     guardrails yet. Write those down first; then scaffold.
 - **Full spec**:
-  [/skills/example-tool/SKILL.md](../../skills/example-tool/SKILL.md)
+  [/skills/example-tool/SKILL.md](https://github.com/nirholas/pai/blob/main/skills/example-tool/SKILL.md)
 
 ## Authoring new skills
 
@@ -65,8 +64,8 @@ Step-by-step. `/skills/example-tool/` is the template.
 3. **Rewrite the body sections**: Purpose, Instructions, Guardrails,
    Example session, Testing, Changelog. Do not leave template text.
 4. **Register** the skill by adding a row to both catalogs:
-   - [`/SKILLS.md`](../../SKILLS.md) — human-readable.
-   - [`/skills/SKILL.md`](../../skills/SKILL.md) — machine-readable.
+   - [Skills catalog](../skills.md#catalog) - human-readable.
+   - [`/skills/SKILL.md`](https://github.com/nirholas/pai/blob/main/skills/SKILL.md) - machine-readable.
    - This page — add a row to the table above and a section with
      inputs, outputs, and when/when-not-to-invoke lists.
 5. **Validate**: run `scripts/validate-skills.sh` if it exists. Until
@@ -98,6 +97,6 @@ and a `stable` skill can still have bugs.
     changelog; catalog entries still present until removal.
 
 Promote a skill by opening a PR that updates the maturity field in the
-frontmatter, the row in [`/SKILLS.md`](../../SKILLS.md), and the row
+frontmatter, the row in the [Skills catalog](../skills.md#catalog), and the row
 on this page. Demotions (including to `deprecated`) follow the same
 process.

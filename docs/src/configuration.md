@@ -49,10 +49,14 @@ directory, the home version wins.
 
 The canonical shipped defaults are defined in:
 
-- [prompts/07-wallpaper-theme.md](../prompts/07-wallpaper-theme.md) —
-  wallpaper, colour palette, GTK theme.
-- [prompts/08-waybar-ollama-status.md](../prompts/08-waybar-ollama-status.md) —
-  Waybar modules, including the live Ollama status indicator.
+- [pai-wallpaper.svg](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/share/backgrounds/pai-wallpaper.svg)
+  and [pai-settings-wallpaper](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-settings-wallpaper): wallpaper and
+  the picker that changes it.
+- [gtk-3.0/settings.ini](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/gtk-3.0/settings.ini):
+  GTK theme.
+- [waybar/config](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/skel/.config/waybar/config)
+  and [pai-waybar-ollama](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-waybar-ollama): Waybar modules, including
+  the live Ollama status indicator.
 
 ### Overriding without breaking updates
 
@@ -108,8 +112,8 @@ ollama rm <name>
 PAI defaults to **CPU-only** inference — the live image does not bundle
 proprietary GPU drivers, and detection varies too widely across USB
 boots to rely on. See
-[prompts/03-fix-ollama-cpu-only.md](../prompts/03-fix-ollama-cpu-only.md)
-for the patch that disables GPU auto-detection.
+[0100-install-ollama.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0100-install-ollama.hook.chroot)
+for the CPU-only Ollama install.
 
 To opt in to GPU where your hardware supports it, export
 `OLLAMA_GPU=1` in `~/.config/pai/env` — but expect first-boot failures
@@ -133,7 +137,8 @@ Context above 8k on 7B models typically needs 16 GB RAM.
 
 Tor runs as a system service but is **off by default**. The canonical
 wiring is described in
-[prompts/11-tor-privacy-mode.md](../prompts/11-tor-privacy-mode.md).
+[0550-tor-config.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0550-tor-config.hook.chroot) and
+[pai-privacy](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-privacy).
 
 ### Toggle Tor-only mode
 
@@ -161,9 +166,10 @@ edits: `sudo systemctl restart tor`.
 
 ### Common pitfalls
 
-- WebRTC can leak your real IP even through Tor. PAI's Firefox policy
-  disables it — do not re-enable unless you understand the tradeoff.
-  See [prompts/03-firefox-policies.md](../prompts/03-firefox-policies.md).
+- WebRTC can leak your real IP even through Tor. The shipped Firefox
+  policy ([0800-configure-networking-privacy.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0800-configure-networking-privacy.hook.chroot))
+  does not switch WebRTC off, so set `media.peerconnection.enabled` to
+  `false` in `about:config` if you browse through Tor.
 - System time skew breaks Tor silently. If bootstrap stalls, check
   `timedatectl`.
 - `.onion` resolution requires Tor DNS (`127.0.0.1:5353` by default).
@@ -213,7 +219,8 @@ survive reboots automatically.
 ### MAC spoofing policy
 
 By default, PAI randomises MAC addresses per-connection — see
-[prompts/05-mac-spoofing.md](../prompts/05-mac-spoofing.md). Override
+[0450-mac-spoof.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0450-mac-spoof.hook.chroot) and
+[pai-mac-spoof](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-mac-spoof). Override
 per-interface in `/etc/pai-persist/NetworkManager/conf.d/mac.conf`:
 
 ```
@@ -231,7 +238,7 @@ across sessions.
 ### UFW custom rules
 
 UFW ships locked down — see
-[prompts/06-firewall-hardening.md](../prompts/06-firewall-hardening.md).
+[0500-firewall.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0500-firewall.hook.chroot).
 Add persistent custom rules in `/etc/pai-persist/ufw/user.rules.d/`:
 
 ```
@@ -246,18 +253,17 @@ PAI re-applies these on boot.
 
 ## 7. Wallets
 
-Three wallets ship pre-installed: Bitcoin Core, Monero GUI, and
-Electrum. First-run is covered in
-[prompts/12-bitcoin-wallet.md](../prompts/12-bitcoin-wallet.md) and
-[prompts/15-monero-wallet.md](../prompts/15-monero-wallet.md).
+Two wallets ship pre-installed: Electrum (Bitcoin) and Feather Wallet
+(Monero GUI). Electrum's defaults are set in
+[0600-configure-electrum.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0600-configure-electrum.hook.chroot);
+Feather is installed by
+[0610-install-monero-wallet.hook.chroot](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0610-install-monero-wallet.hook.chroot).
 
 ### First run
 
 - **Electrum** — creates a BIP39 seed. Write the 12 words on paper.
   Never photograph, never paste into a cloud notes app.
-- **Bitcoin Core** — full node is disabled by default (pruned mode
-  only). Flip in `~/.bitcoin/bitcoin.conf` if you have the disk.
-- **Monero GUI** — uses a remote node by default. For full privacy,
+- **Feather Wallet (Monero)** - uses a remote node by default. For full privacy,
   run a local `monerod` — needs ~180 GB of persistence.
 
 ### Backup discipline
@@ -265,10 +271,9 @@ Electrum. First-run is covered in
 Wallet files live at:
 
 - Electrum: `~/.electrum/wallets/`
-- Bitcoin: `~/.bitcoin/wallets/`
 - Monero: `~/Monero/wallets/`
 
-All three sit inside persistence — losing the USB stick = losing the
+Both sit inside persistence - losing the USB stick = losing the
 wallet unless you also have the seed. Backup order of preference:
 
 1. Paper seed phrase, stored offline.
@@ -285,7 +290,7 @@ or screenshots.
 ## 8. Extensions & bookmarks
 
 Firefox is managed by a system policy file — see
-[prompts/13-crypto-extensions-bookmarks.md](../prompts/13-crypto-extensions-bookmarks.md)
+[0800-configure-networking-privacy.hook.chroot](https://github.com/nirholas/pai/blob/main/config/hooks/live/0800-configure-networking-privacy.hook.chroot)
 for the canonical bookmark set and extension list.
 
 The shipped policy lives at `/usr/lib/firefox-esr/distribution/policies.json`.

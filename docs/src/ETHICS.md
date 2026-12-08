@@ -4,7 +4,7 @@ PAI is a tool. Tools are not neutral. This document states what we will
 build, what we will not, and how we think about the line between them.
 
 See also: [SECURITY.md](security.md) · [docs/src/PRIVACY.md](PRIVACY.md) ·
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+[CODE_OF_CONDUCT.md](https://github.com/nirholas/pai/blob/main/CODE_OF_CONDUCT.md)
 
 ---
 
@@ -140,7 +140,7 @@ The PAI maintainers commit to:
    "enterprise edition" that extracts privacy features behind a
    paywall.
 5. **Documenting the threat model honestly**, including where PAI
-   fails. See [SECURITY.md § Known weaknesses](security.md#known-weaknesses).
+   fails. See [SECURITY.md, Known weaknesses](https://github.com/nirholas/pai/blob/main/SECURITY.md#known-weaknesses).
 
 ---
 
@@ -149,7 +149,7 @@ The PAI maintainers commit to:
 If you believe a PAI contribution, release, or maintainer action
 violates this document, raise it:
 
-- **Community issue:** via [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- **Community issue:** via [CODE_OF_CONDUCT.md](https://github.com/nirholas/pai/blob/main/CODE_OF_CONDUCT.md)
   enforcement channels.
 - **Security issue:** via [SECURITY.md](security.md) reporting.
 - **Ethics issue:** email the maintainers at `contact@pai.direct`.

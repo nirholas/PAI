@@ -32,8 +32,6 @@ It's meant for:
 PAI does **not** replace your daily driver. It runs alongside it, on
 its own stick, and leaves your installed system untouched.
 
-![PAI boot splash](../branding/screenshot-pending.png)
-
 ## 2. How PAI boots — a mental model
 
 Three layers, in order:
@@ -88,8 +86,6 @@ passphrase and the partition is gone — there is no recovery.
 Most users should enable persistence. Skip it only if you genuinely
 want the stick to be disposable.
 
-![Persistence setup screen](../branding/screenshot-pending.png)
-
 ## 4. Your first session — a 10-minute tour
 
 Assume you've followed the [quickstart](quickstart.md) and you're now
@@ -100,8 +96,6 @@ sitting at the PAI desktop. Here's the tour.
 Sway is a tiling window manager. The bar at the bottom shows workspaces
 (1–9), the current time, battery, and network. The launcher is bound
 to `Super`. There's no "start menu"; everything is a keystroke.
-
-![Sway desktop at first boot](../branding/screenshot-pending.png)
 
 ### Minute 2–5: Ollama
 
@@ -118,8 +112,6 @@ Type a question. Press `Ctrl+D` to exit.
 Models you pull are cached. With persistence enabled, they survive
 reboots. Without persistence, they vanish on shutdown.
 
-![Ollama running in a terminal](../branding/screenshot-pending.png)
-
 ### Minute 5–7: the browser
 
 The launcher has a "Browser" entry. It opens a hardened browser with
@@ -127,16 +119,12 @@ sensible defaults. The browser can talk to your local Ollama via a
 small extension — meaning you can chat with your local model from any
 web page, without sending anything to a third party.
 
-![Browser with local-AI sidebar](../branding/screenshot-pending.png)
-
 ### Minute 7–10: the wallet
 
 PAI ships with a local wallet for signing and identity. On first run
 it generates a keypair, stores it in the persistence partition (if
 enabled), and displays a recovery phrase. **Write the phrase down on
 paper.** Without it, losing the stick means losing the key.
-
-![Wallet first-run screen](../branding/screenshot-pending.png)
 
 ## 5. What to read next
 

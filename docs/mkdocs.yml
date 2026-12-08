@@ -182,6 +182,7 @@ nav:
       - Security: security.md
       - Accessibility: ACCESSIBILITY.md
       - Governance: governance.md
+      - Decision records: adr/README.md
       - Internationalization: INTERNATIONALIZATION.md
       - Known issues: KNOWN_ISSUES.md
       - Release: RELEASE.md

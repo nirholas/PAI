@@ -91,7 +91,7 @@ Smoke-test the ISO:
 qemu-system-x86_64 -enable-kvm -m 4G -cdrom out/pai-amd64-*.iso
 ```
 
-See [BUILD-FULL-AMD64.md](../../BUILD-FULL-AMD64.md) for every flag.
+See [build.sh](https://github.com/nirholas/pai/blob/main/build.sh) for every flag passed to `lb config`.
 
 ## 6. First build — ARM64
 
@@ -173,5 +173,5 @@ For headless CI, add `-display none -serial mon:stdio`.
 | Docker build: `operation not permitted` on mount | Missing `--privileged` | Add it, or the `SYS_ADMIN` cap pair in §7 |
 | QEMU boots to black screen | Missing UEFI firmware | `sudo apt install ovmf qemu-efi-aarch64` |
 
-Still stuck? See [CONTRIBUTING.md](../../CONTRIBUTING.md) for where to
+Still stuck? See [CONTRIBUTING.md](https://github.com/nirholas/pai/blob/main/CONTRIBUTING.md) for where to
 ask, and [KNOWN_ISSUES.md](../KNOWN_ISSUES.md) for open regressions.

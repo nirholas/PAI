@@ -167,10 +167,10 @@ stack that runs entirely on-device.
 
 - **No persistence.** Every boot starts from the image; downloaded models and
   chat history are lost on shutdown. An opt-in encrypted persistence layer is
-  planned for v0.2 (see [prompts/roadmap/04-persistence-layer.md](prompts/roadmap/04-persistence-layer.md)).
+  planned for v0.2 (see the [roadmap](roadmap.md)).
 - **No first-boot model picker.** The ISO ships with `llama3.2:1b` regardless
-  of host RAM. A hardware-aware picker is planned (see
-  [prompts/roadmap/03-model-picker-at-first-boot.md](prompts/roadmap/03-model-picker-at-first-boot.md)).
+  of host RAM. A hardware-aware picker is planned (see the
+  [roadmap](roadmap.md)).
 - **No signed shims for Secure Boot.** Users on Secure Boot machines must
   either disable it or add a MOK manually.
 - **Open WebUI authentication is disabled.** PAI is designed as a
@@ -181,7 +181,7 @@ stack that runs entirely on-device.
 
 - [Release runbook](RELEASE.md)
 - [Upgrade / migration guide](MIGRATION.md)
-- [Project roadmap](prompts/roadmap/)
+- [Project roadmap](roadmap.md)
 
 [Unreleased]: https://github.com/nirholas/pai/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/nirholas/pai/releases/tag/v0.1.0

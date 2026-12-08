@@ -15,7 +15,7 @@ assumes you already have a working stick with persistence.
 **Important:** Nothing here replaces the hardware wallet's own display
 verification. If you stop reading the device screen, you lose the
 protection. Also read
-[../../SECURITY.md](../security.md#cryptocurrency-workflows) before
+[Threat model](../architecture/threat-model.md) before
 putting real value through this flow.
 
 ---
@@ -41,7 +41,7 @@ amounts. For anything you would not laugh off losing, initialize a
 **second** PAI stick used only for signing.
 
 1. Flash a second USB following
-   [../USB-FLASHING.md](USB-FLASHING.md).
+   [../USB-FLASHING.md](../USB-FLASHING.md).
 2. Boot it, initialize persistence with a **different** passphrase
    than your main stick.
 3. Label the physical stick so you don't confuse them. A colored cap
@@ -72,7 +72,7 @@ device.
    reattaching with the correct permissions.
 
 If the wallet is not detected, see
-[../troubleshooting.md](../advanced/troubleshooting.md#hardware-wallet-not-detected).
+[Troubleshooting](../advanced/troubleshooting.md#hardware-wallet-not-detected).
 
 ---
 
@@ -163,7 +163,7 @@ computer. The seed exists on metal and on the wallet, nowhere else.
 - For travel hardening on the signing stick, see
   [travel-and-network-hardening.md](travel-and-network-hardening.md).
 - For the full threat model this workflow assumes, see
-  [../../SECURITY.md](../security.md#cryptocurrency-workflows).
+  [Threat model](../architecture/threat-model.md).
 - For the ethics of self-custody and what this workflow does **not**
   protect you from (coercion, social engineering, loss), see
   [../../ETHICS.md](../ETHICS.md).

@@ -68,7 +68,7 @@ e.g. `--keepalive 30m`).
 ## 2. Model manager (PAI-specific)
 
 PAI ships a small wrapper around Ollama for curated model sets. See
-[prompts/04-model-manager.md](../../prompts/04-model-manager.md).
+[pai-models](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-models) and [pai-recommend-model](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-recommend-model).
 
 ### pai-models list
 List models from PAI's curated catalog.

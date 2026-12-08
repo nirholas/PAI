@@ -52,7 +52,7 @@ You have three options:
 |---|---|---|
 | Install drivers every boot | Low effort per session, but repeated | One-off testing |
 | Use [persistence](../persistence/introduction.md) | Medium one-time setup | Daily driver use |
-| [Build a custom ISO](advanced/building-from-source.md) with drivers pre-installed | High one-time effort | Distributing to multiple machines |
+| [Build a custom ISO](building-from-source.md) with drivers pre-installed | High one-time effort | Distributing to multiple machines |
 
 Persistence (once v0.2 ships) is the sweet spot for most users. Until then, building a custom ISO is the only practical way to have GPU support "just work" at every boot.
 
@@ -306,4 +306,4 @@ Yes, a few watts. If you care about battery life on a laptop, you can unbind the
 - [**GPU Passthrough**](gpu-passthrough.md) — Dedicated doc on VM GPU passthrough
 - [**System Requirements**](../general/system-requirements.md) — Baseline hardware
 - [**Persistence Introduction**](../persistence/introduction.md) — Required to avoid reinstalling drivers every boot
-- [**Building from Source**](advanced/building-from-source.md) — Pre-install GPU drivers in a custom ISO
+- [**Building from Source**](building-from-source.md) - Pre-install GPU drivers in a custom ISO

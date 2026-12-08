@@ -280,9 +280,6 @@ Press `Alt+D` or click the **PAI** logo in waybar to open the wofi app launcher.
 - Press `Enter` to launch
 - Press `Escape` to close
 
-![PAI wofi app launcher showing filtered search results for "fire"](../../assets/pai-wofi-launcher.png)
-*The wofi launcher. Type to filter installed apps instantly.*
-
 !!! tip
 
     wofi searches by both app name and description. If you know what a tool does but not its name, try typing a keyword like "password" or "bluetooth" to find the right app.
@@ -364,8 +361,7 @@ Open **Thunar** with `Alt+E` or click 📁 in waybar. User directories (`Downloa
 | Annotate screenshot | `Alt+P` | Opens Drawing image editor |
 | View screenshot | — | Open Thunar → `~/Pictures/`, double-click to open in imv |
 
-![Screenshot showing ~/Pictures/ folder in Thunar with timestamped screenshot files](../../assets/pai-screenshots-thunar.png)
-*Screenshots land in `~/Pictures/` with automatic timestamps. Open Drawing with `Alt+P` to annotate.*
+Screenshots land in `~/Pictures/` with automatic timestamps. Open Drawing with `Alt+P` to annotate.
 
 ---
 

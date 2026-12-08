@@ -25,7 +25,7 @@ API described in [endpoints.md](./endpoints.md).
 ## Shipped helpers
 
 All of the following live in
-[`shared/includes/etc/profile.d/pai-aliases.sh`](../../shared/includes/etc/profile.d/pai-aliases.sh)
+[`shared/includes/etc/profile.d/pai-aliases.sh`](https://github.com/nirholas/pai/blob/main/shared/includes/etc/profile.d/pai-aliases.sh)
 and are available in any interactive shell on a PAI system.
 
 | Name          | Kind     | Stability    | What it does |
@@ -137,5 +137,6 @@ Tor — that's correct, because there is no remote call to anonymize.
   `/api/chat` offers per-request.
 - Auth, RBAC, or multi-tenant support.
 
-Proposals for these belong in [BACKLOG.md](../../BACKLOG.md) and, if
-accepted, as ADRs under [docs/adr/](../adr/).
+Proposals for these belong in a
+[GitHub issue](https://github.com/nirholas/pai/issues) and, if
+accepted, as ADRs under [docs/src/adr/](../adr/README.md).

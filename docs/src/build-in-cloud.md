@@ -146,6 +146,6 @@ The real cost risk is leaving an idle VM running. Always `gcloud compute instanc
 
 ## See also
 
-- [README — Build from Source](../README.md#build-from-source)
-- [Customizing the build](../README.md#customizing-the-build)
+- [README - Build from Source](https://github.com/nirholas/pai/blob/main/README.md#build-from-source)
+- [Customizing the build](https://github.com/nirholas/pai/blob/main/README.md#customizing-the-build)
 - [GCP Free Tier details](https://cloud.google.com/free/docs/free-cloud-features)

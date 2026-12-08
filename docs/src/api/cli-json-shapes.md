@@ -151,7 +151,7 @@ The `--name` form prints just the model tag, suitable for
 
 ## See also
 
-- [`pai-status(1)`](../../config/includes.chroot_after_packages/usr/share/man/man1/pai-status.1) — man page for the CLI.
-- [`pai-recommend-model(1)`](../../config/includes.chroot_after_packages/usr/share/man/man1/pai-recommend-model.1) — man page for the recommender.
+- [`pai-status(1)`](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/share/man/man1/pai-status.1) - man page for the CLI.
+- [`pai-recommend-model(1)`](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/share/man/man1/pai-recommend-model.1) - man page for the recommender.
 - [reference.md](./reference.md) — index of all PAI APIs.
 - [endpoints.md](./endpoints.md) — Ollama HTTP API that PAI relies on.

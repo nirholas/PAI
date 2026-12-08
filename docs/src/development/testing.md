@@ -106,7 +106,7 @@ CI (GitHub Actions) runs the full matrix on every PR.
 
 ## 5. Flaky-test policy
 
-From [`agents/test-agent.md`](../../agents/test-agent.md):
+From [`agents/test-agent.md`](https://github.com/nirholas/pai/blob/main/agents/test-agent.md):
 
 1. A failing test is **never** disabled to unblock a merge. If the
    failure is unrelated to the PR, open an issue and bisect.
@@ -141,7 +141,6 @@ Results go in the release PR and are archived in
 
 ## 7. Performance regressions
 
-Build-time and boot-time regressions have their own tracker. See
-[BENCHMARKS.md](../../BENCHMARKS.md) for baselines and how to record a
-new run. A PR that regresses build time by >10% or boot time by >20%
+Time a build or boot before and after your change and put both numbers
+in the PR description. A PR that regresses build time by >10% or boot time by >20%
 needs a note in the description explaining why it's worth it.

@@ -288,10 +288,11 @@ an encrypted LUKS container on spare space of the same USB stick.
 On first boot, PAI's welcome screen asks whether to enable persistence.
 If you say yes:
 
-1. Pick a passphrase. **Minimum 6 diceware words** (≈77 bits). Shorter
-   passphrases are rejected by the setup script. See
-   [prompts/10-encrypted-persistence.md](../prompts/10-encrypted-persistence.md)
-   for the container layout and KDF parameters.
+1. Pick a passphrase. **6 diceware words recommended** (≈77 bits). The
+   setup script itself only rejects passphrases shorter than 8 characters,
+   so the strength is up to you. See
+   [pai-persistence-setup](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-persistence-setup) for the container
+   layout (LUKS2 with the argon2id KDF, ext4 inside).
 2. Choose container size — default is all remaining free space on the
    USB stick after the live-image partition.
 3. Wait for format + key derivation (Argon2id, deliberately slow — 30s

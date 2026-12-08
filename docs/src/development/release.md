@@ -14,7 +14,7 @@ GitHub Releases and GCS.
 ## Pre-release checklist
 
 - [ ] [CHANGELOG.md](../CHANGELOG.md) updated.
-- [ ] [TODO.md](../TODO.md) milestone entries closed or punted.
+- [ ] [Roadmap](../roadmap.md) milestone entries closed or punted.
 - [ ] Both AMD64 and ARM64 builds green on the cloud builders.
 - [ ] Test boot on at least one bare-metal machine of each arch.
 - [ ] [KNOWN_ISSUES.md](../KNOWN_ISSUES.md) reflects reality.

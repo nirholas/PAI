@@ -14,8 +14,8 @@ Complete [getting-started.md](getting-started.md) first — you need Ollama and
 persistence already working.
 
 Before committing to this workflow for anything important, read
-[../../BENCHMARKS.md](../../BENCHMARKS.md) to calibrate expectations
-about speed, and [../../MODEL_CARD.md](../../MODEL_CARD.md) for what
+[Hardware requirements](../usage/hardware.md) to calibrate expectations
+about speed, and [Choosing a model](../ai/choosing-a-model.md) for what
 local models will and will not do well.
 
 ---
@@ -33,7 +33,7 @@ local models will and will not do well.
 
 ---
 
-## Step 1 — Pull the two models you need
+## Step 1 - Pull the two models you need
 
 You need one model for embeddings (small, fast) and one for chat
 (larger, slower). Embedding and chat are different jobs — one model
@@ -46,12 +46,12 @@ ollama pull llama3.1:8b-instruct-q4_K_M
 
 Adjust the chat model to your hardware. On 8 GB RAM, use a 3B-class
 model. On a workstation with a discrete GPU, step up to 13B or larger.
-Check [../../BENCHMARKS.md](../../BENCHMARKS.md) for tokens-per-second
-on comparable hardware before committing.
+Check [Hardware requirements](../usage/hardware.md) and
+[Choosing a model](../ai/choosing-a-model.md) before committing.
 
 ---
 
-## Step 2 — Organize your corpus inside persistence
+## Step 2 - Organize your corpus inside persistence
 
 Everything the assistant will read lives in one directory under
 persistence so it survives reboots and nothing leaks to tmpfs.
@@ -71,88 +71,97 @@ corpus grows.
 
 ---
 
-## Step 3 — Install the RAG tooling
+## Step 3 - Check the RAG tooling
 
-PAI ships a small Python toolchain for exactly this. From a terminal:
+PAI ships [`pai-rag`](https://github.com/nirholas/pai/blob/main/shared/includes/usr/local/bin/pai-rag),
+a small Python script that talks to two local services: Ollama at
+`localhost:11434` and a Qdrant vector store at `localhost:6333`. Qdrant is
+installed by the
+[0683 hook](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0683-install-qdrant.hook.chroot)
+and stores its data under `/var/lib/qdrant/storage`.
+
+Check that everything is reachable:
 
 ```sh
-pai-rag init ~/rag
+pai-rag status
 ```
 
-That creates `~/rag/config.toml` with the defaults wired to the
-models you just pulled. Open it and confirm:
+If Qdrant is not running, `pai-rag` tells you to start it:
 
-- `embedding_model = "nomic-embed-text"`
-- `chat_model = "llama3.1:8b-instruct-q4_K_M"`
-- `index_path = "~/rag/index"`
-- `cache_path = "~/rag/cache"`
+```sh
+systemctl --user start qdrant
+```
 
-If `pai-rag` is not present on your stick, see
-[../installation.md](../installation.md#optional-toolchains) for the
-install step — it is not in the base image.
+Two environment variables select the models. Set them to the ones you
+pulled in Step 2 before you index, because the embedding model used to
+index must also be used to query:
+
+```sh
+export PAI_RAG_EMBED_MODEL="nomic-embed-text"
+export PAI_RAG_CHAT_MODEL="llama3.1:8b-instruct-q4_K_M"
+```
+
+If you leave them unset, `pai-rag` defaults to `nomic-embed-text` for
+embeddings and `llama3.2:8b` for answers.
 
 ---
 
-## Step 4 — Build the index
+## Step 4 - Build the index
 
-This is the long step. Run it once; incremental updates are fast.
+This is the long step.
 
 ```sh
-pai-rag ingest ~/rag/docs
+pai-rag index ~/rag/docs
 ```
 
-Expect roughly 30–90 seconds per 100 pages on a modern laptop CPU,
-faster with a GPU. The tool chunks documents, embeds each chunk, and
-writes them to a local vector store under `~/rag/index`.
+The tool walks the directory, splits text-like files (Markdown, plain
+text, source code, CSV, JSON, HTML and similar) into chunks of about
+1200 characters, embeds each chunk with Ollama, and upserts the vectors
+into a Qdrant collection named `pai`. It prints one line per file as it
+goes. PDFs are not read directly: convert them to text first (for
+example with `pdftotext`).
 
-While it runs, check RAM usage with `htop`. If the process is swapping
-heavily, reduce `batch_size` in `config.toml` and try again. Swapping
-will make the pass take 10× longer than it should.
+While it runs, check RAM usage with `htop`. If the machine is swapping
+heavily, use a smaller embedding or chat model.
 
 ---
 
-## Step 5 — Ask your first question
+## Step 5 - Ask your first question
 
 ```sh
-pai-rag ask "What did the 2023 review say about retrieval failure modes?"
+pai-rag query "What did the 2023 review say about retrieval failure modes?"
 ```
 
-The output has three parts:
+`pai-rag` embeds the question, retrieves the six closest chunks, and
+streams an answer from the chat model. The prompt tells the model to
+answer only from those chunks and to cite the source path for each claim.
 
-1. The answer itself.
-2. A numbered list of source chunks with filenames and page numbers.
-3. A short confidence note about how well the retrieved chunks
-   actually supported the answer.
-
-Always read the sources, not just the answer. Local models
+Always check the cited sources, not just the answer. Local models
 hallucinate. RAG reduces hallucination when the answer is in the
 corpus; it does not eliminate it, and it does not help at all when
 the corpus simply doesn't contain the answer.
 
 ---
 
-## Step 6 — Update the index as your corpus grows
+## Step 6 - Update the index as your corpus grows
 
-When you add new documents to `~/rag/docs/`, ingest only the new
-files:
-
-```sh
-pai-rag ingest --incremental ~/rag/docs
-```
-
-The tool hashes files and skips anything already embedded. A weekly
-cron inside persistence is a reasonable default:
+`pai-rag index` does not detect changes: every run upserts new points, so
+running it twice over the same files stores their chunks twice. When you
+add or change documents, rebuild the collection from scratch:
 
 ```sh
-( crontab -l 2>/dev/null; echo "0 6 * * 1 pai-rag ingest --incremental ~/rag/docs" ) | crontab -
+pai-rag reset
+pai-rag index ~/rag/docs
 ```
 
-If you change the embedding model, the index must be rebuilt from
-scratch. Old vectors and new queries do not mix.
+`pai-rag status` shows how many vectors the collection holds.
+
+If you change the embedding model, you must reset and rebuild. Old
+vectors and new queries do not mix.
 
 ---
 
-## Step 7 — Keep the assistant honest
+## Step 7 - Keep the assistant honest
 
 Local RAG feels authoritative because it cites sources. That can mask
 two failure modes:
@@ -173,7 +182,7 @@ answer to and ask the assistant. If it's wrong, tune.
 
 - Why embedding and chat are separate model choices.
 - How to organize a corpus so it survives reboots.
-- How to build and incrementally update a local vector index.
+- How to build and rebuild a local vector index.
 - Why sources matter more than the answer, and how local RAG can
   still be misleading.
 - How to keep the system honest as the corpus grows.
@@ -186,8 +195,8 @@ answer to and ask the assistant. If it's wrong, tune.
   [travel-and-network-hardening.md](travel-and-network-hardening.md) —
   the corpus is often the most sensitive thing on the stick.
 - For what local models will not do well, see
-  [../../MODEL_CARD.md](../../MODEL_CARD.md).
+  [Choosing a model](../ai/choosing-a-model.md).
 - For performance numbers by hardware class, see
-  [../../BENCHMARKS.md](../../BENCHMARKS.md).
+  [Hardware requirements](../usage/hardware.md).
 - For the ethics of building personal archives at scale, see
-  [../../ETHICS.md](../ETHICS.md#personal-data-archives).
+  [ETHICS.md](../ETHICS.md).

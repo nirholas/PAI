@@ -32,7 +32,7 @@ pai/
 ```
 
 Keep this shape. New top-level directories need a maintainer sign-off;
-see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+see [CONTRIBUTING.md](https://github.com/nirholas/pai/blob/main/CONTRIBUTING.md).
 
 ## 2. Bash conventions
 
@@ -160,6 +160,4 @@ Tag a maintainer with the security role (`@maintainers-security` — see
 - Introduces a new dependency that isn't in the Debian main archive.
 - Modifies the build provenance chain or SBOM generation.
 
-See [SECURITY.md](../security.md) for the disclosure process and
-[AGENTS.md](../../AGENTS.md#security-reviewer) for what the security
-role actually reviews.
+See [SECURITY.md](../security.md) for the disclosure process.

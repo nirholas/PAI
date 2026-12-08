@@ -214,7 +214,7 @@ manual re-runs.
   the `HOMEBREW_TAP_TOKEN` repository secret (a PAT with `repo` scope
   that can dispatch to the tap repo).
 - Complete the **Raspberry Pi Imager live QA** walkthrough from
-  [scripts/smoke-test-imager.md](../../scripts/smoke-test-imager.md):
+  [scripts/smoke-test-imager.md](https://github.com/nirholas/pai/blob/main/scripts/smoke-test-imager.md):
   - [ ] Step 3: custom repository `https://pai.direct/imager.json` accepted
   - [ ] Step 4: PAI entry visible with correct icon, description, size
   - [ ] Step 5: flash + boot verified on a Pi 4 or Pi 5 (optional but

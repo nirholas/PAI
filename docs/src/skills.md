@@ -30,7 +30,7 @@ no way to review what an agent is actually going to do. Skills give us:
 - **Scope** — a skill declares its inputs, outputs, and constraints, so
   an agent cannot silently broaden what it does.
 
-See also: [AGENTS.md](AGENTS.md) for how agents discover and run skills,
+See also: [AGENTS.md](https://github.com/nirholas/pai/blob/main/AGENTS.md) for how agents discover and run skills,
 and [TOOLS.md](TOOLS.md) for the lower-level tools skills are composed
 from.
 
@@ -52,22 +52,22 @@ Skill names are kebab-case, lowercase, and describe a single capability.
 
 | Name | Description | Status | Link |
 | ---- | ----------- | ------ | ---- |
-| `example-tool` | Template skill demonstrating the PAI `SKILL.md` format. | stable | [skills/example-tool/SKILL.md](skills/example-tool/SKILL.md) |
+| `example-tool` | Template skill demonstrating the PAI `SKILL.md` format. | stable | [skills/example-tool/SKILL.md](https://github.com/nirholas/pai/blob/main/skills/example-tool/SKILL.md) |
 
 The machine-readable index lives at
-[skills/SKILL.md](skills/SKILL.md) and is what agents scan at session
+[skills/SKILL.md](https://github.com/nirholas/pai/blob/main/skills/SKILL.md) and is what agents scan at session
 start.
 
 ## Authoring a new skill
 
-1. Copy [skills/example-tool/](skills/example-tool/) to
+1. Copy [skills/example-tool](https://github.com/nirholas/pai/tree/main/skills/example-tool) to
    `skills/<your-skill-name>/`.
 2. Update the YAML frontmatter in `SKILL.md`: `name`, `description`,
    `version`, `triggers`, `inputs`, `outputs`, `constraints`, `examples`.
 3. Rewrite the body sections (Purpose, Instructions, Guardrails, Example
    session, Testing, Changelog) for your skill.
 4. Add a row to the catalog table above and to
-   [skills/SKILL.md](skills/SKILL.md).
+   [skills/SKILL.md](https://github.com/nirholas/pai/blob/main/skills/SKILL.md).
 5. Open a PR. Reviewers will check that the frontmatter is complete and
    that the guardrails are appropriate for what the skill does.
 

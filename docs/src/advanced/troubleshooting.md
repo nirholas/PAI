@@ -683,6 +683,42 @@ In Kleopatra: open Tools → Manage Smart Cards and click **Reload**.
 
 ---
 
+### Hardware wallet not detected
+
+**What you see**: A Ledger, Trezor, Coldcard or Jade is plugged in, but Electrum, Ledger Live or Trezor Suite reports no device.
+
+PAI ships [udev rules for these devices](https://github.com/nirholas/pai/blob/main/shared/includes/etc/udev/rules.d/51-hardware-wallets.rules) that grant access to the `plugdev` group. The [0810 hook](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0810-configure-hw-wallets.hook.chroot) adds the live user (`user`, `pai` or `live`) to that group.
+
+**Diagnostic commands**:
+
+```bash
+# Is the device visible to the kernel? (Ledger 2c97, Trezor 534c or 1209, Coldcard d13e)
+lsusb
+
+# Is your user in the plugdev group?
+id | tr ',' '\n' | grep plugdev
+
+# Did the device attach cleanly?
+dmesg | tail -20
+```
+
+**Fix**:
+
+1. Use a data-capable USB cable. Many charge-only cables work for power but expose no device to `lsusb`.
+2. Unlock the device on its own screen. Ledger devices only enumerate their apps after the PIN is entered and the right app (for example Bitcoin) is open.
+3. Reload the rules and replug the device:
+
+    ```bash
+    sudo udevadm control --reload
+    sudo udevadm trigger
+    ```
+
+4. If `id` does not list `plugdev`, add the account and log out and back in: `sudo usermod -aG plugdev "$USER"`.
+
+If `lsusb` does not list the device at all, the problem is the cable, the port or the device, not PAI. Try another port first.
+
+---
+
 ## Performance problems
 
 ### Everything is sluggish — desktop, apps, and AI
@@ -779,6 +815,21 @@ This is expected behavior. PAI is a live system — all session data lives in RA
 
     Before shutting down, always copy any important files to an external drive. PAI will not warn you that unsaved data will be lost.
 
+
+---
+
+### Firefox ignores the policy after unlocking persistence
+
+**What you see**: On the first Firefox launch after you unlock persistence, your persisted preferences (homepage, extensions) are missing, or `about:policies` does not show the PAI hardening policy.
+
+**Cause**: PAI's Firefox policy file (`/usr/lib/firefox-esr/distribution/policies.json`, written by the [0800 hook](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0800-configure-networking-privacy.hook.chroot)) is bind-mounted after Firefox's early profile scan. This is tracked in [Known issues](../KNOWN_ISSUES.md).
+
+**Fix**: Quit Firefox completely and start it again once. Then open `about:policies` and confirm the policy is listed as active.
+
+```bash
+# Make sure no Firefox process is left running before relaunching
+pkill firefox-esr
+```
 
 ---
 

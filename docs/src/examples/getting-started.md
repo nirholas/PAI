@@ -11,7 +11,7 @@ the web through Tor, and keeps your notes in a persistent volume you can
 unlock on any supported machine.
 
 If you get stuck at any step, consult
-[../troubleshooting.md](../advanced/troubleshooting.md) and
+[Troubleshooting](../advanced/troubleshooting.md) and
 [../../KNOWN_ISSUES.md](../KNOWN_ISSUES.md).
 
 ---
@@ -57,7 +57,6 @@ A bootable USB stick containing:
 - Pick a strong passphrase for persistence and write it down somewhere
   safe until you've committed it to memory.
 
-![placeholder: hardware checklist photo — USB stick, laptop, phone for checksum](#)
 
 ---
 
@@ -65,15 +64,14 @@ A bootable USB stick containing:
 
 1. Compute the checksum of the downloaded image and compare it against
    the published value. If it does not match exactly, **stop** and
-   re-download. See [../installation.md](../installation.md#verifying-the-image)
+   re-download. See [Installation](../installation.md#3-verification)
    for the exact commands.
 2. Verify the signature with the PAI signing key. An image that matches
    the checksum but not the signature is a red flag.
 3. Flash the image to your USB stick using the flow in
-   [../USB-FLASHING.md](USB-FLASHING.md). Double-check the target
+   [USB-FLASHING.md](../USB-FLASHING.md). Double-check the target
    device path — flashing over the wrong disk will destroy it.
 
-![placeholder: terminal screenshot of sha256 match](#)
 
 You should now have a USB stick that the firmware recognizes as a
 bootable device.
@@ -92,9 +90,8 @@ bootable device.
    volume and format it.
 5. Reboot, select **PAI (unlock persistence)**, and enter your passphrase
    at the pre-boot prompt. (If you hit a keyboard-layout mismatch here,
-   see [../troubleshooting.md](../advanced/troubleshooting.md#persistence-wont-unlock).)
+   see [Persistence unlock errors](../persistence/unlocking.md#errors-at-unlock).)
 
-![placeholder: persistence unlock prompt](#)
 
 From now on, anything you save under `~/persist/` (and opt-in
 directories like `~/.ollama` and `~/.mozilla`) survives reboots.
@@ -120,9 +117,8 @@ directories like `~/.ollama` and `~/.mozilla`) survives reboots.
    ```
 
 If throughput feels painful, see
-[../troubleshooting.md](../advanced/troubleshooting.md#ollama-is-extremely-slow).
+[Troubleshooting](../advanced/troubleshooting.md#model-responses-are-extremely-slow).
 
-![placeholder: ollama run output](#)
 
 The model weights live under `~/.ollama`, which is linked into your
 persistence volume by default. You won't have to re-download on next
@@ -144,11 +140,10 @@ boot.
    across sessions.
 
 If Tor won't connect, see
-[../troubleshooting.md](../advanced/troubleshooting.md#tor-wont-connect). If
+[Troubleshooting](../advanced/troubleshooting.md#privacy-mode-is-on-but-traffic-isnt-going-through-tor). If
 Firefox is missing the policy, see
-[../troubleshooting.md](../advanced/troubleshooting.md#firefox-wont-start--wrong-policy).
+[Troubleshooting](../advanced/troubleshooting.md#firefox-ignores-the-policy-after-unlocking-persistence).
 
-![placeholder: Firefox with Tor indicator](#)
 
 ---
 
@@ -171,7 +166,6 @@ PAI ships with a simple Markdown notes tool and editors like `nvim` and
 If you skip the symlink and save directly to `~`, you will lose the
 notes on next reboot — the live home is tmpfs by design.
 
-![placeholder: notes directory listing after reboot](#)
 
 ---
 
@@ -202,7 +196,6 @@ cannot unlock the volume. Back it up **now**, while everything works.
 If you later corrupt the header, restore with `luksHeaderRestore` using
 the same file.
 
-![placeholder: luksHeaderBackup output](#)
 
 ---
 
@@ -227,9 +220,9 @@ the same file.
 - Review the architecture overview at
   [../architecture.md](../architecture/overview.md) to understand what's running
   under the hood.
-- Read [../../SECURITY.md](../security.md) and
+- Read [Security](../security.md) and
   [../../PRIVACY.md](../PRIVACY.md) to understand the threat model
   you're now inside.
-- If something breaks, [../troubleshooting.md](../advanced/troubleshooting.md) is
+- If something breaks, [Troubleshooting](../advanced/troubleshooting.md) is
   organized by symptom. Beyond that,
-  [../../SUPPORT.md](../../SUPPORT.md) tells you how to file a report.
+  [SUPPORT.md](https://github.com/nirholas/pai/blob/main/SUPPORT.md) tells you how to file a report.

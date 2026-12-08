@@ -202,5 +202,5 @@ Snapshots of a VM with passthrough are fragile. The PCI binding state isn't capt
 
 - [**GPU Setup**](gpu-setup.md) — Driver installation once passthrough works
 - [**Running in a VM**](running-in-a-vm.md) — General VM setup
-- [**Building from Source**](advanced/building-from-source.md) — Pre-install drivers in custom ISO
+- [**Building from Source**](building-from-source.md) - Pre-install drivers in custom ISO
 - [**Choosing a Model**](../ai/choosing-a-model.md) — What VRAM you need

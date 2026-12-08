@@ -167,7 +167,7 @@ Terminates with `{ "status": "success" }`.
 - Network errors if egress is blocked by UFW. PAI firewall defaults
   deny outbound; you must allow DNS + HTTPS to the Ollama registry for
   pulls to succeed. See
-  [`shared/hooks/live/0500-firewall.hook.chroot`](../../shared/hooks/live/0500-firewall.hook.chroot).
+  [`shared/hooks/live/0500-firewall.hook.chroot`](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0500-firewall.hook.chroot).
 
 **Example**
 
@@ -265,10 +265,10 @@ PAI ships upstream Ollama unchanged. Only *how* it is launched differs:
 
 | Setting              | PAI default                           | Configured in |
 | -------------------- | ------------------------------------- | ------------- |
-| Bind address         | `0.0.0.0:11434` (see caveat)          | [`shared/includes/etc/systemd/system/ollama.service`](../../shared/includes/etc/systemd/system/ollama.service) |
+| Bind address         | `0.0.0.0:11434` (see caveat)          | [`shared/includes/etc/systemd/system/ollama.service`](https://github.com/nirholas/pai/blob/main/shared/includes/etc/systemd/system/ollama.service) |
 | User / group         | `ollama` / `ollama`                   | same |
 | Model storage path   | `/usr/share/ollama/.ollama/models`    | `HOME=/usr/share/ollama` in the unit file |
 | Auto-start on boot   | Enabled via `WantedBy=multi-user.target` | same |
-| Firewall             | UFW default-deny inbound/outbound     | [`shared/hooks/live/0500-firewall.hook.chroot`](../../shared/hooks/live/0500-firewall.hook.chroot) |
+| Firewall             | UFW default-deny inbound/outbound     | [`shared/hooks/live/0500-firewall.hook.chroot`](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0500-firewall.hook.chroot) |
 
 No PAI-specific HTTP endpoints are added, removed, or renamed.

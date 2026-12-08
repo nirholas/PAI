@@ -22,9 +22,10 @@ weaker than on X11, and we want to be upfront about that:
   encouraged to test before committing to PAI as a daily driver.
 - **Keyboard navigation**: strong. Sway is keyboard-first by design,
   and almost every workflow in PAI can be driven without a pointer.
-- **High-contrast themes and wallpapers**: available. See
-  [prompts/07-wallpaper-theme.md](prompts/07-wallpaper-theme.md) for
-  the theming system and contrast tokens.
+- **High-contrast themes and wallpapers**: available. Toggle
+  the high-contrast theme from
+  [pai-settings-accessibility](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-settings-accessibility) and change
+  the wallpaper with [pai-settings-wallpaper](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-settings-wallpaper).
 - **Magnification**: `wl-zoom` and compositor-level zoom bindings work
   but are less polished than X11 equivalents.
 - **Braille displays**: untested. We would welcome a contributor who
@@ -96,7 +97,7 @@ Available via the underlying Linux accessibility stack:
 
 ## 8. Website accessibility
 
-The project website is an Astro site under [website/](website/).
+The project website is an Astro site under [website](https://github.com/nirholas/pai/tree/main/website).
 
 - **Semantic HTML**: components use proper landmark elements
   (`<main>`, `<nav>`, `<aside>`) and heading hierarchy.

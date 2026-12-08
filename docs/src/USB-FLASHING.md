@@ -10,10 +10,10 @@ PAI is a bootable Debian 12 live USB with Sway, Ollama, and a local Chat UI. Thi
 
 1. [Browser-Based Flashing — Why It Doesn't Work (Yet)](#browser-based-flashing)
 2. [Option 1: Stream Directly from Cloud to USB](#option-1-stream-directly-from-cloud-to-usb)
-3. [Option 2: Download ISO + Flash Manually](#option-2-download-iso--flash-manually)
+3. [Option 2: Download ISO + Flash Manually](#option-2-download-iso-flash-manually)
 4. [Option 3: One-Command Auto-Flasher Script](#option-3-one-command-auto-flasher-script)
-5. [Option 4: GitHub Releases + Landing Page](#option-4-github-releases--landing-page)
-6. [Option 5: Windows — `flash.ps1` (recommended) + Rufus graphical alternative](#option-5-rufus-windows)
+5. [Option 4: GitHub Releases + Landing Page](#option-4-github-releases-landing-page)
+6. [Option 5: Windows - `flash.ps1` (recommended) + Rufus graphical alternative](#option-5-windows-flashps1-recommended-and-the-rufus-graphical-alternative)
 7. [Platform-Specific Instructions](#platform-specific-instructions)
 8. [Safety Warnings](#safety-warnings)
 9. [Architecture Notes](#architecture-notes)
@@ -145,7 +145,7 @@ sync
 ```
 
 ### Flash — Windows
-Run `irm https://pai.direct/flash.ps1 | iex` in an elevated PowerShell (recommended — see [Option 5](#option-5-rufus-windows)). Graphical alternatives: the Rufus graphical tool, [Etcher](https://etcher.balena.io/), or the `dd` equivalent in WSL.
+Run `irm https://pai.direct/flash.ps1 | iex` in an elevated PowerShell (recommended - see [Option 5](#option-5-windows-flashps1-recommended-and-the-rufus-graphical-alternative)). Graphical alternatives: the Rufus graphical tool, [Etcher](https://etcher.balena.io/), or the `dd` equivalent in WSL.
 
 ---
 
@@ -191,7 +191,7 @@ Useful options:
 Pass options through the pipe with `bash -s --`, for example
 `curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash -s -- --local-iso ./live-image-amd64.hybrid.iso`.
 
-See [`scripts/flash.sh`](../scripts/flash.sh) for the implementation.
+See [`scripts/flash.sh`](https://github.com/nirholas/pai/blob/main/scripts/flash.sh) for the implementation.
 
 ### Security Notes
 

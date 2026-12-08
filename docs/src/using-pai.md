@@ -19,7 +19,7 @@ PAI runs [Sway](https://swaywm.org/), a tiling Wayland compositor. The screen ha
 
 At first boot, Firefox opens to `localhost:8080` (Open WebUI). That's your primary AI interface.
 
-![PAI desktop — Sway + waybar + Open WebUI](../images/desktop.png)
+![PAI desktop - Sway + waybar + Open WebUI](images/desktop.png)
 
 ---
 
@@ -87,7 +87,7 @@ Volume, brightness, and media playback keys on your keyboard work as expected.
 
 Open WebUI (`localhost:8080`) is the primary interface for chatting with local models.
 
-![Open WebUI chat](../images/open-webui-chat.png)
+![Open WebUI chat](images/open-webui-chat.png)
 
 ### Selecting a model
 

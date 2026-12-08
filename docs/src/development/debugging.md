@@ -37,8 +37,8 @@ It produces `pai.iso` in the repo root. Common failure modes:
   snapshot.
 - **Missing host packages** — `live-build`, `debootstrap`,
   `squashfs-tools`, `xorriso`, `mtools`. Install with
-  `sudo apt-get install live-build`; the CI workflow
-  ([build.yml](../../.github/workflows/build.yml)) does the same.
+  `sudo apt-get install live-build`; the build image
+  ([Dockerfile.build](https://github.com/nirholas/pai/blob/main/Dockerfile.build)) installs the same set.
 - **Cache poisoning** — a prior failed run leaves the chroot in a
   broken state and subsequent builds reuse it. Run `sudo lb clean
   --purge` (or `sudo rm -rf cache/ chroot/ binary/ .build/`) and
@@ -64,7 +64,7 @@ When the ISO boots but fails before the desktop appears:
 - **Initramfs hang** — "Gave up waiting for root device" means the
   live medium wasn't detected. Re-flash the USB; try a different
   port; confirm the ISO SHA256 matches
-  [SHA256SUMS](../RELEASE.md#verify).
+  [SHA256SUMS](../installation.md#3-verification).
 - **squashfs mount failure** — corruption on the medium. Re-verify
   the checksum and re-flash. If it reproduces on fresh media, the
   build is broken.
@@ -194,5 +194,5 @@ git bisect run ./build.sh     # automate if build failure is the signal
   surfaces.
 - [../../KNOWN_ISSUES.md](../KNOWN_ISSUES.md) — known broken things
   before you bisect.
-- [../../SECURITY.md](../security.md) — security issues go through
+- [Security](../security.md) - security issues go through
   a different channel, not the public tracker.

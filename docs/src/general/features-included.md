@@ -558,7 +558,7 @@ No. Firefox ESR is the default browser, but **Tor Browser** is also pre-installe
 
 ### Does PAI include Bitcoin support?
 
-The **Crypto** and **Full** editions include **Electrum**, a lightweight Bitcoin wallet that supports offline cold-storage signing. Web wallet shortcuts for Solana (Phantom) and pump.fun are also pre-configured in Firefox. The base and Dev editions do not include these tools. See the [Cryptocurrency tools](#cryptocurrency-tools) section above.
+The **Crypto** and **Full** editions include **Electrum**, a lightweight Bitcoin wallet that supports offline cold-storage signing. Web wallet shortcuts for Solana (Phantom) and pump.fun are also pre-configured in Firefox. The base and Dev editions do not include these tools. See the [Cryptocurrency tools](#cryptocurrency-tools-crypto-profile-only) section above.
 
 ### What text editors are included?
 

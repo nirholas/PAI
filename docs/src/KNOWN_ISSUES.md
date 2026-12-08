@@ -5,7 +5,7 @@ This file is curated; the authoritative source of truth is the GitHub
 issue tracker: <https://github.com/> (see project repo).
 
 For help beyond this list, see [docs/troubleshooting.md](advanced/troubleshooting.md),
-[FAQ.md](reference/faq.md), or [SUPPORT.md](SUPPORT.md).
+[FAQ.md](reference/faq.md), or [SUPPORT.md](https://github.com/nirholas/pai/blob/main/SUPPORT.md).
 
 ## Entry template
 
@@ -55,8 +55,8 @@ extensions) on the first launch after unlocking persistence.
 **Cause:** The policy file is bind-mounted after Firefox's profile
 scan on early boot.
 **Workaround:** Quit and relaunch Firefox once after unlocking
-persistence. See [docs/troubleshooting.md](advanced/troubleshooting.md#firefox-policy).
-**Tracking:** TODO — reorder unlock hook in initramfs.
+persistence. See [docs/troubleshooting.md](advanced/troubleshooting.md#firefox-ignores-the-policy-after-unlocking-persistence).
+**Tracking:** the fix is to run the unlock hook earlier in initramfs, before Firefox scans its profile. It has not landed yet.
 
 ### [OPEN] Some UEFI firmwares don't detect ISO hybrid boot
 **Affects:** all versions, certain older UEFI implementations (observed
@@ -122,5 +122,5 @@ If you hit something not listed here:
 3. For urgent or security-sensitive issues, follow
    [SECURITY.md](security.md) instead of the public tracker.
 
-See [SUPPORT.md](SUPPORT.md) and [CONTRIBUTING.md](https://github.com/nirholas/pai/blob/main/CONTRIBUTING.md) for
+See [SUPPORT.md](https://github.com/nirholas/pai/blob/main/SUPPORT.md) and [CONTRIBUTING.md](https://github.com/nirholas/pai/blob/main/CONTRIBUTING.md) for
 more.

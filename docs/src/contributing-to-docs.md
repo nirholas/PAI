@@ -25,8 +25,7 @@ matches the audience:
 | Surface | Path | Audience | Examples |
 | --- | --- | --- | --- |
 | Repo-root `.md` files | `/*.md` | Anyone browsing the source on GitHub | [README.md](https://github.com/nirholas/pai/blob/main/README.md), [FAQ.md](reference/faq.md), [GLOSSARY.md](reference/glossary.md), [SECURITY.md](security.md) |
-| Docs site | `/docs/**/*.md` | Readers of the rendered site | [getting-started.md](./getting-started.md), [architecture.md](./architecture.md), [reference/faq.md](./reference/faq.md) |
-| Authoring prompts | `/prompts/documentation/NN-*.md` | Agents and humans generating the above | [prompts/documentation/INDEX.md](../prompts/documentation/INDEX.md) |
+| Docs site | `/docs/**/*.md` | Readers of the rendered site | [getting-started.md](./getting-started.md), [architecture/overview.md](./architecture/overview.md), [reference/faq.md](./reference/faq.md) |
 
 Rules of thumb:
 
@@ -34,15 +33,13 @@ Rules of thumb:
   `docs/reference/faq.md`), the root version is the canonical short
   form and the site version enriches with links. Keep them in sync on
   the same PR.
-- Never write primary content into a prompt file; prompts describe
-  *how* to generate docs, not the docs themselves.
 - If you can't decide: prefer `/docs/`, then link to it from the
   relevant root file.
 
 ## 3. Style guide
 
 PAI's documentation follows the conventions in
-[agents/docs-agent.md](../agents/docs-agent.md). Highlights:
+[agents/docs-agent.md](https://github.com/nirholas/pai/blob/main/agents/docs-agent.md). Highlights:
 
 - **Sentence-case headings.** "Getting started," not "Getting Started."
 - **Active voice.** "PAI signs each release" beats "Releases are signed
@@ -78,17 +75,17 @@ updated: 2026-04-17
   meaning but may be shorter.
 - **`description`** — one sentence, under ~160 characters. Used by
   the search index at
-  [website/src/pages/search-index.json.ts](../website/src/pages/search-index.json.ts)
+  [website/src/pages/search-index.json.ts](https://github.com/nirholas/pai/blob/main/website/src/pages/search-index.json.ts)
   and by social link previews.
 - **`order`** — integer; controls position in
-  [DocsSidebar.astro](../website/src/components/DocsSidebar.astro).
+  [DocsSidebar.astro](https://github.com/nirholas/pai/blob/main/website/src/components/DocsSidebar.astro).
   Lower numbers come first. Leave gaps (10, 20, 30) so new pages can
   slot in without renumbering.
 - **`updated`** — ISO date (`YYYY-MM-DD`). Bump on every material
   content edit, not on typo fixes.
 
 The schema is enforced by
-[website/src/content.config.ts](../website/src/content.config.ts); a
+[website/src/content.config.ts](https://github.com/nirholas/pai/blob/main/website/src/content.config.ts); a
 missing or mistyped field fails the build.
 
 ## 5. Adding a new page
@@ -107,15 +104,15 @@ missing or mistyped field fails the build.
    parent page (quickstart, overview, architecture) so the page is
    discoverable without the sidebar.
 5. **Sidebar.** You do not need to edit
-   [DocsSidebar.astro](../website/src/components/DocsSidebar.astro)
+   [DocsSidebar.astro](https://github.com/nirholas/pai/blob/main/website/src/components/DocsSidebar.astro)
    directly; it reads the frontmatter of every file in `docs/` and
    sorts by `order`. If your page doesn't appear, check the
    frontmatter.
 6. **Diagrams and images.** Place Mermaid source inline (see below).
    Raster images live in
-   [website/public/](../website/public/) and are referenced from
+   [website/public/](https://github.com/nirholas/pai/tree/main/website/public) and are referenced from
    `/assets/<name>` in the rendered site; source SVGs and brand
-   assets live in [branding/](../branding/).
+   assets live in [branding/](https://github.com/nirholas/pai/tree/main/branding).
 
 ## 6. Diagrams
 
@@ -133,8 +130,8 @@ missing or mistyped field fails the build.
 - **Author SVGs** for anything Mermaid can't express cleanly —
   block diagrams with asymmetric layout, annotated screenshots,
   architecture posters. Source SVGs go in
-  [branding/](../branding/); exports go to
-  [website/public/](../website/public/) and are referenced as
+  [branding/](https://github.com/nirholas/pai/tree/main/branding); exports go to
+  [website/public/](https://github.com/nirholas/pai/tree/main/website/public) and are referenced as
   `/assets/<name>.svg`.
 - **Don't commit binary diagram sources** (`.drawio`, `.fig`, `.sketch`)
   without also committing the exported SVG; readers should never need
@@ -142,12 +139,10 @@ missing or mistyped field fails the build.
 
 ## 7. Screenshots
 
-- **Placeholder convention.** If you need a screenshot that doesn't
-  exist yet, reference
-  `![alt text](../branding/TODO.png)` and open an issue tagged
-  `docs-screenshot`. The placeholder file lives at
-  [branding/TODO.png](../branding/TODO.png) so the build doesn't
-  break.
+- **Missing screenshots.** If you need a screenshot that doesn't exist
+  yet, open an issue tagged `docs-screenshot` and describe it in prose
+  for now. Never reference an image file that is not in the repo: the
+  strict docs build (`mkdocs build --strict`) fails on a missing image.
 - **Redact sensitive data.** Every screenshot must be reviewed for:
   real wallet addresses, seed phrases, email addresses, IP addresses,
   MAC addresses, hostnames, serial numbers, and anything else that
@@ -188,7 +183,7 @@ explaining why.
 
 PAI's docs are consumed by more than humans. The repo-root
 `AGENTS.md` (and the skills tree under
-[skills/](../skills/)) point agents at specific files and headings.
+[skills/](https://github.com/nirholas/pai/tree/main/skills)) point agents at specific files and headings.
 That means:
 
 - **Descriptive headings.** "Boot sequence" beats "Overview." An
@@ -210,5 +205,5 @@ That means:
 ---
 
 Questions about these guidelines? Open an issue or start a thread in
-the repo. The [docs-agent](../agents/docs-agent.md) is the
+the repo. The [docs-agent](https://github.com/nirholas/pai/blob/main/agents/docs-agent.md) is the
 authoritative source for anything this page doesn't cover.

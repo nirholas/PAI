@@ -1,6 +1,6 @@
 ---
 title: Glossary
-description: Plain-language definitions of terms used throughout PAI, enriched with cross-links to the relevant docs pages and prompts.
+description: Plain-language definitions of terms used throughout PAI, enriched with cross-links to the relevant docs pages.
 order: 110
 updated: 2026-04-17
 ---
@@ -39,8 +39,7 @@ A memory-hard password hashing function used by [LUKS](#luks) to derive
 the encryption key for [persistence](#persistence). Its memory cost
 makes GPU brute-force attacks expensive.
 
-**Where it shows up in PAI:** [architecture/security.md](../architecture/security.md),
-[prompts/documentation/05-security-privacy-ethics.md](../../prompts/documentation/05-security-privacy-ethics.md).
+**Where it shows up in PAI:** [architecture/security.md](../architecture/security.md).
 **See also:** [LUKS](#luks), [persistence](#persistence).
 
 ## ARM64
@@ -75,8 +74,7 @@ make the read-only squashfs appear writable.
 A Debian tool that bootstraps a minimal Debian/Ubuntu root filesystem
 from scratch. It is the first step of the PAI live build.
 
-**Where it shows up in PAI:** [development/build.md](../development/build.md),
-[prompts/documentation/22-docs-dev-setup.md](../../prompts/documentation/22-docs-dev-setup.md).
+**Where it shows up in PAI:** [development/build.md](../development/build.md).
 **See also:** [chroot](#chroot), [squashfs](#squashfs).
 
 ## dm-crypt

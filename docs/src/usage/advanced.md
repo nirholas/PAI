@@ -57,7 +57,7 @@ You are a terse Linux assistant. Answer in <5 lines unless asked.
 ```
 
 Build it with `ollama create terse-llama -f ./Modelfile` and run with
-`ollama run terse-llama`. See [prompts/04-model-manager.md](../../prompts/04-model-manager.md).
+`ollama run terse-llama`. See [pai-models](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-models).
 
 ---
 
@@ -94,7 +94,7 @@ Keep an eye on runaway loops (add a turn counter).
 ## 3. Using PAI headless
 
 PAI is perfectly usable as a headless AI box. See
-[prompts/28-ssh-remote-access.md](../../prompts/28-ssh-remote-access.md).
+[pai-ssh-setup](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/usr/local/bin/pai-ssh-setup).
 
 1. Enable the SSH service: `sudo systemctl enable --now sshd`.
 2. Drop your public key into `~/.ssh/authorized_keys` (persist it!).
@@ -251,7 +251,7 @@ compromise.
 ## 8. Custom apps
 
 Flatpak is the supported path for adding GUI apps without touching
-the base image. See [prompts/24-flatpak-appstore.md](../../prompts/24-flatpak-appstore.md).
+the base image. See [pai-appstore.desktop](https://github.com/nirholas/pai/blob/main/shared/includes/usr/share/applications/pai-appstore.desktop) (GNOME Software with Flathub).
 
 ```bash
 flatpak remote-add --if-not-exists flathub \
@@ -273,7 +273,7 @@ upgrade.
 If you want to ship a customized PAI (rebranded, extra preinstalled
 models, custom keybinds), fork the repo and follow:
 
-- [CONTRIBUTING.md](../../CONTRIBUTING.md) — contributor workflow,
+- [CONTRIBUTING.md](https://github.com/nirholas/pai/blob/main/CONTRIBUTING.md) - contributor workflow,
   commit conventions, review process.
 - `BUILD-FULL-AMD64.md` / `BUILD-FULL-ARM64.md` — step-by-step ISO
   build, including reproducibility checks.

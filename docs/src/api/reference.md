@@ -37,7 +37,7 @@ example `pai-ask`, `pai-code`, `pai-explain`, `ask`, `models`, `pull`,
 separate API.
 
 Defined in
-[`shared/includes/etc/profile.d/pai-aliases.sh`](../../shared/includes/etc/profile.d/pai-aliases.sh).
+[`shared/includes/etc/profile.d/pai-aliases.sh`](https://github.com/nirholas/pai/blob/main/shared/includes/etc/profile.d/pai-aliases.sh).
 
 ### 3. PAI scripting SDK
 
@@ -58,7 +58,7 @@ directly (via `curl`, the official `ollama` Python/JS packages, or
   the LAN. Tracked in
   [KNOWN_ISSUES.md](../KNOWN_ISSUES.md). To harden, change
   `OLLAMA_HOST` to `127.0.0.1` in
-  [`shared/includes/etc/systemd/system/ollama.service`](../../shared/includes/etc/systemd/system/ollama.service).
+  [`shared/includes/etc/systemd/system/ollama.service`](https://github.com/nirholas/pai/blob/main/shared/includes/etc/systemd/system/ollama.service).
 - **If you intentionally expose Ollama beyond loopback, add your own
   authentication.** Ollama's HTTP API has no built-in auth. Anyone who
   can reach the port can run any installed model, pull new models, or
@@ -68,7 +68,7 @@ directly (via `curl`, the official `ollama` Python/JS packages, or
 
 - **Ollama HTTP API**: follows upstream Ollama's version. PAI pins the
   Ollama binary in
-  [`shared/hooks/live/0100-install-ollama.hook.chroot`](../../shared/hooks/live/0100-install-ollama.hook.chroot).
+  [`shared/hooks/live/0100-install-ollama.hook.chroot`](https://github.com/nirholas/pai/blob/main/shared/hooks/live/0100-install-ollama.hook.chroot).
 - **PAI helpers and distro**: follow PAI SemVer as described in
   [RELEASE.md](../RELEASE.md). Breaking changes to helper names or
   flags bump the major version.
@@ -82,5 +82,5 @@ you move the API off loopback, you are responsible for adding auth
 ## Rate limits
 
 None enforced. Performance is bounded by your hardware — see
-[BENCHMARKS.md](../../BENCHMARKS.md) and
-[PERFORMANCE.md](../../PERFORMANCE.md).
+[Hardware requirements](../usage/hardware.md) and
+[Choosing a model](../ai/choosing-a-model.md).

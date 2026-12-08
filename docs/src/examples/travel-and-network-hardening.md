@@ -15,7 +15,7 @@ browser that doesn't leak, and a recovery plan that survives a
 confiscated device.
 
 This is not a guarantee of safety. Read
-[../../SECURITY.md](../security.md) and
+[Security](../security.md) and
 [../../PRIVACY.md](../PRIVACY.md) before relying on any of this in
 a real threat scenario.
 
@@ -73,7 +73,7 @@ networks. Bridges route around that.
    connection.
 
 If Tor still won't bootstrap, see
-[../troubleshooting.md](../advanced/troubleshooting.md#tor-wont-connect). Do not
+[Troubleshooting](../advanced/troubleshooting.md#privacy-mode-is-on-but-traffic-isnt-going-through-tor). Do not
 fall back to a plain VPN thinking it is equivalent — it isn't.
 
 ---
@@ -88,7 +88,7 @@ Tutorial 1 gave you the PAI-hardened Firefox. For travel, go further:
    inside persistence.
 4. Install uBlock Origin from the PAI-local extension repository (not
    from AMO directly — you do not want to leak your identity fetching
-   it). See [../installation.md](../installation.md) for the local
+   it). See [Installation](../installation.md) for the local
    path.
 
 Test by visiting a fingerprinting probe (EFF's Cover Your Tracks works
@@ -163,7 +163,7 @@ under stress are worse than decisions made at a kitchen table.
 ## Next steps
 
 - For threat-model context, read
-  [../../SECURITY.md](../security.md#threat-model).
+  [Threat model](../architecture/threat-model.md).
 - For crypto-specific workflows, see
   [crypto-cold-signing.md](crypto-cold-signing.md).
 - For a local AI workflow that stays on the device, see

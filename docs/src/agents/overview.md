@@ -20,7 +20,7 @@ doubt, the root files win.
   engineer). Agents define voice, scope, hard rules, and acceptance
   checks for a class of work.
 - A **skill** is a packaged capability: a small, declarative recipe in
-  [`/skills/<name>/SKILL.md`](../../skills/) that tells an agent how to
+  [`/skills/<name>/SKILL.md`](https://github.com/nirholas/pai/tree/main/skills) that tells an agent how to
   perform a specific task (e.g. flash a USB, generate release notes).
   Skills declare triggers, inputs, outputs, and guardrails.
 
@@ -31,13 +31,13 @@ An agent **is**; a skill **does**.
 PAI's agent-facing guidance is layered. Each layer narrows scope and
 overrides the one above it.
 
-1. **Project-wide rules** — [`/AGENTS.md`](../../AGENTS.md) and
-   [`/CLAUDE.md`](../../CLAUDE.md). Apply to every agent and every
+1. **Project-wide rules** - [`/AGENTS.md`](https://github.com/nirholas/pai/blob/main/AGENTS.md) and
+   [`/CLAUDE.md`](https://github.com/nirholas/pai/blob/main/CLAUDE.md). Apply to every agent and every
    contributor, human or otherwise. Brand, security, commit hygiene.
-2. **Role personas** — [`/agents/*-agent.md`](../../agents/). Inherit
+2. **Role personas** - [`/agents/*-agent.md`](https://github.com/nirholas/pai/tree/main/agents). Inherit
    from `AGENTS.md` and specialise for one role (docs, tests, etc.).
    Add scope boundaries and role-specific acceptance checks.
-3. **Skills** — [`/skills/<name>/SKILL.md`](../../skills/). Invoked by
+3. **Skills** - [`/skills/<name>/SKILL.md`](https://github.com/nirholas/pai/tree/main/skills). Invoked by
    an agent to carry out a concrete task. The narrowest and most
    reviewable layer.
 
@@ -45,10 +45,10 @@ overrides the one above it.
 
 An agent session in PAI usually starts like this:
 
-1. Read [`/AGENTS.md`](../../AGENTS.md) for project-wide rules.
+1. Read [`/AGENTS.md`](https://github.com/nirholas/pai/blob/main/AGENTS.md) for project-wide rules.
 2. Load the matching persona from
-   [`/agents/`](../../agents/) — default is
-   [`agent.md`](../../agents/agent.md), specialise to `docs-agent.md` or
+   [`/agents/`](https://github.com/nirholas/pai/tree/main/agents) - default is
+   [`agent.md`](https://github.com/nirholas/pai/blob/main/agents/agent.md), specialise to `docs-agent.md` or
    `test-agent.md` when the task fits.
 3. Scan the [skill catalog](./skill-catalog.md) to see if any packaged
    skill matches the request.
@@ -67,13 +67,13 @@ the same constraints as a human contributor:
 
 If a task would require elevated access, the agent must stop and ask.
 See the "Hard rules" section in
-[`/agents/agent.md`](../../agents/agent.md) for the full list.
+[`/agents/agent.md`](https://github.com/nirholas/pai/blob/main/agents/agent.md) for the full list.
 
 ## Related reading
 
-- [`/AGENTS.md`](../../AGENTS.md) — project-wide rules.
-- [`/agents/agent.md`](../../agents/agent.md) — base persona.
-- [`/SKILLS.md`](../../SKILLS.md) — skills concept and root catalog.
+- [`/AGENTS.md`](https://github.com/nirholas/pai/blob/main/AGENTS.md) - project-wide rules.
+- [`/agents/agent.md`](https://github.com/nirholas/pai/blob/main/agents/agent.md) - base persona.
+- [Skills](../skills.md) - skills concept and root catalog.
 - [`/TOOLS.md`](../TOOLS.md) — lower-level tools skills build on.
 - [Agent registry](./agent-registry.md) — every persona that exists.
 - [Skill catalog](./skill-catalog.md) — every skill that exists.

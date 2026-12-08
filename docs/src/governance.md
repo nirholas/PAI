@@ -38,13 +38,13 @@ a reason as a courtesy to contributors.
 
 Significant decisions — anything that changes architecture, security posture,
 or governance itself — are recorded as **Architecture Decision Records** in
-[`/docs/adr/`](adr/). ADR format:
+[`/docs/src/adr/`](adr/README.md). ADR format:
 
 ```
-docs/adr/NNNN-<slug>.md
+docs/src/adr/NNNN-<slug>.md
 ```
 
-The ADR index lives at [`docs/adr/README.md`](adr/README.md). When in
+The ADR index lives at [`docs/src/adr/README.md`](adr/README.md). When in
 doubt, write an ADR: it is cheaper than relitigating the decision later.
 
 ---
@@ -120,7 +120,7 @@ $100 will be posted publicly in a pinned GitHub Discussion.
 ## 8. Evolving This Document
 
 Amendments to `GOVERNANCE.md` must go through an ADR
-([`docs/adr/`](adr/)). The ADR should describe what is changing, why,
+([`docs/src/adr/`](adr/README.md)). The ADR should describe what is changing, why,
 and what the new text will be. The current maintainer must explicitly approve.
 
 ---
