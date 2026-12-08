@@ -1,9 +1,9 @@
 ---
-title: "Security Policy"
-description: "PAI security policy, threat model, and vulnerability disclosure."
-section: "Reference"
+title: 'Security Policy'
+description: 'PAI security policy, threat model, and vulnerability disclosure.'
+section: 'Reference'
 order: 20
-editPath: "SECURITY.md"
+editPath: 'SECURITY.md'
 ---
 
 # Security Policy
@@ -21,11 +21,11 @@ See also: [PRIVACY.md](docs/src/PRIVACY.md) · [ETHICS.md](ETHICS.md)
 
 PAI follows a rolling minor-release cadence on top of Debian stable.
 
-| Version            | Status              | Fixes provided                          |
-| ------------------ | ------------------- | --------------------------------------- |
-| Latest minor       | ✅ Full support      | All security fixes, including low/med    |
-| Previous minor     | ⚠️ Critical only    | Only critical (CVSS ≥ 9.0) fixes         |
-| Older than that    | ❌ Unsupported       | Upgrade to the latest minor              |
+| Version         | Status           | Fixes provided                        |
+| --------------- | ---------------- | ------------------------------------- |
+| Latest minor    | ✅ Full support  | All security fixes, including low/med |
+| Previous minor  | ⚠️ Critical only | Only critical (CVSS ≥ 9.0) fixes      |
+| Older than that | ❌ Unsupported   | Upgrade to the latest minor           |
 
 Check your running version with `cat /etc/pai-release`.
 
@@ -84,14 +84,14 @@ Thanks to researchers who have responsibly disclosed issues in PAI:
 
 <!-- Researchers will be listed here once the first coordinated disclosure lands. -->
 
-*(empty — be the first)*
+_(empty — be the first)_
 
 ---
 
 ## Threat model summary
 
-The full threat model lives in `docs/src/architecture.md` *(TODO: file
-pending)*. Brief recap:
+The full threat model lives in `docs/src/architecture.md` _(TODO: file
+pending)_. Brief recap:
 
 **PAI is designed to defend against:**
 
@@ -126,7 +126,7 @@ We would rather tell you than have you find out the hard way.
 
 - **Cold-boot RAM retention.** Keys and plaintext can survive in RAM for
   seconds to minutes after power-off, longer if the RAM is chilled.
-  Enable memory wipe on shutdown (see *Defensive tips*).
+  Enable memory wipe on shutdown (see _Defensive tips_).
 - **Ollama has no sandbox.** The model server runs as an ordinary user
   process. A malicious model or prompt-injection that achieves code
   execution in Ollama's context can read anything that user can read.
@@ -166,4 +166,4 @@ We would rather tell you than have you find out the hard way.
 
 ---
 
-*Last reviewed: 2026-04-17.*
+_Last reviewed: 2026-04-17._

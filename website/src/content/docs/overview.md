@@ -1,19 +1,14 @@
 ---
-title: "PAI Overview"
-description: "Complete overview of PAI — what it is, how it works, and how to use it."
-section: "Reference"
+title: 'PAI Overview'
+description: 'Complete overview of PAI — what it is, how it works, and how to use it.'
+section: 'Reference'
 order: 10
-editPath: "README.md"
+editPath: 'README.md'
 ---
 
-# 🔒 PAI  
-  
+# 🔒 PAI
+
 ![header](/branding/readme-header.svg)
-
-
-
-
-
 
 ---
 
@@ -51,7 +46,7 @@ Then reboot, select USB from your boot menu (F12/F2/DEL), and you're in.
 
 ---
 
-## What is PAI? 
+## What is PAI?
 
 PAI is a **bootable live USB operating system** built on Debian 12 that gives you a private, portable AI workstation. Plug it into any x86_64 PC, boot from USB, and you have:
 
@@ -87,21 +82,20 @@ Even "private" or "enterprise" tiers ultimately require trust in a corporation's
 
 PAI eliminates the entire trust chain:
 
-| | Cloud AI | PAI |
-|---|---|---|
-| **Where your prompts go** | Remote servers | Nowhere — stays on your hardware |
-| **Who can read them** | The provider, their employees, subprocessors | Only you |
-| **Network required** | Always | Never (fully offline) |
-| **Traces left behind** | Server logs, training data, analytics | None — RAM is wiped on shutdown |
-| **Cost** | $20–200/month | Free forever |
-| **Data jurisdiction** | Wherever their servers are | Wherever you are |
+|                           | Cloud AI                                     | PAI                              |
+| ------------------------- | -------------------------------------------- | -------------------------------- |
+| **Where your prompts go** | Remote servers                               | Nowhere — stays on your hardware |
+| **Who can read them**     | The provider, their employees, subprocessors | Only you                         |
+| **Network required**      | Always                                       | Never (fully offline)            |
+| **Traces left behind**    | Server logs, training data, analytics        | None — RAM is wiped on shutdown  |
+| **Cost**                  | $20–200/month                                | Free forever                     |
+| **Data jurisdiction**     | Wherever their servers are                   | Wherever you are                 |
 
 Your conversations exist only in RAM while PAI is running. Shut down, and they're gone. No logs, no history, no server-side copies. The machine doesn't even know PAI was there.
 
 ---
 
 ## How It Works
-
 
 PAI boots entirely into RAM from the USB drive. The host machine's hard drive is **never mounted, read, or written to**. When you shut down, all memory is cleared. The host operating system resumes as if nothing happened.
 
@@ -186,13 +180,13 @@ There is no forensic residue. The machine returns to its pre-boot state.
 
 ### Layer 2: Network Anonymity
 
-| Feature | Implementation | Default State |
-|---|---|---|
-| **MAC spoofing** | `macchanger` via `pai-mac-spoof.service` | ✅ Active on every boot |
-| **Firewall** | `ufw` — deny incoming, allow outgoing, localhost only | ✅ Active on every boot |
-| **Tor routing** | Transparent proxy via `tor` + `iptables` | ⬡ Opt-in (`sudo pai-privacy on`) |
-| **DNS privacy** | Tor DNS resolution when privacy mode is active | ⬡ Opt-in |
-| **Wi-Fi randomization** | NetworkManager `cloned-mac-address=random` | ✅ Active on every boot |
+| Feature                 | Implementation                                        | Default State                    |
+| ----------------------- | ----------------------------------------------------- | -------------------------------- |
+| **MAC spoofing**        | `macchanger` via `pai-mac-spoof.service`              | ✅ Active on every boot          |
+| **Firewall**            | `ufw` — deny incoming, allow outgoing, localhost only | ✅ Active on every boot          |
+| **Tor routing**         | Transparent proxy via `tor` + `iptables`              | ⬡ Opt-in (`sudo pai-privacy on`) |
+| **DNS privacy**         | Tor DNS resolution when privacy mode is active        | ⬡ Opt-in                         |
+| **Wi-Fi randomization** | NetworkManager `cloned-mac-address=random`            | ✅ Active on every boot          |
 
 **MAC spoofing** randomizes your hardware address on every boot. The access point, ISP, and any local network observer sees a different device each time. Combined with Tor, your traffic is encrypted through three relays — no single relay knows both your identity and your destination.
 
@@ -233,6 +227,7 @@ The trade-off is speed — CPU inference on a laptop is 5–20 tokens/sec depend
 ### Threat Model
 
 **PAI protects against:**
+
 - Network surveillance (MAC spoofing + Tor + encrypted DNS)
 - Forensic analysis of the host machine (amnesic, no disk writes)
 - Cloud AI data harvesting (all inference is local)
@@ -240,6 +235,7 @@ The trade-off is speed — CPU inference on a laptop is 5–20 tokens/sec depend
 - Local network attacks on AI services (firewall blocks all incoming)
 
 **PAI does NOT protect against:**
+
 - Physical keyloggers or hardware implants on the host machine
 - Compromised BIOS/UEFI firmware
 - Shoulder surfing or screen recording
@@ -255,54 +251,54 @@ This is not a silver bullet. PAI raises the cost of surveillance significantly, 
 
 ### AI & Productivity
 
-| Software | Purpose |
-|---|---|
-| [Ollama](https://ollama.com/) | Local LLM inference engine — runs Llama, Mistral, Phi, Gemma, etc. |
-| Chat UI | [Open WebUI](https://github.com/open-webui/open-webui), branded as PAI, for conversing with Ollama models |
-| Firefox ESR | Privacy-focused web browser with hardened policies |
-| Thunar | Lightweight file manager |
-| Mousepad | Simple text editor |
-| File Roller | Archive manager (zip, tar, gzip) |
+| Software                      | Purpose                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [Ollama](https://ollama.com/) | Local LLM inference engine — runs Llama, Mistral, Phi, Gemma, etc.                                        |
+| Chat UI                       | [Open WebUI](https://github.com/open-webui/open-webui), branded as PAI, for conversing with Ollama models |
+| Firefox ESR                   | Privacy-focused web browser with hardened policies                                                        |
+| Thunar                        | Lightweight file manager                                                                                  |
+| Mousepad                      | Simple text editor                                                                                        |
+| File Roller                   | Archive manager (zip, tar, gzip)                                                                          |
 
 ### Privacy & Security
 
-| Software | Purpose |
-|---|---|
-| [Tor](https://www.torproject.org/) | Anonymous communication — transparent proxy mode |
-| [UFW](https://wiki.ubuntu.com/UncomplicatedFirewall) | Firewall — deny incoming by default |
-| [macchanger](https://github.com/alobbs/macchanger) | MAC address randomization |
-| [WireGuard](https://www.wireguard.com/) | Modern VPN tunneling |
-| [GnuPG](https://gnupg.org/) | OpenPGP encryption and signing |
-| [LUKS/cryptsetup](https://gitlab.com/cryptsetup/cryptsetup) | Disk encryption |
-| [Electrum](https://electrum.org/) | Lightweight Bitcoin wallet |
-| Monero Wallet | Private cryptocurrency wallet |
+| Software                                                    | Purpose                                          |
+| ----------------------------------------------------------- | ------------------------------------------------ |
+| [Tor](https://www.torproject.org/)                          | Anonymous communication — transparent proxy mode |
+| [UFW](https://wiki.ubuntu.com/UncomplicatedFirewall)        | Firewall — deny incoming by default              |
+| [macchanger](https://github.com/alobbs/macchanger)          | MAC address randomization                        |
+| [WireGuard](https://www.wireguard.com/)                     | Modern VPN tunneling                             |
+| [GnuPG](https://gnupg.org/)                                 | OpenPGP encryption and signing                   |
+| [LUKS/cryptsetup](https://gitlab.com/cryptsetup/cryptsetup) | Disk encryption                                  |
+| [Electrum](https://electrum.org/)                           | Lightweight Bitcoin wallet                       |
+| Monero Wallet                                               | Private cryptocurrency wallet                    |
 
 ### Desktop Environment
 
-| Software | Purpose |
-|---|---|
-| [Sway](https://swaywm.org/) | Wayland tiling compositor (i3-compatible) |
-| [foot](https://codeberg.org/dnkl/foot) | Fast, lightweight Wayland terminal |
-| [Waybar](https://github.com/Alexays/Waybar) | Status bar for Sway |
-| [swaylock](https://github.com/swaywm/swaylock) | Screen locker |
-| [xwayland](https://wayland.freedesktop.org/xserver.html) | X11 compatibility layer |
+| Software                                                 | Purpose                                   |
+| -------------------------------------------------------- | ----------------------------------------- |
+| [Sway](https://swaywm.org/)                              | Wayland tiling compositor (i3-compatible) |
+| [foot](https://codeberg.org/dnkl/foot)                   | Fast, lightweight Wayland terminal        |
+| [Waybar](https://github.com/Alexays/Waybar)              | Status bar for Sway                       |
+| [swaylock](https://github.com/swaywm/swaylock)           | Screen locker                             |
+| [xwayland](https://wayland.freedesktop.org/xserver.html) | X11 compatibility layer                   |
 
 ### Development
 
-| Software | Purpose |
-|---|---|
-| [Git](https://git-scm.com/) + [Git LFS](https://git-lfs.com/) | Version control |
-| OpenSSH | SSH client and server |
-| Python 3 | Scripting runtime |
-| curl, wget, htop, jq | Essential CLI utilities |
+| Software                                                      | Purpose                 |
+| ------------------------------------------------------------- | ----------------------- |
+| [Git](https://git-scm.com/) + [Git LFS](https://git-lfs.com/) | Version control         |
+| OpenSSH                                                       | SSH client and server   |
+| Python 3                                                      | Scripting runtime       |
+| curl, wget, htop, jq                                          | Essential CLI utilities |
 
 ### Networking
 
-| Software | Purpose |
-|---|---|
+| Software       | Purpose                       |
+| -------------- | ----------------------------- |
 | NetworkManager | Wi-Fi and Ethernet management |
-| wpasupplicant | WPA/WPA2 authentication |
-| wireless-tools | Wi-Fi diagnostics |
+| wpasupplicant  | WPA/WPA2 authentication       |
+| wireless-tools | Wi-Fi diagnostics             |
 
 ---
 
@@ -377,6 +373,7 @@ curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh 
 ```
 
 The script will:
+
 1. Detect your OS
 2. List the drives attached over USB (internal disks are never offered)
 3. Ask which drive to use, then ask you to type `YES` before erasing it
@@ -526,6 +523,7 @@ See [docs/src/build-in-cloud.md](docs/src/build-in-cloud.md) for AWS/Azure equiv
 **Add a build hook**: Create `config/hooks/live/NNNN-description.hook.chroot` (must be executable)
 
 **Include files in the ISO**: Place them under `config/includes.chroot_after_packages/` — the directory structure maps 1:1 to the root filesystem:
+
 ```
 config/includes.chroot_after_packages/
 ├── etc/
@@ -536,30 +534,30 @@ config/includes.chroot_after_packages/
 
 ### Hook Reference
 
-| Hook | What It Does |
-|---|---|
-| `0010-grub-profiles` | Binary-stage hook: writes the PAI GRUB theme and boot menu |
-| `0050-install-profile-system` | Installs the boot profile system (`pai-profile.service`, `profile.d` snippets) |
-| `0100-install-ollama` | Installs a pinned, checksum-verified Ollama release, pre-creates the `ollama` user, strips CUDA/ROCm/Vulkan GPU libs |
-| `0150-prepull-ollama-models` | Pre-pulls the default model (`llama3.2:1b`) into the image so the first boot works offline |
-| `0160-plymouth-default-theme` | Makes the PAI theme the default Plymouth splash and rebuilds the initramfs |
-| `0200-install-open-webui` | Installs Open WebUI in a Python venv, brands it as PAI, enables `open-webui.service` |
-| `0300-configure-desktop` | Sway config: Alt+Return=terminal, Alt+d=launcher, waybar, dark theme |
-| `0350-auto-login` | Auto-login on tty1 straight into Sway for the live `pai` user |
-| `0400-plymouth-theme` | Boot splash screen |
-| `0450-mac-spoof` | MAC randomization on every boot via NetworkManager + systemd service |
-| `0500-firewall` | UFW: deny incoming, allow outgoing, localhost-only for services |
-| `0550-tor-config` | Tor transparent proxy, opt-in via `sudo pai-privacy on` |
-| `0600-configure-electrum` | Bitcoin wallet with sane defaults (dark theme, auto-connect) |
-| `0620-install-wallet-toolkits` | Offline wallet toolkits (Solana, Ethereum, BIP39 mnemonic generator) |
-| `0650-install-ai-tools` | Builds whisper.cpp for local speech-to-text, installs `jq` |
-| `0710-install-dev-languages` | Node.js LTS, Go, Rust, Python `pip` and `venv` |
-| `0740-configure-terminal` | Terminal enhancements and shell configuration |
-| `0750-configure-media` | Media players and codecs |
-| `0800-configure-networking-privacy` | Advanced network privacy settings |
-| `0830-configure-encryption-privacy` | GnuPG (SHA-512/AES-256 defaults), LUKS configuration |
-| `0840-configure-utilities` | System utilities and CLI tools |
-| `0900-configure-persistence` | Opt-in encrypted persistence: state-marker service, save on shutdown, `pai-save` |
+| Hook                                | What It Does                                                                                                         |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `0010-grub-profiles`                | Binary-stage hook: writes the PAI GRUB theme and boot menu                                                           |
+| `0050-install-profile-system`       | Installs the boot profile system (`pai-profile.service`, `profile.d` snippets)                                       |
+| `0100-install-ollama`               | Installs a pinned, checksum-verified Ollama release, pre-creates the `ollama` user, strips CUDA/ROCm/Vulkan GPU libs |
+| `0150-prepull-ollama-models`        | Pre-pulls the default model (`llama3.2:1b`) into the image so the first boot works offline                           |
+| `0160-plymouth-default-theme`       | Makes the PAI theme the default Plymouth splash and rebuilds the initramfs                                           |
+| `0200-install-open-webui`           | Installs Open WebUI in a Python venv, brands it as PAI, enables `open-webui.service`                                 |
+| `0300-configure-desktop`            | Sway config: Alt+Return=terminal, Alt+d=launcher, waybar, dark theme                                                 |
+| `0350-auto-login`                   | Auto-login on tty1 straight into Sway for the live `pai` user                                                        |
+| `0400-plymouth-theme`               | Boot splash screen                                                                                                   |
+| `0450-mac-spoof`                    | MAC randomization on every boot via NetworkManager + systemd service                                                 |
+| `0500-firewall`                     | UFW: deny incoming, allow outgoing, localhost-only for services                                                      |
+| `0550-tor-config`                   | Tor transparent proxy, opt-in via `sudo pai-privacy on`                                                              |
+| `0600-configure-electrum`           | Bitcoin wallet with sane defaults (dark theme, auto-connect)                                                         |
+| `0620-install-wallet-toolkits`      | Offline wallet toolkits (Solana, Ethereum, BIP39 mnemonic generator)                                                 |
+| `0650-install-ai-tools`             | Builds whisper.cpp for local speech-to-text, installs `jq`                                                           |
+| `0710-install-dev-languages`        | Node.js LTS, Go, Rust, Python `pip` and `venv`                                                                       |
+| `0740-configure-terminal`           | Terminal enhancements and shell configuration                                                                        |
+| `0750-configure-media`              | Media players and codecs                                                                                             |
+| `0800-configure-networking-privacy` | Advanced network privacy settings                                                                                    |
+| `0830-configure-encryption-privacy` | GnuPG (SHA-512/AES-256 defaults), LUKS configuration                                                                 |
+| `0840-configure-utilities`          | System utilities and CLI tools                                                                                       |
+| `0900-configure-persistence`        | Opt-in encrypted persistence: state-marker service, save on shutdown, `pai-save`                                     |
 
 The ARM64 tree (`arm64/config/hooks/live/`) carries its own, longer hook set.
 
@@ -577,15 +575,15 @@ The ARM64 tree (`arm64/config/hooks/live/`) carries its own, longer hook set.
 
 ### Keyboard Shortcuts (Sway)
 
-| Shortcut | Action |
-|---|---|
-| `Alt + Return` | Open terminal (foot) |
-| `Alt + D` | Application launcher |
-| `Alt + F4` | Close window |
-| `Alt + L` | Lock screen |
-| `Alt + Arrow Keys` | Move focus |
-| `Alt + Shift + Arrow Keys` | Move windows |
-| `Alt + 1-9` | Switch workspace |
+| Shortcut                   | Action               |
+| -------------------------- | -------------------- |
+| `Alt + Return`             | Open terminal (foot) |
+| `Alt + D`                  | Application launcher |
+| `Alt + F4`                 | Close window         |
+| `Alt + L`                  | Lock screen          |
+| `Alt + Arrow Keys`         | Move focus           |
+| `Alt + Shift + Arrow Keys` | Move windows         |
+| `Alt + 1-9`                | Switch workspace     |
 
 ### Privacy Commands
 
@@ -612,25 +610,25 @@ ollama run llama3.1 "Explain quantum computing in simple terms"
 
 ### PAI vs Tails
 
-| Feature | Tails | PAI |
-|---|---|---|
-| **Primary purpose** | Anonymous browsing | Private local AI |
-| **Tor integration** | Always-on | Opt-in |
-| **AI capabilities** | None | Full local LLM (Ollama) |
-| **Desktop** | GNOME | Sway (lighter) |
-| **Base** | Debian (custom) | Debian 12 Bookworm |
-| **Amnesic** | Yes | Yes |
-| **ISO size** | ~1.9 GB | ~912 MB (minimal) |
+| Feature             | Tails              | PAI                     |
+| ------------------- | ------------------ | ----------------------- |
+| **Primary purpose** | Anonymous browsing | Private local AI        |
+| **Tor integration** | Always-on          | Opt-in                  |
+| **AI capabilities** | None               | Full local LLM (Ollama) |
+| **Desktop**         | GNOME              | Sway (lighter)          |
+| **Base**            | Debian (custom)    | Debian 12 Bookworm      |
+| **Amnesic**         | Yes                | Yes                     |
+| **ISO size**        | ~1.9 GB            | ~912 MB (minimal)       |
 
 ### PAI vs Running Ollama on Your OS
 
-| Feature | Ollama on Host | PAI |
-|---|---|---|
-| **Traces left** | Chat logs, model cache, shell history, browser data | None |
-| **Network isolation** | You must configure it | Built-in (UFW + MAC spoofing) |
-| **Portability** | Tied to one machine | Any x86_64 PC |
-| **Forensics resistance** | None | Full (RAM-only) |
-| **Setup time** | Install Docker/Ollama, configure firewall, etc. | Boot from USB |
+| Feature                  | Ollama on Host                                      | PAI                           |
+| ------------------------ | --------------------------------------------------- | ----------------------------- |
+| **Traces left**          | Chat logs, model cache, shell history, browser data | None                          |
+| **Network isolation**    | You must configure it                               | Built-in (UFW + MAC spoofing) |
+| **Portability**          | Tied to one machine                                 | Any x86_64 PC                 |
+| **Forensics resistance** | None                                                | Full (RAM-only)               |
+| **Setup time**           | Install Docker/Ollama, configure firewall, etc.     | Boot from USB                 |
 
 ---
 
@@ -797,6 +795,7 @@ Website: **https://pai.direct** · Cloud demo (wallet sign-in companion app): **
 [![Star History Chart](https://api.star-history.com/svg?repos=nirholas/PAI&type=Date)](https://www.star-history.com/#nirholas/PAI&Date)
 
 <!-- three.ws:growth -->
+
 ## Support the project
 
 If PAI saves you time, **[star it on GitHub](https://github.com/nirholas/PAI)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
@@ -822,6 +821,5 @@ Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.
 <!-- nirholas:watermark -->
 
 ---
-
 
 <!-- /nirholas:watermark -->

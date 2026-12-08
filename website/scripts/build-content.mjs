@@ -17,11 +17,21 @@ import {
   rmSync,
 } from 'fs'
 import { join, basename, extname } from 'path'
+import { format, resolveConfig } from 'prettier'
 
 const ROOT = new URL('../../', import.meta.url).pathname.replace(/\/$/, '')
 const CONTENT_DOCS = new URL('../src/content/docs/', import.meta.url).pathname
 const CONTENT_CHANGELOG = new URL('../src/content/changelog/', import.meta.url)
   .pathname
+
+// Generated pages are tracked in git and covered by `npm run lint`, so they
+// are written already formatted by the project's Prettier config. Without
+// this, every build would leave overview.md and security-policy.md failing
+// `prettier --check`.
+async function writeFormatted(path, content) {
+  const options = (await resolveConfig(path)) ?? {}
+  writeFileSync(path, await format(content, { ...options, filepath: path }))
+}
 
 mkdirSync(CONTENT_DOCS, { recursive: true })
 mkdirSync(CONTENT_CHANGELOG, { recursive: true })
@@ -61,7 +71,7 @@ editPath: "README.md"
 
 ${clean}`
 
-  writeFileSync(join(CONTENT_DOCS, 'overview.md'), md)
+  await writeFormatted(join(CONTENT_DOCS, 'overview.md'), md)
   console.log('[build-content] wrote docs/overview.md from README.md')
 }
 
@@ -125,7 +135,7 @@ editPath: "docs/${file}"
 
 ${body}`
 
-    writeFileSync(outPath, md)
+    await writeFormatted(outPath, md)
     console.log(`[build-content] wrote docs/${slug}.md from docs/${file}`)
   }
 }
@@ -144,7 +154,7 @@ editPath: "SECURITY.md"
 ---
 
 ${body}`
-  writeFileSync(join(CONTENT_DOCS, 'security-policy.md'), md)
+  await writeFormatted(join(CONTENT_DOCS, 'security-policy.md'), md)
   console.log('[build-content] wrote docs/security-policy.md from SECURITY.md')
 }
 
@@ -211,7 +221,7 @@ githubUrl: "${githubUrl}"
 
 ${body || '_No release notes._'}`
 
-  writeFileSync(join(CONTENT_CHANGELOG, `${slug}.md`), md)
+  await writeFormatted(join(CONTENT_CHANGELOG, `${slug}.md`), md)
   console.log(`[build-content] wrote changelog/${slug}.md`)
 }
 
