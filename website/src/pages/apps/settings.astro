@@ -19,21 +19,37 @@ import '../../apps/settings/settings.css'
     <AppStandalone appId="settings" />
     <main class="set-root" id="set-root">
       <nav class="set-nav" role="tablist" aria-label="Settings sections">
-        <button role="tab" aria-selected="true" data-section="appearance">Appearance</button>
-        <button role="tab" aria-selected="false" data-section="sound">Sound</button>
-        <button role="tab" aria-selected="false" data-section="privacy">Privacy</button>
-        <button role="tab" aria-selected="false" data-section="shortcuts">Shortcuts</button>
-        <button role="tab" aria-selected="false" data-section="about">About</button>
+        <button role="tab" aria-selected="true" data-section="appearance"
+          >Appearance</button
+        >
+        <button role="tab" aria-selected="false" data-section="sound"
+          >Sound</button
+        >
+        <button role="tab" aria-selected="false" data-section="privacy"
+          >Privacy</button
+        >
+        <button role="tab" aria-selected="false" data-section="shortcuts"
+          >Shortcuts</button
+        >
+        <button role="tab" aria-selected="false" data-section="about"
+          >About</button
+        >
       </nav>
 
       <div class="set-main">
-        <section class="set-section active" data-section="appearance" role="tabpanel">
+        <section
+          class="set-section active"
+          data-section="appearance"
+          role="tabpanel"
+        >
           <h2>Appearance</h2>
 
           <div class="set-row">
             <div class="set-row-main">
               <div class="set-row-label">Theme</div>
-              <div class="set-row-desc">Choose between dark, light, or follow your system preference.</div>
+              <div class="set-row-desc">
+                Choose between dark, light, or follow your system preference.
+              </div>
             </div>
             <select class="set-select set-theme">
               <option value="dark">Dark</option>
@@ -45,7 +61,9 @@ import '../../apps/settings/settings.css'
           <div class="set-row">
             <div class="set-row-main">
               <div class="set-row-label">Accent color</div>
-              <div class="set-row-desc">Highlights, links, and focus rings across the desktop.</div>
+              <div class="set-row-desc">
+                Highlights, links, and focus rings across the desktop.
+              </div>
             </div>
             <div class="accent-row"></div>
           </div>
@@ -53,7 +71,9 @@ import '../../apps/settings/settings.css'
           <div class="set-row">
             <div class="set-row-main" style="flex-basis:100%;">
               <div class="set-row-label">Wallpaper</div>
-              <div class="set-row-desc">Background image for the PAI desktop.</div>
+              <div class="set-row-desc">
+                Background image for the PAI desktop.
+              </div>
               <div class="wall-grid"></div>
             </div>
           </div>
@@ -61,7 +81,9 @@ import '../../apps/settings/settings.css'
           <div class="set-row">
             <div class="set-row-main">
               <div class="set-row-label">Desktop widgets</div>
-              <div class="set-row-desc">Show clock, workspace indicator, and other widgets.</div>
+              <div class="set-row-desc">
+                Show clock, workspace indicator, and other widgets.
+              </div>
             </div>
             <label class="switch">
               <input type="checkbox" id="tog-widgets" />
@@ -73,7 +95,9 @@ import '../../apps/settings/settings.css'
           <div class="set-row">
             <div class="set-row-main">
               <div class="set-row-label">Reduce motion</div>
-              <div class="set-row-desc">Minimize transitions and animations.</div>
+              <div class="set-row-desc">
+                Minimize transitions and animations.
+              </div>
             </div>
             <label class="switch">
               <input type="checkbox" id="tog-reduced-motion" />
@@ -101,7 +125,9 @@ import '../../apps/settings/settings.css'
           <div class="set-row">
             <div class="set-row-main">
               <div class="set-row-label">UI clicks</div>
-              <div class="set-row-desc">Tiny click sounds on button presses.</div>
+              <div class="set-row-desc">
+                Tiny click sounds on button presses.
+              </div>
             </div>
             <label class="switch">
               <input type="checkbox" id="tog-clicks" />
@@ -115,8 +141,19 @@ import '../../apps/settings/settings.css'
               <div class="set-row-label">Volume</div>
               <div class="set-row-desc">Master output level.</div>
             </div>
-            <input type="range" min="0" max="100" value="70" class="range range-volume" aria-label="Volume" />
-            <span class="range-volume-label" style="min-width:40px;text-align:right;font-family:var(--font-mono);">70%</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              class="range range-volume"
+              aria-label="Volume"
+            />
+            <span
+              class="range-volume-label"
+              style="min-width:40px;text-align:right;font-family:var(--font-mono);"
+              >70%</span
+            >
           </div>
         </section>
 
@@ -126,7 +163,10 @@ import '../../apps/settings/settings.css'
           <div class="set-row">
             <div class="set-row-main">
               <div class="set-row-label">Privacy mode</div>
-              <div class="set-row-desc">Dim the desktop and blur app content when PAI is not focused. Mirrors the <code>pai-privacy</code> flag on the live USB.</div>
+              <div class="set-row-desc">
+                Dim the desktop and blur app content when PAI is not focused.
+                Mirrors the <code>pai-privacy</code> flag on the live USB.
+              </div>
             </div>
             <label class="switch">
               <input type="checkbox" id="tog-privacy" />
@@ -135,16 +175,25 @@ import '../../apps/settings/settings.css'
             </label>
           </div>
 
-          <p style="color:var(--fg-muted);font-size:0.85rem;margin-top:var(--s-4);line-height:1.6;">
-            PAI is amnesic by default — no history, no telemetry, no cloud. Everything you see here is stored
-            locally in your browser. For the full privacy model, see the
-            <button class="set-btn" style="margin-left:var(--s-1);" onclick="window.open('/apps/privacy','_self')">Privacy app</button>.
+          <p
+            style="color:var(--fg-muted);font-size:0.85rem;margin-top:var(--s-4);line-height:1.6;"
+          >
+            PAI is amnesic by default — no history, no telemetry, no cloud.
+            Everything you see here is stored locally in your browser. For the
+            full privacy model, see the
+            <button
+              class="set-btn"
+              style="margin-left:var(--s-1);"
+              onclick="window.open('/apps/privacy','_self')">Privacy app</button
+            >.
           </p>
         </section>
 
         <section class="set-section" data-section="shortcuts" role="tabpanel">
           <h2>Keyboard shortcuts</h2>
-          <p style="color:var(--fg-muted);font-size:0.85rem;margin-bottom:var(--s-4);">
+          <p
+            style="color:var(--fg-muted);font-size:0.85rem;margin-bottom:var(--s-4);"
+          >
             These shortcuts are available across the PAI desktop.
           </p>
           <div class="sc-list"></div>
@@ -174,7 +223,9 @@ import '../../apps/settings/settings.css'
             <span class="v">GPL v3</span>
           </div>
 
-          <div style="margin-top:var(--s-5);display:flex;gap:var(--s-2);flex-wrap:wrap;">
+          <div
+            style="margin-top:var(--s-5);display:flex;gap:var(--s-2);flex-wrap:wrap;"
+          >
             <button class="set-btn open-about">Open About app</button>
             <button class="set-btn set-reset">Reset all settings…</button>
           </div>

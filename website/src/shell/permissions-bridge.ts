@@ -12,7 +12,13 @@ function findIframeForWindow(windowId?: string): HTMLIFrameElement | null {
   return el.querySelector<HTMLIFrameElement>('iframe') ?? null
 }
 
-shellBridge.on('request-permission', async (msg: any) => {
+type PermissionRequestMessage = {
+  payload?: { name?: string; reason?: unknown; reqId?: unknown }
+  appId?: string
+  windowId?: string
+}
+
+shellBridge.on('request-permission', async (msg: PermissionRequestMessage) => {
   const payload = msg?.payload ?? {}
   const name = payload.name as PermissionName
   const reason = typeof payload.reason === 'string' ? payload.reason : ''

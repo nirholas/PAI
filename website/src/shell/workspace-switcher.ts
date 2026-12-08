@@ -23,7 +23,8 @@ function countWindows(ws: number): number {
     const raw = localStorage.getItem(`${STORAGE_PREFIX}${ws}`)
     if (!raw) return 0
     const parsed = JSON.parse(raw)
-    const count = parsed && parsed.windows ? Object.keys(parsed.windows).length : 0
+    const count =
+      parsed && parsed.windows ? Object.keys(parsed.windows).length : 0
     return count
   } catch {
     return 0
@@ -51,12 +52,14 @@ function render(): void {
     `
   }
   grid.innerHTML = html
-  grid.querySelectorAll<HTMLButtonElement>('.ws-switcher__tile').forEach((el) => {
-    el.addEventListener('click', () => {
-      const ws = +(el.dataset.ws ?? 1)
-      switchTo(ws)
+  grid
+    .querySelectorAll<HTMLButtonElement>('.ws-switcher__tile')
+    .forEach((el) => {
+      el.addEventListener('click', () => {
+        const ws = +(el.dataset.ws ?? 1)
+        switchTo(ws)
+      })
     })
-  })
 }
 
 function updateSelection(): void {
@@ -88,9 +91,12 @@ function ensureOverlay(): HTMLDivElement {
       <div class="ws-switcher__hint">← → to navigate · Enter to switch · Esc to close</div>
     </div>
   `
-  el.querySelector('.ws-switcher__backdrop')?.addEventListener('mousedown', (e) => {
-    if (e.target === e.currentTarget) closeWorkspaceSwitcher()
-  })
+  el.querySelector('.ws-switcher__backdrop')?.addEventListener(
+    'mousedown',
+    (e) => {
+      if (e.target === e.currentTarget) closeWorkspaceSwitcher()
+    },
+  )
   document.body.appendChild(el)
   _overlay = el
   return el

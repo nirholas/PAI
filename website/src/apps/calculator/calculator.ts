@@ -1,7 +1,11 @@
 // Calculator app logic. Safe expression evaluator (no Function/eval).
 
 type TokenType = 'num' | 'op' | 'lparen' | 'rparen'
-interface Token { type: TokenType; value: string }
+interface Token {
+  type: TokenType
+  value: string
+}
+type WebkitAudioWindow = Window & { webkitAudioContext?: typeof AudioContext }
 
 const OP_PRECEDENCE: Record<string, number> = {
   '+': 1,
@@ -17,7 +21,10 @@ function tokenize(expr: string): Token[] {
   let i = 0
   while (i < expr.length) {
     const c = expr[i]
-    if (c === ' ') { i++; continue }
+    if (c === ' ') {
+      i++
+      continue
+    }
     if (/[0-9.]/.test(c)) {
       let j = i
       while (j < expr.length && /[0-9.]/.test(expr[j])) j++
@@ -28,7 +35,10 @@ function tokenize(expr: string): Token[] {
     if ('+-*/'.includes(c)) {
       // detect unary minus
       const prev = out[out.length - 1]
-      if (c === '-' && (!prev || prev.type === 'op' || prev.type === 'lparen')) {
+      if (
+        c === '-' &&
+        (!prev || prev.type === 'op' || prev.type === 'lparen')
+      ) {
         out.push({ type: 'op', value: 'u-' })
       } else {
         out.push({ type: 'op', value: c })
@@ -36,8 +46,16 @@ function tokenize(expr: string): Token[] {
       i++
       continue
     }
-    if (c === '(') { out.push({ type: 'lparen', value: c }); i++; continue }
-    if (c === ')') { out.push({ type: 'rparen', value: c }); i++; continue }
+    if (c === '(') {
+      out.push({ type: 'lparen', value: c })
+      i++
+      continue
+    }
+    if (c === ')') {
+      out.push({ type: 'rparen', value: c })
+      i++
+      continue
+    }
     throw new Error('bad char: ' + c)
   }
   return out
@@ -47,7 +65,10 @@ function toRPN(tokens: Token[]): Token[] {
   const out: Token[] = []
   const stack: Token[] = []
   for (const t of tokens) {
-    if (t.type === 'num') { out.push(t); continue }
+    if (t.type === 'num') {
+      out.push(t)
+      continue
+    }
     if (t.type === 'op') {
       while (stack.length) {
         const top = stack[stack.length - 1]
@@ -61,7 +82,10 @@ function toRPN(tokens: Token[]): Token[] {
       stack.push(t)
       continue
     }
-    if (t.type === 'lparen') { stack.push(t); continue }
+    if (t.type === 'lparen') {
+      stack.push(t)
+      continue
+    }
     if (t.type === 'rparen') {
       while (stack.length && stack[stack.length - 1].type !== 'lparen') {
         out.push(stack.pop()!)
@@ -81,7 +105,10 @@ function toRPN(tokens: Token[]): Token[] {
 function evalRPN(rpn: Token[]): number {
   const stack: number[] = []
   for (const t of rpn) {
-    if (t.type === 'num') { stack.push(parseFloat(t.value)); continue }
+    if (t.type === 'num') {
+      stack.push(parseFloat(t.value))
+      continue
+    }
     if (t.value === 'u-') {
       const a = stack.pop()
       if (a === undefined) throw new Error('bad')
@@ -92,9 +119,15 @@ function evalRPN(rpn: Token[]): number {
     const a = stack.pop()
     if (a === undefined || b === undefined) throw new Error('bad')
     switch (t.value) {
-      case '+': stack.push(a + b); break
-      case '-': stack.push(a - b); break
-      case '*': stack.push(a * b); break
+      case '+':
+        stack.push(a + b)
+        break
+      case '-':
+        stack.push(a - b)
+        break
+      case '*':
+        stack.push(a * b)
+        break
       case '/':
         if (b === 0) throw new Error('divide by zero')
         stack.push(a / b)
@@ -115,7 +148,9 @@ export function evaluate(expr: string): number {
 
 function clickTone() {
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const ctx = new (
+      window.AudioContext || (window as WebkitAudioWindow).webkitAudioContext!
+    )()
     const o = ctx.createOscillator()
     const g = ctx.createGain()
     o.frequency.value = 880
@@ -153,8 +188,17 @@ export function mountCalculator(root: HTMLElement) {
 
   function press(action: string, value?: string) {
     clearError()
-    if (action === 'clear') { current = ''; previous = ''; render(); return }
-    if (action === 'back') { current = current.slice(0, -1); render(); return }
+    if (action === 'clear') {
+      current = ''
+      previous = ''
+      render()
+      return
+    }
+    if (action === 'back') {
+      current = current.slice(0, -1)
+      render()
+      return
+    }
     if (action === 'equals') {
       if (!current) return
       try {
@@ -162,7 +206,9 @@ export function mountCalculator(root: HTMLElement) {
         previous = current + ' ='
         current = formatNum(r)
         render()
-      } catch { setError() }
+      } catch {
+        setError()
+      }
       return
     }
     if (action === 'sign') {
@@ -182,7 +228,9 @@ export function mountCalculator(root: HTMLElement) {
         const r = evaluate(current) / 100
         current = formatNum(r)
         render()
-      } catch { setError() }
+      } catch {
+        setError()
+      }
       return
     }
     if (action === 'append' && value !== undefined) {
@@ -203,7 +251,9 @@ export function mountCalculator(root: HTMLElement) {
   }
 
   keysEl.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null
+    const t = (e.target as HTMLElement).closest(
+      'button',
+    ) as HTMLButtonElement | null
     if (!t) return
     clickTone()
     const action = t.dataset.action || 'append'
@@ -213,16 +263,46 @@ export function mountCalculator(root: HTMLElement) {
   window.addEventListener('keydown', (e) => {
     if ((e.target as HTMLElement)?.closest('input, textarea')) return
     const k = e.key
-    if (/^[0-9]$/.test(k)) { press('append', k); e.preventDefault(); return }
-    if (k === '.') { press('append', '.'); e.preventDefault(); return }
-    if (k === '+' || k === '-' || k === '*' || k === '/') {
-      press('append', k); e.preventDefault(); return
+    if (/^[0-9]$/.test(k)) {
+      press('append', k)
+      e.preventDefault()
+      return
     }
-    if (k === '(' || k === ')') { press('append', k); e.preventDefault(); return }
-    if (k === '%') { press('percent'); e.preventDefault(); return }
-    if (k === 'Enter' || k === '=') { press('equals'); e.preventDefault(); return }
-    if (k === 'Backspace') { press('back'); e.preventDefault(); return }
-    if (k === 'Escape' || k === 'c' || k === 'C') { press('clear'); e.preventDefault(); return }
+    if (k === '.') {
+      press('append', '.')
+      e.preventDefault()
+      return
+    }
+    if (k === '+' || k === '-' || k === '*' || k === '/') {
+      press('append', k)
+      e.preventDefault()
+      return
+    }
+    if (k === '(' || k === ')') {
+      press('append', k)
+      e.preventDefault()
+      return
+    }
+    if (k === '%') {
+      press('percent')
+      e.preventDefault()
+      return
+    }
+    if (k === 'Enter' || k === '=') {
+      press('equals')
+      e.preventDefault()
+      return
+    }
+    if (k === 'Backspace') {
+      press('back')
+      e.preventDefault()
+      return
+    }
+    if (k === 'Escape' || k === 'c' || k === 'C') {
+      press('clear')
+      e.preventDefault()
+      return
+    }
   })
 
   render()

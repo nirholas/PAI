@@ -27,8 +27,16 @@ const FILTERS: FilterPreset[] = [
   { id: 'sepia', label: 'Sepia', css: 'sepia(0.8)' },
   { id: 'invert', label: 'Invert', css: 'invert(1)' },
   { id: 'contrast', label: 'Contrast', css: 'contrast(1.5) saturate(1.3)' },
-  { id: 'blur', label: 'Dreamy', css: 'blur(1.5px) saturate(1.4) brightness(1.05)' },
-  { id: 'noir', label: 'Noir', css: 'grayscale(1) contrast(1.4) brightness(0.9)' },
+  {
+    id: 'blur',
+    label: 'Dreamy',
+    css: 'blur(1.5px) saturate(1.4) brightness(1.05)',
+  },
+  {
+    id: 'noir',
+    label: 'Noir',
+    css: 'grayscale(1) contrast(1.4) brightness(0.9)',
+  },
 ]
 
 function loadPrefs(): Prefs {
@@ -47,10 +55,14 @@ function loadPrefs(): Prefs {
 }
 
 function savePrefs(p: Prefs): void {
-  try { localStorage.setItem(PREF_KEY, JSON.stringify(p)) } catch {}
+  try {
+    localStorage.setItem(PREF_KEY, JSON.stringify(p))
+  } catch {}
 }
 
-function pad2(n: number): string { return String(n).padStart(2, '0') }
+function pad2(n: number): string {
+  return String(n).padStart(2, '0')
+}
 
 function nowStamp(): string {
   const d = new Date()
@@ -134,28 +146,48 @@ export class CameraApp {
     `
     this.video = this.container.querySelector('#cm-video') as HTMLVideoElement
     this.stage = this.container.querySelector('.cm-stage') as HTMLElement
-    this.permissionPanel = this.container.querySelector('#cm-permission') as HTMLElement
-    this.permissionMsg = this.container.querySelector('#cm-permission-msg') as HTMLElement
-    this.permissionIcon = this.container.querySelector('#cm-permission-icon') as HTMLElement
-    this.recordBadge = this.container.querySelector('#cm-rec-badge') as HTMLElement
-    this.deviceSelect = this.container.querySelector('#cm-device') as HTMLSelectElement
-    this.photoBtn = this.container.querySelector('#cm-photo') as HTMLButtonElement
+    this.permissionPanel = this.container.querySelector(
+      '#cm-permission',
+    ) as HTMLElement
+    this.permissionMsg = this.container.querySelector(
+      '#cm-permission-msg',
+    ) as HTMLElement
+    this.permissionIcon = this.container.querySelector(
+      '#cm-permission-icon',
+    ) as HTMLElement
+    this.recordBadge = this.container.querySelector(
+      '#cm-rec-badge',
+    ) as HTMLElement
+    this.deviceSelect = this.container.querySelector(
+      '#cm-device',
+    ) as HTMLSelectElement
+    this.photoBtn = this.container.querySelector(
+      '#cm-photo',
+    ) as HTMLButtonElement
     this.recBtn = this.container.querySelector('#cm-rec') as HTMLButtonElement
-    this.mirrorBtn = this.container.querySelector('#cm-mirror') as HTMLButtonElement
+    this.mirrorBtn = this.container.querySelector(
+      '#cm-mirror',
+    ) as HTMLButtonElement
     this.statusEl = this.container.querySelector('#cm-status') as HTMLElement
   }
 
   private bind(): void {
-    this.container.querySelector('#cm-enable')!.addEventListener('click', () => this.enable())
+    this.container
+      .querySelector('#cm-enable')!
+      .addEventListener('click', () => this.enable())
     this.photoBtn.addEventListener('click', () => this.capturePhoto())
     this.recBtn.addEventListener('click', () => this.toggleRecord())
     this.mirrorBtn.addEventListener('click', () => this.toggleMirror())
-    this.container.querySelector('#cm-stop')!.addEventListener('click', () => this.stopCamera())
+    this.container
+      .querySelector('#cm-stop')!
+      .addEventListener('click', () => this.stopCamera())
 
     this.deviceSelect.addEventListener('change', () => {
       this.prefs.deviceId = this.deviceSelect.value || null
       savePrefs(this.prefs)
-      this.startStream(this.deviceSelect.value).catch((err) => this.handleError(err))
+      this.startStream(this.deviceSelect.value).catch((err) =>
+        this.handleError(err),
+      )
     })
 
     this.container.querySelectorAll('[data-filter]').forEach((el) => {
@@ -189,9 +221,14 @@ export class CameraApp {
       await this.populateDevices()
     } catch (err) {
       // Try again without audio if we were denied because of that
-      if ((err as DOMException).name === 'NotFoundError' || (err as DOMException).name === 'OverconstrainedError') {
+      if (
+        (err as DOMException).name === 'NotFoundError' ||
+        (err as DOMException).name === 'OverconstrainedError'
+      ) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ video: true })
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+          })
           this.attachStream(stream)
           await this.populateDevices()
           this.setStatus('Camera ready (no microphone).')
@@ -226,7 +263,8 @@ export class CameraApp {
     this.permissionPanel.classList.add('cm-hidden')
     this.photoBtn.disabled = false
     this.recBtn.disabled = false
-    ;(this.container.querySelector('#cm-stop') as HTMLButtonElement).disabled = false
+    ;(this.container.querySelector('#cm-stop') as HTMLButtonElement).disabled =
+      false
     const track = stream.getVideoTracks()[0]
     const label = track?.label || 'camera'
     this.setStatus(`Live: ${label}`)
@@ -248,7 +286,8 @@ export class CameraApp {
     this.permissionPanel.classList.remove('cm-hidden')
     this.photoBtn.disabled = true
     this.recBtn.disabled = true
-    ;(this.container.querySelector('#cm-stop') as HTMLButtonElement).disabled = true
+    ;(this.container.querySelector('#cm-stop') as HTMLButtonElement).disabled =
+      true
     this.setStatus('Camera stopped.')
     bridge.setTitle('Camera')
   }
@@ -261,7 +300,8 @@ export class CameraApp {
       for (const d of cams) {
         const opt = document.createElement('option')
         opt.value = d.deviceId
-        opt.textContent = d.label || `Camera ${this.deviceSelect.options.length + 1}`
+        opt.textContent =
+          d.label || `Camera ${this.deviceSelect.options.length + 1}`
         this.deviceSelect.appendChild(opt)
       }
       if (cams.length > 1) this.deviceSelect.classList.remove('cm-hidden')
@@ -285,7 +325,9 @@ export class CameraApp {
     } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
       this.showDenied('No webcam was found. Connect a camera and try again.')
     } else if (name === 'NotReadableError') {
-      this.showDenied('The camera is in use by another app. Close the other app and try again.')
+      this.showDenied(
+        'The camera is in use by another app. Close the other app and try again.',
+      )
     } else {
       this.showDenied(`Couldn't start camera: ${message}`)
     }
@@ -297,10 +339,12 @@ export class CameraApp {
     this.permissionPanel.classList.remove('cm-hidden')
     this.permissionPanel.classList.add('is-denied')
     this.permissionIcon.textContent = '⚠'
-    ;(this.container.querySelector('#cm-permission-title') as HTMLElement).textContent =
-      'Camera unavailable'
+    ;(
+      this.container.querySelector('#cm-permission-title') as HTMLElement
+    ).textContent = 'Camera unavailable'
     this.permissionMsg.textContent = msg
-    ;(this.container.querySelector('#cm-enable') as HTMLElement).textContent = 'Try again'
+    ;(this.container.querySelector('#cm-enable') as HTMLElement).textContent =
+      'Try again'
     this.setStatus(msg)
     this.photoBtn.disabled = true
     this.recBtn.disabled = true
@@ -380,16 +424,24 @@ export class CameraApp {
     ]
     let mimeType = ''
     for (const c of candidates) {
-      if ((window as unknown as { MediaRecorder: typeof MediaRecorder }).MediaRecorder &&
-          MediaRecorder.isTypeSupported?.(c)) {
+      if (
+        (window as unknown as { MediaRecorder: typeof MediaRecorder })
+          .MediaRecorder &&
+        MediaRecorder.isTypeSupported?.(c)
+      ) {
         mimeType = c
         break
       }
     }
     try {
-      this.recorder = new MediaRecorder(this.stream, mimeType ? { mimeType } : undefined)
+      this.recorder = new MediaRecorder(
+        this.stream,
+        mimeType ? { mimeType } : undefined,
+      )
     } catch (err) {
-      this.setStatus(`Recording not supported: ${String((err as Error).message)}`)
+      this.setStatus(
+        `Recording not supported: ${String((err as Error).message)}`,
+      )
       return
     }
     this.recChunks = []
@@ -401,13 +453,17 @@ export class CameraApp {
       const filename = `pai-video-${nowStamp()}.webm`
       if (blob.size > 0) {
         this.download(blob, filename)
-        this.setStatus(`Saved ${filename} (${(blob.size / 1024 / 1024).toFixed(1)} MB)`)
+        this.setStatus(
+          `Saved ${filename} (${(blob.size / 1024 / 1024).toFixed(1)} MB)`,
+        )
       }
     }
     try {
       this.recorder.start(1000)
     } catch (err) {
-      this.setStatus(`Couldn't start recording: ${String((err as Error).message)}`)
+      this.setStatus(
+        `Couldn't start recording: ${String((err as Error).message)}`,
+      )
       return
     }
     this.recStartTime = Date.now()

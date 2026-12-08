@@ -10,12 +10,17 @@ const STATUS_RANK = { works: 0, partial: 1, broken: 2 }
  */
 export function filterAndSort(rows, filters, sort) {
   let out = rows.filter((r) => {
-    if (filters.vendor && r.vendor.toLowerCase() !== filters.vendor.toLowerCase()) return false
+    if (
+      filters.vendor &&
+      r.vendor.toLowerCase() !== filters.vendor.toLowerCase()
+    )
+      return false
     if (filters.status && r.status !== filters.status) return false
     if (filters.arch && r.arch !== filters.arch) return false
     if (filters.q) {
       const q = filters.q.toLowerCase()
-      const haystack = `${r.vendor} ${r.model} ${r.notes} ${r.reporter}`.toLowerCase()
+      const haystack =
+        `${r.vendor} ${r.model} ${r.notes} ${r.reporter}`.toLowerCase()
       if (!haystack.includes(q)) return false
     }
     return true

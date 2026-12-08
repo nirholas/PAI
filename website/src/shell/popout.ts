@@ -29,12 +29,15 @@ const DEFAULT_H = 640
  * Returns true if the popout opened.
  */
 export function popoutWindow(id?: string): boolean {
-  const ref = id
-    ? findById(id)
-    : (wm as WmInternal).getFocused?.()
+  const ref = id ? findById(id) : (wm as WmInternal).getFocused?.()
   if (!ref) return false
 
-  const app = (APPS as Record<string, { title?: string; default?: { w?: number; h?: number } }>)[ref.appId]
+  const app = (
+    APPS as Record<
+      string,
+      { title?: string; default?: { w?: number; h?: number } }
+    >
+  )[ref.appId]
   const width = ref.w ?? app?.default?.w ?? DEFAULT_W
   const height = ref.h ?? app?.default?.h ?? DEFAULT_H
   const left = Math.max(0, window.screenX + 40)
@@ -83,5 +86,6 @@ function findById(id: string): WindowState | null {
 }
 
 if (typeof window !== 'undefined') {
-  ;(window as unknown as { __popout: typeof popoutWindow }).__popout = popoutWindow
+  ;(window as unknown as { __popout: typeof popoutWindow }).__popout =
+    popoutWindow
 }

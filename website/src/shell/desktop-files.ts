@@ -3,13 +3,10 @@
 // <div id="desktop-icons"> container, and the same .desktop-icon class, so
 // CSS and visual treatment stay consistent.
 
-// @ts-ignore — JS module without types
 import { wm } from './wm.js'
-// @ts-ignore
 import { tick } from './sound.ts'
 import {
   DESKTOP,
-  basename,
   extname,
   isImage,
   isTextLike,
@@ -28,7 +25,10 @@ const CELL_OFFSET = (GRID - ICON_W) / 2
 const DRAG_THRESHOLD = 4
 const USER_POS_KEY = 'pai-desktop-user-icons'
 
-interface Pos { col: number; row: number }
+interface Pos {
+  col: number
+  row: number
+}
 
 function colRowToXY(col: number, row: number) {
   return {
@@ -60,7 +60,11 @@ function applyPosition(el: HTMLElement, col: number, row: number): void {
 }
 
 /** Look at the DOM to decide if a given cell is free, ignoring a specific element. */
-function cellOccupied(col: number, row: number, except?: HTMLElement | null): boolean {
+function cellOccupied(
+  col: number,
+  row: number,
+  except?: HTMLElement | null,
+): boolean {
   const icons = document.querySelectorAll<HTMLElement>('.desktop-icon')
   for (const icon of icons) {
     if (icon === except) continue
@@ -71,8 +75,13 @@ function cellOccupied(col: number, row: number, except?: HTMLElement | null): bo
   return false
 }
 
-function findFreeSlot(startCol: number, startRow: number, except?: HTMLElement | null): Pos {
-  if (!cellOccupied(startCol, startRow, except)) return { col: startCol, row: startRow }
+function findFreeSlot(
+  startCol: number,
+  startRow: number,
+  except?: HTMLElement | null,
+): Pos {
+  if (!cellOccupied(startCol, startRow, except))
+    return { col: startCol, row: startRow }
   for (let r = 0; r < 20; r++) {
     for (let c = 0; c < 20; c++) {
       if (!cellOccupied(c, r, except)) return { col: c, row: r }
@@ -99,7 +108,10 @@ function openUserFile(entry: VfsEntry): void {
   }
 }
 
-function makeUserIconEl(entry: VfsEntry, positions: Record<string, Pos>): HTMLElement {
+function makeUserIconEl(
+  entry: VfsEntry,
+  positions: Record<string, Pos>,
+): HTMLElement {
   const el = document.createElement('div')
   el.className = 'desktop-icon'
   el.dataset.userFile = '1'
@@ -125,11 +137,23 @@ function makeUserIconEl(entry: VfsEntry, positions: Record<string, Pos>): HTMLEl
 
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) =>
-    c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;',
+    c === '&'
+      ? '&amp;'
+      : c === '<'
+        ? '&lt;'
+        : c === '>'
+          ? '&gt;'
+          : c === '"'
+            ? '&quot;'
+            : '&#39;',
   )
 }
 
-function bindDrag(el: HTMLElement, entry: VfsEntry, positions: Record<string, Pos>): void {
+function bindDrag(
+  el: HTMLElement,
+  entry: VfsEntry,
+  positions: Record<string, Pos>,
+): void {
   el.addEventListener('mousedown', (e) => {
     if (e.button !== 0) return
     e.preventDefault()
@@ -141,7 +165,10 @@ function bindDrag(el: HTMLElement, entry: VfsEntry, positions: Record<string, Po
     const onMove = (ev: MouseEvent) => {
       const dx = ev.clientX - originX
       const dy = ev.clientY - originY
-      if (!dragging && (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD)) {
+      if (
+        !dragging &&
+        (Math.abs(dx) > DRAG_THRESHOLD || Math.abs(dy) > DRAG_THRESHOLD)
+      ) {
         dragging = true
         el.classList.add('dragging')
       }
@@ -210,8 +237,13 @@ function doRename(entry: VfsEntry): void {
   const next = prompt('Rename to:', entry.name)
   if (!next || next === entry.name) return
   const err = validateName(next.trim())
-  if (err) { alert(err); return }
-  vfsRename(entry.path, next.trim()).catch((e) => alert(`Rename failed: ${e.message}`))
+  if (err) {
+    alert(err)
+    return
+  }
+  vfsRename(entry.path, next.trim()).catch((e) =>
+    alert(`Rename failed: ${e.message}`),
+  )
 }
 
 let activeMenu: HTMLElement | null = null
@@ -229,9 +261,15 @@ function showUserFileMenu(entry: VfsEntry, x: number, y: number): void {
     { label: 'Open', action: () => openUserFile(entry) },
   ]
   if (isTextLike(entry)) {
-    items.push({ label: 'Open with Notepad', action: () => wm.open('notepad', { params: { path: entry.path } }) })
+    items.push({
+      label: 'Open with Notepad',
+      action: () => wm.open('notepad', { params: { path: entry.path } }),
+    })
   }
-  items.push({ label: 'Reveal in Files', action: () => wm.open('files', { params: { path: DESKTOP } }) })
+  items.push({
+    label: 'Reveal in Files',
+    action: () => wm.open('files', { params: { path: DESKTOP } }),
+  })
   items.push(null)
   if (!entry.readOnly) {
     items.push({ label: 'Rename', action: () => doRename(entry) })
@@ -242,19 +280,27 @@ function showUserFileMenu(entry: VfsEntry, x: number, y: number): void {
 
 /** Context menu for the desktop background (empty area). Intended to be called
  *  by context-menu.js alongside the existing wallpaper / arrange items. */
-export function getDesktopNewFileMenuItem(): { label: string; action: () => void } {
+export function getDesktopNewFileMenuItem(): {
+  label: string
+  action: () => void
+} {
   return {
     label: 'New text file…',
-    action: () => newTextFile().catch((e) => alert(`Create failed: ${e.message}`)),
+    action: () =>
+      newTextFile().catch((e) => alert(`Create failed: ${e.message}`)),
   }
 }
 
 async function newTextFile(): Promise<void> {
-  const { uniqueName, joinPath, write, guessContentType } = await import('../apps/fs/vfs.ts')
+  const { uniqueName, joinPath, write, guessContentType } =
+    await import('../apps/fs/vfs.ts')
   const name = prompt('Name for new file:', 'untitled.txt')
   if (!name) return
   const err = validateName(name.trim())
-  if (err) { alert(err); return }
+  if (err) {
+    alert(err)
+    return
+  }
   const resolved = await uniqueName(DESKTOP, name.trim())
   const path = joinPath(DESKTOP, resolved)
   await write(path, '', { contentType: guessContentType(path) })
@@ -293,11 +339,15 @@ function renderMenu(
   `
   ul.querySelectorAll<HTMLElement>('.fx-menu-item').forEach((li) => {
     li.style.cssText = 'padding: 6px 14px; cursor: pointer;'
-    li.addEventListener('mouseenter', () => (li.style.background = 'rgba(122,162,247,0.18)'))
+    li.addEventListener(
+      'mouseenter',
+      () => (li.style.background = 'rgba(122,162,247,0.18)'),
+    )
     li.addEventListener('mouseleave', () => (li.style.background = ''))
   })
   ul.querySelectorAll<HTMLElement>('.fx-menu-sep').forEach((sep) => {
-    sep.style.cssText = 'height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0;'
+    sep.style.cssText =
+      'height: 1px; background: rgba(255,255,255,0.08); margin: 4px 0;'
   })
   document.body.appendChild(ul)
   const vw = window.innerWidth
@@ -339,19 +389,24 @@ export function initDesktopUserIcons(): void {
 
     // Remove icons whose backing file no longer exists.
     const keep = new Set(entries.map((e) => e.path))
-    layer.querySelectorAll<HTMLElement>('.desktop-icon[data-user-file="1"]').forEach((el) => {
-      const p = el.dataset.filePath
-      if (!p || !keep.has(p)) el.remove()
-    })
+    layer
+      .querySelectorAll<HTMLElement>('.desktop-icon[data-user-file="1"]')
+      .forEach((el) => {
+        const p = el.dataset.filePath
+        if (!p || !keep.has(p)) el.remove()
+      })
     for (const key of Object.keys(positions)) {
       if (!keep.has(key)) delete positions[key]
     }
 
     for (const entry of entries) {
-      const existing = layer.querySelector<HTMLElement>(`.desktop-icon[data-file-path="${cssEscape(entry.path)}"]`)
+      const existing = layer.querySelector<HTMLElement>(
+        `.desktop-icon[data-file-path="${cssEscape(entry.path)}"]`,
+      )
       if (existing) {
         const label = existing.querySelector('.desktop-icon__label')
-        if (label && label.textContent !== entry.name) label.textContent = entry.name
+        if (label && label.textContent !== entry.name)
+          label.textContent = entry.name
         continue
       }
       const el = makeUserIconEl(entry, positions)
@@ -370,8 +425,13 @@ export function initDesktopUserIcons(): void {
 }
 
 function cssEscape(s: string): string {
-  if (typeof (window as { CSS?: { escape?: (s: string) => string } }).CSS?.escape === 'function') {
-    return (window as unknown as { CSS: { escape: (s: string) => string } }).CSS.escape(s)
+  if (
+    typeof (window as { CSS?: { escape?: (s: string) => string } }).CSS
+      ?.escape === 'function'
+  ) {
+    return (
+      window as unknown as { CSS: { escape: (s: string) => string } }
+    ).CSS.escape(s)
   }
   return s.replace(/["\\]/g, '\\$&')
 }

@@ -173,9 +173,19 @@ export class ReplayPlayer {
    */
   #delay(ms, signal) {
     return new Promise((resolve) => {
-      if (signal.aborted) { resolve(); return }
+      if (signal.aborted) {
+        resolve()
+        return
+      }
       const id = setTimeout(resolve, ms)
-      signal.addEventListener('abort', () => { clearTimeout(id); resolve() }, { once: true })
+      signal.addEventListener(
+        'abort',
+        () => {
+          clearTimeout(id)
+          resolve()
+        },
+        { once: true },
+      )
     })
   }
 

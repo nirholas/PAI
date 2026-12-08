@@ -298,9 +298,7 @@ function showProperties(def) {
   if (url) {
     try {
       const u = new URL(url, window.location.origin)
-      location = def.isExternal
-        ? url
-        : u.pathname + u.search + (u.hash || '')
+      location = def.isExternal ? url : u.pathname + u.search + (u.hash || '')
     } catch {
       location = url
     }

@@ -8,7 +8,9 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 export const GET: APIRoute = ({ params }) => {
   const id = params.app as string
-  const app = (APPS as Record<string, { title: string; description: string }>)[id]
+  const app = (APPS as Record<string, { title: string; description: string }>)[
+    id
+  ]
   if (!app) return new Response('Not found', { status: 404 })
   return renderOg(app.title, app.description)
 }

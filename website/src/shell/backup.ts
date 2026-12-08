@@ -97,7 +97,11 @@ export function categorize(keys: string[]): Map<string, string[]> {
 }
 
 /** Summary of current state (without exporting). */
-export function summary(): { total: number; byCategory: Record<string, number>; bytes: number } {
+export function summary(): {
+  total: number
+  byCategory: Record<string, number>
+  bytes: number
+} {
   const keys = allPaiKeys()
   const cats = categorize(keys)
   const byCategory: Record<string, number> = {}

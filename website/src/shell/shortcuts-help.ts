@@ -66,14 +66,16 @@ function render(): void {
 }
 
 function escape(s: string): string {
-  return s.replace(/[&<>"']/g, (m) =>
-    ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;',
-    })[m] ?? m,
+  return s.replace(
+    /[&<>"']/g,
+    (m) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[m] ?? m,
   )
 }
 
@@ -142,5 +144,8 @@ export function initShortcutsHelp(): void {
       closeShortcutsHelp()
     }
   })
-  document.addEventListener('pai:show-shortcuts', openShortcutsHelp as EventListener)
+  document.addEventListener(
+    'pai:show-shortcuts',
+    openShortcutsHelp as EventListener,
+  )
 }

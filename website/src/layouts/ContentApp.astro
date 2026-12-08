@@ -29,7 +29,8 @@ const fullTitle = title === 'PAI' ? 'PAI' : `${title} — PAI`
 // Auto-derive OG image from /apps/<id> routes when not explicitly set.
 // The /og/[app].png.ts endpoint generates one PNG per APPS id at build time.
 const appMatch = Astro.url.pathname.match(/^\/apps\/([^/]+)\/?$/)
-const resolvedOgImage = ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefined)
+const resolvedOgImage =
+  ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefined)
 ---
 
 <!doctype html>
@@ -145,7 +146,9 @@ const resolvedOgImage = ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefi
           <div class="sf-bottom">
             <div class="sf-brand">
               <span class="sf-pai">PAI</span>
-              <span>— Private AI on a bootable USB drive. Released under GPL v3.</span>
+              <span
+                >— Private AI on a bootable USB drive. Released under GPL v3.</span
+              >
             </div>
           </div>
         </footer>
@@ -168,7 +171,9 @@ const resolvedOgImage = ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefi
     </div>
 
     <footer class="ca__footer">
-      <button class="cta cta--primary" data-open-app="Flash">Got it — let's download</button>
+      <button class="cta cta--primary" data-open-app="Flash"
+        >Got it — let's download</button
+      >
       <button class="cta" data-open-app="FAQ">More questions</button>
     </footer>
   </body>
@@ -817,7 +822,8 @@ const resolvedOgImage = ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefi
     btn.className = 'copy-btn'
     btn.textContent = 'Copy'
     btn.addEventListener('click', () => {
-      const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? ''
+      const text =
+        pre.querySelector('code')?.textContent ?? pre.textContent ?? ''
       navigator.clipboard.writeText(text).then(() => {
         btn.textContent = '✓ Copied'
         setTimeout(() => {
@@ -838,9 +844,13 @@ const resolvedOgImage = ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefi
       clone.alt = img.alt
       overlay.appendChild(clone)
       overlay.addEventListener('click', () => overlay.remove())
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') overlay.remove()
-      }, { once: true })
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Escape') overlay.remove()
+        },
+        { once: true },
+      )
       document.body.appendChild(overlay)
     })
   })
@@ -875,8 +885,10 @@ const resolvedOgImage = ogImage ?? (appMatch ? `/og/${appMatch[1]}.png` : undefi
           }
         }
       },
-      { rootMargin: '-10% 0% -80% 0%' }
+      { rootMargin: '-10% 0% -80% 0%' },
     )
-    document.querySelectorAll<HTMLElement>('#ca-main [id]').forEach((el) => observer.observe(el))
+    document
+      .querySelectorAll<HTMLElement>('#ca-main [id]')
+      .forEach((el) => observer.observe(el))
   }
 </script>

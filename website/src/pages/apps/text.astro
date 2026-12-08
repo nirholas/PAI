@@ -19,13 +19,31 @@ import '../../apps/text/text.css'
     <AppStandalone appId="text" />
     <main class="txt-root" id="txt-root">
       <div class="txt-toolbar" role="toolbar" aria-label="Text editor toolbar">
-        <button class="txt-btn" data-action="new" title="New (Ctrl+N)">New</button>
-        <button class="txt-btn" data-action="open" title="Open (Ctrl+O)">Open</button>
-        <button class="txt-btn" data-action="save" title="Save (Ctrl+S)">Save</button>
+        <button class="txt-btn" data-action="new" title="New (Ctrl+N)"
+          >New</button
+        >
+        <button class="txt-btn" data-action="open" title="Open (Ctrl+O)"
+          >Open</button
+        >
+        <button class="txt-btn" data-action="save" title="Save (Ctrl+S)"
+          >Save</button
+        >
         <span class="txt-sep" aria-hidden="true"></span>
-        <button class="txt-btn toggle" data-action="wrap" aria-pressed="false" title="Word wrap">Wrap</button>
-        <button class="txt-btn toggle" data-action="lines" aria-pressed="false" title="Line numbers">Lines</button>
-        <button class="txt-btn" data-action="find" title="Find/Replace (Ctrl+F)">Find</button>
+        <button
+          class="txt-btn toggle"
+          data-action="wrap"
+          aria-pressed="false"
+          title="Word wrap">Wrap</button
+        >
+        <button
+          class="txt-btn toggle"
+          data-action="lines"
+          aria-pressed="false"
+          title="Line numbers">Lines</button
+        >
+        <button class="txt-btn" data-action="find" title="Find/Replace (Ctrl+F)"
+          >Find</button
+        >
         <span class="txt-spacer"></span>
         <span class="txt-status" aria-live="polite"></span>
       </div>
@@ -37,15 +55,19 @@ import '../../apps/text/text.css'
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
-          aria-label="Document"
-        ></textarea>
+          aria-label="Document"></textarea>
         <div class="txt-findbar" role="region" aria-label="Find and replace">
           <input class="txt-find-input" placeholder="Find" aria-label="Find" />
-          <input class="txt-replace-input" placeholder="Replace" aria-label="Replace" />
+          <input
+            class="txt-replace-input"
+            placeholder="Replace"
+            aria-label="Replace"
+          />
           <button class="txt-btn" data-find="next">Next</button>
           <button class="txt-btn" data-find="replace">Replace</button>
           <button class="txt-btn" data-find="replace-all">All</button>
-          <button class="txt-btn" data-find="close" aria-label="Close">✕</button>
+          <button class="txt-btn" data-find="close" aria-label="Close">✕</button
+          >
         </div>
       </div>
     </main>

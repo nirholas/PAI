@@ -3,11 +3,19 @@
 const LS_ZONES = 'pai-time-zones'
 const LS_ALARMS = 'pai-time-alarms'
 
-interface Alarm { id: string; time: string; label: string; enabled: boolean }
+interface Alarm {
+  id: string
+  time: string
+  label: string
+  enabled: boolean
+}
+type WebkitAudioWindow = Window & { webkitAudioContext?: typeof AudioContext }
 
 function beep(duration = 0.3, freq = 880) {
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const ctx = new (
+      window.AudioContext || (window as WebkitAudioWindow).webkitAudioContext!
+    )()
     const o = ctx.createOscillator()
     const g = ctx.createGain()
     o.frequency.value = freq
@@ -22,7 +30,10 @@ function beep(duration = 0.3, freq = 880) {
 }
 
 const COMMON_ZONES: Array<{ label: string; tz: string }> = [
-  { label: 'Local', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' },
+  {
+    label: 'Local',
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+  },
   { label: 'UTC', tz: 'UTC' },
   { label: 'New York', tz: 'America/New_York' },
   { label: 'Los Angeles', tz: 'America/Los_Angeles' },
@@ -40,13 +51,19 @@ function loadJSON<T>(key: string, def: T): T {
   try {
     const v = localStorage.getItem(key)
     return v ? JSON.parse(v) : def
-  } catch { return def }
+  } catch {
+    return def
+  }
 }
 function saveJSON(key: string, val: unknown) {
-  try { localStorage.setItem(key, JSON.stringify(val)) } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(val))
+  } catch {}
 }
 
-function pad(n: number, w = 2) { return String(n).padStart(w, '0') }
+function pad(n: number, w = 2) {
+  return String(n).padStart(w, '0')
+}
 
 function formatMs(ms: number) {
   if (ms < 0) ms = 0
@@ -65,8 +82,12 @@ export function mountTime(root: HTMLElement) {
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.tab!
-      tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'))
-      panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === target))
+      tabs.forEach((t) =>
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false'),
+      )
+      panels.forEach((p) =>
+        p.classList.toggle('active', p.dataset.panel === target),
+      )
     })
   })
 
@@ -135,7 +156,12 @@ export function mountTime(root: HTMLElement) {
     const mm = now.getMinutes()
     const ss = now.getSeconds()
     digital.textContent = `${pad(hh)}:${pad(mm)}:${pad(ss)}`
-    date.textContent = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+    date.textContent = now.toLocaleDateString(undefined, {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
     const hAngle = (hh % 12) * 30 + mm * 0.5
     const mAngle = mm * 6 + ss * 0.1
     const sAngle = ss * 6
@@ -154,7 +180,9 @@ export function mountTime(root: HTMLElement) {
           hour12: false,
         })
         el.textContent = fmt.format(now)
-      } catch { el.textContent = '—' }
+      } catch {
+        el.textContent = '—'
+      }
     })
   }
   renderZones()
@@ -200,7 +228,10 @@ export function mountTime(root: HTMLElement) {
         const rem = timerEnd - Date.now()
         updateTimerDisplay(rem)
         if (rem <= 0) {
-          if (timerInterval) { clearInterval(timerInterval); timerInterval = null }
+          if (timerInterval) {
+            clearInterval(timerInterval)
+            timerInterval = null
+          }
           timerRunning = false
           timerRemaining = 0
           ringTimer()
@@ -213,11 +244,17 @@ export function mountTime(root: HTMLElement) {
     if (!timerRunning) return
     timerRemaining = Math.max(0, timerEnd - Date.now())
     timerRunning = false
-    if (timerInterval) { clearInterval(timerInterval); timerInterval = null }
+    if (timerInterval) {
+      clearInterval(timerInterval)
+      timerInterval = null
+    }
   }
 
   function resetTimer() {
-    if (timerInterval) { clearInterval(timerInterval); timerInterval = null }
+    if (timerInterval) {
+      clearInterval(timerInterval)
+      timerInterval = null
+    }
     timerRunning = false
     timerRemaining = 0
     timerRinging = false
@@ -232,7 +269,11 @@ export function mountTime(root: HTMLElement) {
     const iv = window.setInterval(() => {
       beep(0.25, 880)
       count++
-      if (count >= 5 || !timerRinging) { clearInterval(iv); timerRinging = false; timerDisplay.classList.remove('ringing') }
+      if (count >= 5 || !timerRinging) {
+        clearInterval(iv)
+        timerRinging = false
+        timerDisplay.classList.remove('ringing')
+      }
     }, 500)
   }
 
@@ -270,7 +311,10 @@ export function mountTime(root: HTMLElement) {
       swElapsed += Date.now() - swStartTime
       swRunning = false
       swStart.textContent = 'Start'
-      if (swInterval) { clearInterval(swInterval); swInterval = null }
+      if (swInterval) {
+        clearInterval(swInterval)
+        swInterval = null
+      }
       updateSw()
     }
   })
@@ -286,7 +330,10 @@ export function mountTime(root: HTMLElement) {
     swLaps.prepend(row)
   })
   swReset.addEventListener('click', () => {
-    if (swInterval) { clearInterval(swInterval); swInterval = null }
+    if (swInterval) {
+      clearInterval(swInterval)
+      swInterval = null
+    }
     swRunning = false
     swElapsed = 0
     swStartTime = 0
@@ -299,8 +346,10 @@ export function mountTime(root: HTMLElement) {
   updateSw()
 
   // ── Alarms
-  const alarmTimeInp = root.querySelector<HTMLInputElement>('.alarm-time-input')!
-  const alarmLabelInp = root.querySelector<HTMLInputElement>('.alarm-label-input')!
+  const alarmTimeInp =
+    root.querySelector<HTMLInputElement>('.alarm-time-input')!
+  const alarmLabelInp =
+    root.querySelector<HTMLInputElement>('.alarm-label-input')!
   const alarmAddBtn = root.querySelector<HTMLButtonElement>('.alarm-add-btn')!
   const alarmList = root.querySelector<HTMLElement>('.alarm-list')!
 
@@ -348,7 +397,12 @@ export function mountTime(root: HTMLElement) {
   alarmAddBtn.addEventListener('click', () => {
     const t = alarmTimeInp.value
     if (!t) return
-    alarms.push({ id: Math.random().toString(36).slice(2), time: t, label: alarmLabelInp.value.trim(), enabled: true })
+    alarms.push({
+      id: Math.random().toString(36).slice(2),
+      time: t,
+      label: alarmLabelInp.value.trim(),
+      enabled: true,
+    })
     saveJSON(LS_ALARMS, alarms)
     alarmLabelInp.value = ''
     renderAlarms()

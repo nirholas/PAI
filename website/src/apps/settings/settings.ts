@@ -2,6 +2,19 @@
 
 import { bridge } from '../_bridge.js'
 
+/** An entry from the shell hotkey registry (or a compatible registry exposed by the parent window). */
+interface ParentHotkeyEntry {
+  key?: string
+  combo?: string
+  desc?: string
+  description?: string
+  label?: string
+  meta?: { description?: string }
+}
+type ParentWithHotkeys = Window & {
+  hotkeys?: { list?: () => ParentHotkeyEntry[] }
+}
+
 const LS = {
   theme: 'pai-settings-theme',
   accent: 'pai-settings-accent',
@@ -24,9 +37,19 @@ const ACCENTS: Array<{ name: string; color: string }> = [
 ]
 
 const WALLPAPERS = [
-  { id: 'default', label: 'Default', path: '/wallpapers/default.svg', bg: '#0f0f1a' },
+  {
+    id: 'default',
+    label: 'Default',
+    path: '/wallpapers/default.svg',
+    bg: '#0f0f1a',
+  },
   { id: 'dusk', label: 'Dusk', path: '/wallpapers/dusk.svg', bg: '#1f1029' },
-  { id: 'midnight', label: 'Midnight', path: '/wallpapers/midnight.svg', bg: '#050510' },
+  {
+    id: 'midnight',
+    label: 'Midnight',
+    path: '/wallpapers/midnight.svg',
+    bg: '#050510',
+  },
 ]
 
 const STATIC_SHORTCUTS: Array<{ key: string; desc: string }> = [
@@ -43,10 +66,16 @@ const STATIC_SHORTCUTS: Array<{ key: string; desc: string }> = [
 ]
 
 function get(key: string, def: string): string {
-  try { return localStorage.getItem(key) ?? def } catch { return def }
+  try {
+    return localStorage.getItem(key) ?? def
+  } catch {
+    return def
+  }
 }
 function set(key: string, val: string) {
-  try { localStorage.setItem(key, val) } catch {}
+  try {
+    localStorage.setItem(key, val)
+  } catch {}
 }
 
 function bool(key: string, def: boolean): boolean {
@@ -55,7 +84,6 @@ function bool(key: string, def: boolean): boolean {
 }
 
 function applyTheme(theme: string) {
-  const shellDoc = (window.parent !== window && bridge.inShell) ? null : document
   const docs: Document[] = [document]
   try {
     if (bridge.inShell) {
@@ -63,9 +91,12 @@ function applyTheme(theme: string) {
       if (window.parent?.document) docs.push(window.parent.document)
     }
   } catch {}
-  const resolved = theme === 'auto'
-    ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-    : theme
+  const resolved =
+    theme === 'auto'
+      ? window.matchMedia('(prefers-color-scheme: light)').matches
+        ? 'light'
+        : 'dark'
+      : theme
   docs.forEach((d) => {
     d.documentElement.setAttribute('data-theme', resolved)
   })
@@ -73,7 +104,10 @@ function applyTheme(theme: string) {
 
 function applyAccent(color: string) {
   const docs: Document[] = [document]
-  try { if (bridge.inShell && window.parent?.document) docs.push(window.parent.document) } catch {}
+  try {
+    if (bridge.inShell && window.parent?.document)
+      docs.push(window.parent.document)
+  } catch {}
   docs.forEach((d) => {
     d.documentElement.style.setProperty('--pai-blue', color)
   })
@@ -104,7 +138,10 @@ function applyPrivacy(on: boolean) {
 function applyReducedMotion(on: boolean) {
   try {
     if (bridge.inShell && window.parent?.document) {
-      window.parent.document.documentElement.toggleAttribute('data-reduced-motion', on)
+      window.parent.document.documentElement.toggleAttribute(
+        'data-reduced-motion',
+        on,
+      )
     }
   } catch {}
   document.documentElement.toggleAttribute('data-reduced-motion', on)
@@ -113,7 +150,10 @@ function applyReducedMotion(on: boolean) {
 function applyWidgets(on: boolean) {
   try {
     if (bridge.inShell && window.parent?.document) {
-      window.parent.document.documentElement.classList.toggle('pai-no-widgets', !on)
+      window.parent.document.documentElement.classList.toggle(
+        'pai-no-widgets',
+        !on,
+      )
     }
   } catch {}
 }
@@ -125,8 +165,12 @@ export function mountSettings(root: HTMLElement) {
   navButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.section!
-      navButtons.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'))
-      sections.forEach((s) => s.classList.toggle('active', s.dataset.section === target))
+      navButtons.forEach((b) =>
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false'),
+      )
+      sections.forEach((s) =>
+        s.classList.toggle('active', s.dataset.section === target),
+      )
     })
   })
 
@@ -148,9 +192,12 @@ export function mountSettings(root: HTMLElement) {
     sw.style.background = a.color
     sw.title = a.name
     sw.setAttribute('aria-label', `Accent ${a.name}`)
-    if (a.color.toLowerCase() === currentAccent.toLowerCase()) sw.classList.add('selected')
+    if (a.color.toLowerCase() === currentAccent.toLowerCase())
+      sw.classList.add('selected')
     sw.addEventListener('click', () => {
-      accentRow.querySelectorAll('.accent').forEach((el) => el.classList.remove('selected'))
+      accentRow
+        .querySelectorAll('.accent')
+        .forEach((el) => el.classList.remove('selected'))
       sw.classList.add('selected')
       set(LS.accent, a.color)
       applyAccent(a.color)
@@ -175,7 +222,9 @@ export function mountSettings(root: HTMLElement) {
     label.textContent = w.label
     tile.appendChild(label)
     tile.addEventListener('click', () => {
-      wallGrid.querySelectorAll('.wall-tile').forEach((el) => el.classList.remove('selected'))
+      wallGrid
+        .querySelectorAll('.wall-tile')
+        .forEach((el) => el.classList.remove('selected'))
       tile.classList.add('selected')
       set(LS.wallpaper, w.id)
       applyWallpaper(w.id)
@@ -185,7 +234,12 @@ export function mountSettings(root: HTMLElement) {
   applyWallpaper(currentWall)
 
   // ── Generic toggle helper
-  function bindToggle(sel: string, key: string, def: boolean, onChange: (val: boolean) => void) {
+  function bindToggle(
+    sel: string,
+    key: string,
+    def: boolean,
+    onChange: (val: boolean) => void,
+  ) {
     const el = root.querySelector<HTMLInputElement>(sel)!
     el.checked = bool(key, def)
     el.addEventListener('change', () => {
@@ -215,9 +269,13 @@ export function mountSettings(root: HTMLElement) {
   const scContainer = root.querySelector<HTMLElement>('.sc-list')!
   let shortcuts: Array<{ key: string; desc: string }> = STATIC_SHORTCUTS
   try {
-    const hk = (window.parent as any)?.hotkeys
-    if (hk && Array.isArray(hk.list?.()) && hk.list().length) {
-      shortcuts = hk.list().map((h: any) => ({ key: h.key || h.combo || '?', desc: h.desc || h.description || h.label || '?' }))
+    const hk = (window.parent as ParentWithHotkeys)?.hotkeys
+    const live = hk?.list?.()
+    if (Array.isArray(live) && live.length) {
+      shortcuts = live.map((h) => ({
+        key: h.key || h.combo || '?',
+        desc: h.desc || h.description || h.meta?.description || h.label || '?',
+      }))
     }
   } catch {}
   scContainer.innerHTML = ''
@@ -235,12 +293,23 @@ export function mountSettings(root: HTMLElement) {
   const buildEl = root.querySelector<HTMLElement>('.about-build')
   if (buildEl) buildEl.textContent = buildInfo
 
-  root.querySelector('.open-about')?.addEventListener('click', () => bridge.openApp('about'))
+  root
+    .querySelector('.open-about')
+    ?.addEventListener('click', () => bridge.openApp('about'))
 
   // ── Reset button
   root.querySelector('.set-reset')?.addEventListener('click', () => {
-    if (!confirm('Reset all settings to defaults? This will not affect your files.')) return
-    Object.values(LS).forEach((k) => { try { localStorage.removeItem(k) } catch {} })
+    if (
+      !confirm(
+        'Reset all settings to defaults? This will not affect your files.',
+      )
+    )
+      return
+    Object.values(LS).forEach((k) => {
+      try {
+        localStorage.removeItem(k)
+      } catch {}
+    })
     location.reload()
   })
 }

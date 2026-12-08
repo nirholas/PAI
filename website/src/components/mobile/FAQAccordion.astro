@@ -26,7 +26,7 @@ const items = [
   },
   {
     q: 'Does it modify my computer?',
-    a: "No. PAI runs live from the USB drive and does not touch your hard drive or existing OS. You can remove the USB at any time to restore normal operation.",
+    a: 'No. PAI runs live from the USB drive and does not touch your hard drive or existing OS. You can remove the USB at any time to restore normal operation.',
   },
 ]
 ---
@@ -40,7 +40,9 @@ const items = [
         <details class="faq__item">
           <summary class="faq__question">
             <dt>{item.q}</dt>
-            <span class="faq__chevron" aria-hidden="true">▸</span>
+            <span class="faq__chevron" aria-hidden="true">
+              ▸
+            </span>
           </summary>
           <dd class="faq__answer">{item.a}</dd>
         </details>

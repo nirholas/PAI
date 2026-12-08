@@ -24,7 +24,12 @@ const dir = isRTL(locale) ? 'rtl' : 'ltr'
 <!doctype html>
 <html lang={locale} dir={dir}>
   <head>
-    <Head title={title} description={description} ogImage={ogImage} canonical={canonical} />
+    <Head
+      title={title}
+      description={description}
+      ogImage={ogImage}
+      canonical={canonical}
+    />
     <!-- Apply reduced-motion pref before first paint to prevent animation flash -->
     <script is:inline>
       try {
@@ -100,7 +105,8 @@ const dir = isRTL(locale) ? 'rtl' : 'ltr'
   /* No-JS banner */
   .noscript-banner {
     background: color-mix(in srgb, var(--pai-yellow) 12%, var(--bg-elev));
-    border-bottom: 1px solid color-mix(in srgb, var(--pai-yellow) 30%, var(--border));
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--pai-yellow) 30%, var(--border));
     color: var(--fg);
     font-size: 0.875rem;
     text-align: center;

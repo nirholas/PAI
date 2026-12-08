@@ -1,9 +1,9 @@
 ---
-title: "USB Flashing Guide"
-description: "Detailed instructions for flashing PAI to a USB drive."
-section: "Guides"
+title: 'USB Flashing Guide'
+description: 'Detailed instructions for flashing PAI to a USB drive.'
+section: 'Guides'
 order: 6
-editPath: "docs/USB-FLASHING.md"
+editPath: 'docs/USB-FLASHING.md'
 ---
 
 # PAI — USB Flashing Guide
@@ -38,12 +38,12 @@ A website where users plug in a USB drive, click "Flash", and PAI writes directl
 
 **WebUSB API** (supported in Chrome/Edge) allows websites to communicate with USB devices, but it **cannot write to USB mass storage devices**. The operating system kernel maintains exclusive control over mass storage block devices, preventing any browser API from accessing raw blocks.
 
-| Technology | Can Flash USB? | Why / Why Not |
-|---|---|---|
-| **WebUSB API** | No | OS kernel claims mass storage devices exclusively. Works for specialized devices (Arduino, etc.) but not bulk storage. |
-| **Web Serial API** | No | Designed for serial devices (COM ports), not USB drives. |
-| **File System Access API** | No | Can read/write files on the user's filesystem, but cannot write raw blocks to a device. |
-| **Chrome Extensions** | Partially | Google's Chromebook Recovery Utility does this as a Chrome extension — but it uses native messaging and platform-specific binaries under the hood. Not a pure web solution. |
+| Technology                 | Can Flash USB? | Why / Why Not                                                                                                                                                               |
+| -------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **WebUSB API**             | No             | OS kernel claims mass storage devices exclusively. Works for specialized devices (Arduino, etc.) but not bulk storage.                                                      |
+| **Web Serial API**         | No             | Designed for serial devices (COM ports), not USB drives.                                                                                                                    |
+| **File System Access API** | No             | Can read/write files on the user's filesystem, but cannot write raw blocks to a device.                                                                                     |
+| **Chrome Extensions**      | Partially      | Google's Chromebook Recovery Utility does this as a Chrome extension — but it uses native messaging and platform-specific binaries under the hood. Not a pure web solution. |
 
 ### The Fundamental Limitation
 
@@ -52,6 +52,7 @@ USB mass storage devices are claimed by the OS kernel the moment they're plugged
 ### What We Can Do Instead
 
 Build a **web-based experience** that gets as close as possible:
+
 - Auto-detect the user's OS
 - Provide a copy-paste one-liner or a tiny downloadable flasher
 - Host the ISO on a CDN/GitHub Releases for fast delivery
@@ -63,22 +64,26 @@ Build a **web-based experience** that gets as close as possible:
 **No ISO file touches your local disk.** The ISO streams over HTTPS directly into the USB block device.
 
 ### Prerequisites
+
 - A running PAI server (Codespace, VPS, or local) serving the ISO over HTTP
 - Terminal access on the machine with the USB drive
 
 ### Setup — Start the ISO Server
 
 On the machine hosting the ISO:
+
 ```bash
 cd /path/to/output && python3 -m http.server 8888
 ```
 
 Or, download directly:
+
 ```
 https://get.pai.direct/pai-amd64.iso
 ```
 
 ### Flash — Linux
+
 ```bash
 # Identify your USB device
 lsblk
@@ -89,6 +94,7 @@ sync
 ```
 
 ### Flash — macOS
+
 ```bash
 # Identify your USB device
 diskutil list
@@ -102,6 +108,7 @@ sync
 ```
 
 ### Flash — Windows (PowerShell as Admin)
+
 ```powershell
 # Find your USB disk number
 Get-Disk
@@ -121,11 +128,13 @@ The traditional approach. Download the ISO, then write it to USB.
 ### Download
 
 **From GitHub Releases (when available):**
+
 ```bash
 curl -LO https://get.pai.direct/pai-amd64.iso
 ```
 
 **From a Codespace:**
+
 ```bash
 # Inside the Codespace, start a file server:
 cd /workspaces/addie/pai-minimal/output && python3 -m http.server 8888
@@ -135,6 +144,7 @@ cd /workspaces/addie/pai-minimal/output && python3 -m http.server 8888
 ```
 
 ### Flash — Linux
+
 ```bash
 # Identify USB device
 lsblk
@@ -145,6 +155,7 @@ sync
 ```
 
 ### Flash — macOS
+
 ```bash
 diskutil list
 diskutil unmountDisk /dev/diskN
@@ -153,6 +164,7 @@ sync
 ```
 
 ### Flash — Windows
+
 Use [Rufus](#option-5-rufus-windows), [Etcher](https://etcher.balena.io/), or the `dd` equivalent in WSL.
 
 ---
@@ -162,11 +174,13 @@ Use [Rufus](#option-5-rufus-windows), [Etcher](https://etcher.balena.io/), or th
 A single `curl | bash` command that downloads the ISO, detects USB drives, lets the user pick one, and flashes it.
 
 ### Usage
+
 ```bash
 curl -fsSL https://pai.direct/flash | sudo bash
 ```
 
 Or from GitHub:
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh | sudo bash
 ```
@@ -328,6 +342,7 @@ curl -fsSL https://raw.githubusercontent.com/nirholas/pai/main/scripts/flash.sh 
 ⚠️ **`dd` will destroy all data on the target device. There is no undo.**
 
 Before flashing:
+
 1. **Back up** any important data on the USB drive
 2. **Triple-check** the device name — `dd` to the wrong device will erase that disk (including your OS drive)
 3. **Verify device size** — your USB drive should match the expected size in `lsblk`/`diskutil`
@@ -336,11 +351,11 @@ Before flashing:
 
 ### How to Identify Your USB Drive
 
-| OS | Command | What to Look For |
-|---|---|---|
-| Linux | `lsblk -d -o NAME,SIZE,MODEL,TRAN` | `TRAN` column shows `usb` |
-| macOS | `diskutil list` | `(external, physical)` label |
-| Windows | `Get-Disk` | `Bus Type: USB` |
+| OS      | Command                            | What to Look For             |
+| ------- | ---------------------------------- | ---------------------------- |
+| Linux   | `lsblk -d -o NAME,SIZE,MODEL,TRAN` | `TRAN` column shows `usb`    |
+| macOS   | `diskutil list`                    | `(external, physical)` label |
+| Windows | `Get-Disk`                         | `Bus Type: USB`              |
 
 ---
 
@@ -349,6 +364,7 @@ Before flashing:
 ### Why a Hybrid ISO?
 
 The PAI ISO is built as a **hybrid ISO** (`live-image-amd64.hybrid.iso`), meaning it can be:
+
 - **Burned to a DVD/CD** (standard ISO 9660)
 - **Written to a USB drive** (raw `dd` — contains a valid MBR/GPT partition table)
 - **Booted in a VM** (attach as virtual optical drive)
@@ -358,6 +374,7 @@ This is handled automatically by `live-build` with the `--binary-image iso-hybri
 ### Why Not Use Etcher/Ventoy/etc.?
 
 You can! PAI works with any ISO-to-USB tool:
+
 - [Etcher](https://etcher.balena.io/) — GUI, cross-platform, open-source
 - [Ventoy](https://ventoy.net/) — multi-ISO USB, just copy the ISO file
 - [USBImager](https://bztsrc.gitlab.io/usbimager/) — minimal GUI, 300KB
@@ -367,9 +384,9 @@ We recommend `dd` or the auto-flasher script because they require zero additiona
 
 ### ISO Size
 
-| Build | Size | Packages |
-|---|---|---|
-| Minimal | ~912 MB | ~20 packages (Sway, Firefox, Ollama, networking) |
-| Full | ~4-6 GB | 100+ packages (Tor, crypto wallets, dev tools, media) |
+| Build   | Size    | Packages                                              |
+| ------- | ------- | ----------------------------------------------------- |
+| Minimal | ~912 MB | ~20 packages (Sway, Firefox, Ollama, networking)      |
+| Full    | ~4-6 GB | 100+ packages (Tor, crypto wallets, dev tools, media) |
 
 The minimal build fits on any USB drive 2GB or larger. The full build requires a 64GB+ disk to build and 8GB+ USB to flash.

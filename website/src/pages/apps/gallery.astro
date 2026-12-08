@@ -19,7 +19,12 @@ import '../../apps/gallery/gallery.css'
     <AppStandalone appId="gallery" />
     <main class="gal-root" id="gal-root">
       <div class="gal-toolbar" role="toolbar" aria-label="Gallery toolbar">
-        <input class="gal-search" type="search" placeholder="Search images…" aria-label="Search" />
+        <input
+          class="gal-search"
+          type="search"
+          placeholder="Search images…"
+          aria-label="Search"
+        />
         <select class="gal-sort" aria-label="Sort">
           <option value="name-asc">Name A-Z</option>
           <option value="name-desc">Name Z-A</option>
@@ -27,7 +32,13 @@ import '../../apps/gallery/gallery.css'
           <option value="oldest">Oldest</option>
         </select>
         <button class="gal-btn gal-add">Add images…</button>
-        <input class="gal-file-input" type="file" accept="image/*" multiple hidden />
+        <input
+          class="gal-file-input"
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+        />
         <span class="gal-spacer"></span>
         <span class="gal-count"></span>
       </div>

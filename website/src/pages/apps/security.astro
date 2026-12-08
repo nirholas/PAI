@@ -16,7 +16,13 @@ const sections = [
 >
   <nav slot="sidebar">
     <p class="sb-brand">Security</p>
-    {sections.map((s) => <a href={`#${s.id}`} class="sb-link">{s.label}</a>)}
+    {
+      sections.map((s) => (
+        <a href={`#${s.id}`} class="sb-link">
+          {s.label}
+        </a>
+      ))
+    }
     <hr class="sb-divider" />
     <a
       href="https://github.com/nirholas/pai/security/advisories/new"
@@ -31,17 +37,18 @@ const sections = [
 
   <h1>Security</h1>
   <p>
-    PAI's security model is based on defense-in-depth and operational security. This page documents
-    what PAI protects, what it doesn't, and how to report vulnerabilities.
+    PAI's security model is based on defense-in-depth and operational security.
+    This page documents what PAI protects, what it doesn't, and how to report
+    vulnerabilities.
   </p>
 
   <!-- Threat model -->
   <section id="threat-model">
     <h2>Threat model</h2>
     <p>
-      PAI is designed for users who need a private, portable AI workstation — journalists,
-      researchers, security professionals, and privacy-conscious individuals. The primary threats
-      are:
+      PAI is designed for users who need a private, portable AI workstation —
+      journalists, researchers, security professionals, and privacy-conscious
+      individuals. The primary threats are:
     </p>
     <ul>
       <li>Cloud AI providers collecting and analyzing your prompts</li>
@@ -59,7 +66,10 @@ const sections = [
         <div class="risk-badge risk-badge--green">Protected</div>
         <div class="threat-content">
           <strong>Cloud AI data harvesting</strong>
-          <p>All inference is local via Ollama. Your prompts never leave your hardware.</p>
+          <p>
+            All inference is local via Ollama. Your prompts never leave your
+            hardware.
+          </p>
         </div>
       </div>
       <div class="threat-entry">
@@ -67,8 +77,8 @@ const sections = [
         <div class="threat-content">
           <strong>Forensic analysis of host machine</strong>
           <p>
-            PAI is amnesic — no disk writes, no mount of the host drive. RAM is cleared on
-            shutdown.
+            PAI is amnesic — no disk writes, no mount of the host drive. RAM is
+            cleared on shutdown.
           </p>
         </div>
       </div>
@@ -77,7 +87,8 @@ const sections = [
         <div class="threat-content">
           <strong>Network-based tracking across sessions</strong>
           <p>
-            MAC address randomized on every boot. New identity, new device fingerprint each time.
+            MAC address randomized on every boot. New identity, new device
+            fingerprint each time.
           </p>
         </div>
       </div>
@@ -86,8 +97,8 @@ const sections = [
         <div class="threat-content">
           <strong>Local network attacks on AI services</strong>
           <p>
-            UFW blocks all inbound connections. Ollama and PAI UI are localhost-only; unreachable
-            from the network.
+            UFW blocks all inbound connections. Ollama and PAI UI are
+            localhost-only; unreachable from the network.
           </p>
         </div>
       </div>
@@ -96,8 +107,9 @@ const sections = [
         <div class="threat-content">
           <strong>Network surveillance and traffic analysis</strong>
           <p>
-            With <code>sudo pai-privacy on</code>, all traffic is routed through Tor. DNS resolves
-            via Tor. Without Tor, outbound traffic is protected by the firewall but not anonymized.
+            With <code>sudo pai-privacy on</code>, all traffic is routed through
+            Tor. DNS resolves via Tor. Without Tor, outbound traffic is
+            protected by the firewall but not anonymized.
           </p>
         </div>
       </div>
@@ -106,8 +118,8 @@ const sections = [
         <div class="threat-content">
           <strong>Persistent data exposure</strong>
           <p>
-            Without persistence: nothing survives shutdown. With persistence: data is LUKS2-encrypted
-            on the USB drive.
+            Without persistence: nothing survives shutdown. With persistence:
+            data is LUKS2-encrypted on the USB drive.
           </p>
         </div>
       </div>
@@ -123,8 +135,9 @@ const sections = [
         <div class="threat-content">
           <strong>Physical hardware attacks</strong>
           <p>
-            Keyloggers, hardware implants, or surveillance cameras on the host machine are out of
-            scope. PAI cannot protect against an adversary with physical access to the hardware.
+            Keyloggers, hardware implants, or surveillance cameras on the host
+            machine are out of scope. PAI cannot protect against an adversary
+            with physical access to the hardware.
           </p>
         </div>
       </div>
@@ -133,8 +146,8 @@ const sections = [
         <div class="threat-content">
           <strong>Compromised BIOS/UEFI firmware</strong>
           <p>
-            A tampered firmware can subvert the boot process before PAI loads. Verify the machine is
-            trustworthy before use.
+            A tampered firmware can subvert the boot process before PAI loads.
+            Verify the machine is trustworthy before use.
           </p>
         </div>
       </div>
@@ -143,8 +156,9 @@ const sections = [
         <div class="threat-content">
           <strong>Cold boot attacks</strong>
           <p>
-            RAM retains data briefly after power-off on some hardware. Mitigated by full shutdown
-            (not sleep/hibernate) and allowing the machine to rest before physical access.
+            RAM retains data briefly after power-off on some hardware. Mitigated
+            by full shutdown (not sleep/hibernate) and allowing the machine to
+            rest before physical access.
           </p>
         </div>
       </div>
@@ -153,8 +167,8 @@ const sections = [
         <div class="threat-content">
           <strong>Compromised USB drive</strong>
           <p>
-            Always verify the ISO checksum before flashing. A tampered ISO can contain malicious
-            code that PAI cannot detect.
+            Always verify the ISO checksum before flashing. A tampered ISO can
+            contain malicious code that PAI cannot detect.
           </p>
         </div>
       </div>
@@ -163,9 +177,10 @@ const sections = [
         <div class="threat-content">
           <strong>Global adversary (ISP + exit node correlation)</strong>
           <p>
-            Tor protects against most network observers, but a global passive adversary who controls
-            both the entry and exit point of a Tor circuit can perform correlation attacks. This is a
-            known Tor limitation, not PAI-specific.
+            Tor protects against most network observers, but a global passive
+            adversary who controls both the entry and exit point of a Tor
+            circuit can perform correlation attacks. This is a known Tor
+            limitation, not PAI-specific.
           </p>
         </div>
       </div>
@@ -177,24 +192,25 @@ const sections = [
     <h2>Known limitations</h2>
     <ul>
       <li>
-        <strong>CPU-only inference</strong> — GPU drivers are stripped to keep the ISO small. This
-        reduces the attack surface but also limits speed to 5–20 tokens/sec on most hardware.
+        <strong>CPU-only inference</strong> — GPU drivers are stripped to keep the
+        ISO small. This reduces the attack surface but also limits speed to 5–20 tokens/sec
+        on most hardware.
       </li>
       <li>
-        <strong>No Secure Boot support</strong> — PAI's bootloader is not signed. Secure Boot must
-        be disabled. Signed bootloader support is on the roadmap.
+        <strong>No Secure Boot support</strong> — PAI's bootloader is not signed.
+        Secure Boot must be disabled. Signed bootloader support is on the roadmap.
       </li>
       <li>
-        <strong>Tor is opt-in</strong> — by default, outbound traffic is not anonymized. Enable Tor
-        with <code>sudo pai-privacy on</code> for network anonymity.
+        <strong>Tor is opt-in</strong> — by default, outbound traffic is not anonymized.
+        Enable Tor with <code>sudo pai-privacy on</code> for network anonymity.
       </li>
       <li>
-        <strong>Model downloads are not anonymous</strong> — unless Tor is enabled before pulling a
-        model, the download reveals your IP to the model host.
+        <strong>Model downloads are not anonymous</strong> — unless Tor is enabled
+        before pulling a model, the download reveals your IP to the model host.
       </li>
       <li>
-        <strong>ISO signing</strong> — GPG-signed releases are planned; unsigned builds should be
-        verified by SHA-256 checksum until then.
+        <strong>ISO signing</strong> — GPG-signed releases are planned; unsigned builds
+        should be verified by SHA-256 checksum until then.
       </li>
     </ul>
   </section>
@@ -203,8 +219,8 @@ const sections = [
   <section id="vulnerability-disclosure">
     <h2>Vulnerability disclosure</h2>
     <p>
-      PAI follows responsible disclosure. If you discover a security vulnerability, please report it
-      privately before public disclosure.
+      PAI follows responsible disclosure. If you discover a security
+      vulnerability, please report it privately before public disclosure.
     </p>
 
     <h3>How to report</h3>
@@ -236,12 +252,19 @@ const sections = [
     <ul>
       <li><strong>Acknowledgment</strong>: within 48 hours</li>
       <li><strong>Assessment</strong>: within 7 days</li>
-      <li><strong>Fix</strong>: coordinated with reporter, typically within 30–90 days</li>
-      <li><strong>Disclosure</strong>: after fix is released and users have time to update</li>
+      <li>
+        <strong>Fix</strong>: coordinated with reporter, typically within 30–90
+        days
+      </li>
+      <li>
+        <strong>Disclosure</strong>: after fix is released and users have time
+        to update
+      </li>
     </ul>
 
     <p>
-      We do not offer a bug bounty program at this time, but we credit researchers in release notes.
+      We do not offer a bug bounty program at this time, but we credit
+      researchers in release notes.
     </p>
   </section>
 </ContentApp>

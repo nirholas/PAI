@@ -114,9 +114,9 @@
   white-space: nowrap;
   /* Subtle text shadow so label is readable over any wallpaper */
   text-shadow:
-    1px  1px 0 var(--bg),
-    -1px  1px 0 var(--bg),
+    1px 1px 0 var(--bg),
+    -1px 1px 0 var(--bg),
     1px -1px 0 var(--bg),
     -1px -1px 0 var(--bg),
-    0  2px 4px rgba(0, 0, 0, 0.7);
+    0 2px 4px rgba(0, 0, 0, 0.7);
 }

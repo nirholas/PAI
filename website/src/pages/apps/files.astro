@@ -427,10 +427,7 @@ const categories = [...new Set(manifest.map((item) => item.category))]
   const toolbarPath = document.getElementById('toolbar-path')
   const lb = new Lightbox()
 
-  let currentCategory = 'all'
-
   function renderGrid(category) {
-    currentCategory = category
     const items =
       category === 'all'
         ? manifest

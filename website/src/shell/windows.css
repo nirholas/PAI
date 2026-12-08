@@ -3,7 +3,9 @@
 /* ─── Desktop layer ──────────────────────────────────────────────────────────── */
 
 /* Reserve topbar height so there is no layout shift. */
-.shell__topbar { height: 28px; }
+.shell__topbar {
+  height: 28px;
+}
 
 /* ─── Base window ─────────────────────────────────────────────────────────── */
 
@@ -93,8 +95,12 @@
 }
 
 @keyframes wm-focus-flash {
-  0%   { box-shadow: inset 0 0 0 2px var(--pai-blue); }
-  100% { box-shadow: inset 0 0 0 2px transparent; }
+  0% {
+    box-shadow: inset 0 0 0 2px var(--pai-blue);
+  }
+  100% {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
 }
 
 .window-icon {
@@ -154,10 +160,18 @@
 }
 
 /* PAI palette buttons — not macOS colors */
-.btn-popout   { background: var(--pai-purple); }
-.btn-minimize { background: var(--pai-yellow); }
-.btn-maximize { background: var(--pai-blue); }
-.btn-close    { background: var(--pai-red); }
+.btn-popout {
+  background: var(--pai-purple);
+}
+.btn-minimize {
+  background: var(--pai-yellow);
+}
+.btn-maximize {
+  background: var(--pai-blue);
+}
+.btn-close {
+  background: var(--pai-red);
+}
 
 /* Show glyph on hover for clarity */
 .btn-popout::after,
@@ -175,13 +189,21 @@
 .btn-popout::after {
   background: rgba(0, 0, 0, 0.5);
   clip-path: polygon(
-    35% 0%, 100% 0%, 100% 65%,
-    80% 65%, 80% 30%, 45% 65%,
-    30% 50%, 65% 18%, 35% 18%
+    35% 0%,
+    100% 0%,
+    100% 65%,
+    80% 65%,
+    80% 30%,
+    45% 65%,
+    30% 50%,
+    65% 18%,
+    35% 18%
   );
 }
 
-.window-btn:hover::after { opacity: 1; }
+.window-btn:hover::after {
+  opacity: 1;
+}
 
 .btn-minimize::after {
   background: rgba(0, 0, 0, 0.5);
@@ -196,10 +218,18 @@
 .btn-close::after {
   background: rgba(0, 0, 0, 0.5);
   clip-path: polygon(
-    15% 0%, 0% 15%, 35% 50%,
-    0% 85%, 15% 100%, 50% 65%,
-    85% 100%, 100% 85%, 65% 50%,
-    100% 15%, 85% 0%, 50% 35%
+    15% 0%,
+    0% 15%,
+    35% 50%,
+    0% 85%,
+    15% 100%,
+    50% 65%,
+    85% 100%,
+    100% 85%,
+    65% 50%,
+    100% 15%,
+    85% 0%,
+    50% 35%
   );
 }
 
@@ -239,43 +269,71 @@
   transition: background 120ms ease;
 }
 
-.window.maximized .resize-handle { pointer-events: none; }
+.window.maximized .resize-handle {
+  pointer-events: none;
+}
 
-.resize-handle:hover { background: rgba(122, 162, 247, 0.35); }
+.resize-handle:hover {
+  background: rgba(122, 162, 247, 0.35);
+}
 
 /* Edges: 6px hit target */
 .resize-handle[data-dir='n'] {
-  top: 0; left: 10px; right: 10px; height: 6px;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 6px;
   cursor: n-resize;
 }
 .resize-handle[data-dir='s'] {
-  bottom: 0; left: 10px; right: 10px; height: 6px;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 6px;
   cursor: s-resize;
 }
 .resize-handle[data-dir='e'] {
-  right: 0; top: 10px; bottom: 10px; width: 6px;
+  right: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 6px;
   cursor: e-resize;
 }
 .resize-handle[data-dir='w'] {
-  left: 0; top: 10px; bottom: 10px; width: 6px;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 6px;
   cursor: w-resize;
 }
 
 /* Corners: 10px hit target */
 .resize-handle[data-dir='nw'] {
-  top: 0; left: 0; width: 10px; height: 10px;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
   cursor: nw-resize;
 }
 .resize-handle[data-dir='ne'] {
-  top: 0; right: 0; width: 10px; height: 10px;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
   cursor: ne-resize;
 }
 .resize-handle[data-dir='sw'] {
-  bottom: 0; left: 0; width: 10px; height: 10px;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
   cursor: sw-resize;
 }
 .resize-handle[data-dir='se'] {
-  bottom: 0; right: 0; width: 10px; height: 10px;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
   cursor: se-resize;
 }
 

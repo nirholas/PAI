@@ -13,7 +13,13 @@ type AppEntry = {
 }
 
 type RecentFeed = {
-  changelog: Array<{ kind: 'changelog'; id: string; title: string; description: string; date?: string }>
+  changelog: Array<{
+    kind: 'changelog'
+    id: string
+    title: string
+    description: string
+    date?: string
+  }>
   docs: Array<{ kind: 'docs'; id: string; title: string; description: string }>
 }
 
@@ -110,7 +116,8 @@ export class StartMenu {
         <div class="startmenu-right">
           <section class="startmenu-card startmenu-card--top">
             <div class="startmenu-shortcuts" role="group" aria-label="Quick shortcuts">
-              ${QUICK_SHORTCUTS.map((s) => `
+              ${QUICK_SHORTCUTS.map(
+                (s) => `
                 <button
                   class="startmenu-shortcut"
                   type="button"
@@ -121,7 +128,8 @@ export class StartMenu {
                   <img src="${escapeAttr(s.icon)}" alt="" aria-hidden="true">
                   <span>${escapeHtml(s.label)}</span>
                 </button>
-              `).join('')}
+              `,
+              ).join('')}
             </div>
             <div class="startmenu-clock" aria-live="off">
               <div class="startmenu-clock-time" id="startmenu-clock-time">--:--:--</div>
@@ -208,12 +216,11 @@ export class StartMenu {
   }
 
   private renderPinnedGrid(): string {
-    return PINNED
-      .map((id) => {
-        const app = (APPS as Record<string, AppEntry>)[id]
-        if (!app) return ''
-        const color = colorFor(id)
-        return `
+    return PINNED.map((id) => {
+      const app = (APPS as Record<string, AppEntry>)[id]
+      if (!app) return ''
+      const color = colorFor(id)
+      return `
       <button
         class="startmenu-tile"
         type="button"
@@ -229,8 +236,7 @@ export class StartMenu {
         <span class="startmenu-tile-label">${escapeHtml(app.title)}</span>
       </button>
     `
-      })
-      .join('')
+    }).join('')
   }
 
   // ─── Listeners ────────────────────────────────────────────────────────────
@@ -444,7 +450,8 @@ export class StartMenu {
   private async loadRecent(): Promise<void> {
     if (this.recentLoaded) return
     this.recentLoaded = true
-    const container = this.modal.querySelector<HTMLElement>('#startmenu-recent')!
+    const container =
+      this.modal.querySelector<HTMLElement>('#startmenu-recent')!
     try {
       const res = await fetch('/recent.json')
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -457,7 +464,8 @@ export class StartMenu {
   }
 
   private renderRecent(data: RecentFeed): void {
-    const container = this.modal.querySelector<HTMLElement>('#startmenu-recent')!
+    const container =
+      this.modal.querySelector<HTMLElement>('#startmenu-recent')!
     const parts: string[] = []
 
     for (const c of data.changelog) {
@@ -532,7 +540,9 @@ export class StartMenu {
   private selectDoc(slug: string): void {
     tick()
     this.close()
-    const docsApp = (APPS as Record<string, { default?: { w?: number; h?: number } }>).docs
+    const docsApp = (
+      APPS as Record<string, { default?: { w?: number; h?: number } }>
+    ).docs
     wm.open('docs', {
       params: { hash: slug },
       w: docsApp?.default?.w,
@@ -557,12 +567,10 @@ export class StartMenu {
   }
 
   private setFocus(item: HTMLElement): void {
-    this.modal
-      .querySelectorAll('.sm-focused')
-      .forEach((el) => {
-        el.classList.remove('sm-focused')
-        el.setAttribute('aria-selected', 'false')
-      })
+    this.modal.querySelectorAll('.sm-focused').forEach((el) => {
+      el.classList.remove('sm-focused')
+      el.setAttribute('aria-selected', 'false')
+    })
     item.classList.add('sm-focused')
     if (item.getAttribute('role') === 'option') {
       item.setAttribute('aria-selected', 'true')
@@ -577,8 +585,12 @@ export class StartMenu {
   private startClock(): void {
     const render = (): void => {
       const now = new Date()
-      const timeEl = this.modal.querySelector<HTMLElement>('#startmenu-clock-time')
-      const dateEl = this.modal.querySelector<HTMLElement>('#startmenu-clock-date')
+      const timeEl = this.modal.querySelector<HTMLElement>(
+        '#startmenu-clock-time',
+      )
+      const dateEl = this.modal.querySelector<HTMLElement>(
+        '#startmenu-clock-date',
+      )
       if (timeEl) {
         timeEl.textContent = now.toLocaleTimeString(undefined, {
           hour: 'numeric',

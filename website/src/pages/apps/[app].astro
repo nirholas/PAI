@@ -31,7 +31,14 @@ interface Props {
 const { appDef } = Astro.props
 
 // Apps that require JS to be functional (show noscript message)
-const JS_REQUIRED = new Set(['terminal', 'chat', 'files', 'flash', 'verify', 'notepad'])
+const JS_REQUIRED = new Set([
+  'terminal',
+  'chat',
+  'files',
+  'flash',
+  'verify',
+  'notepad',
+])
 const requiresJS = JS_REQUIRED.has(appDef.id)
 
 const SITE_URL = 'https://pai.direct'
@@ -40,7 +47,12 @@ const structuredData = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'PAI', item: `${SITE_URL}/` },
-    { '@type': 'ListItem', position: 2, name: appDef.title, item: `${SITE_URL}/apps/${appDef.id}/` },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: appDef.title,
+      item: `${SITE_URL}/apps/${appDef.id}/`,
+    },
   ],
 }
 ---
@@ -50,7 +62,8 @@ const structuredData = {
   <head>
     <Head
       title={`${appDef.title} — PAI`}
-      description={appDef.description ?? `${appDef.title} on PAI — the private AI workstation on a bootable USB drive.`}
+      description={appDef.description ??
+        `${appDef.title} on PAI — the private AI workstation on a bootable USB drive.`}
       ogImage={`/og/${appDef.id}.png`}
       structuredData={structuredData}
     />
@@ -92,7 +105,8 @@ const structuredData = {
   bridge.ready()
 
   // Dynamically mount app class if one exists for this app ID
-  const appId = (document.getElementById('app-content') as HTMLElement).dataset.appId
+  const appId = (document.getElementById('app-content') as HTMLElement).dataset
+    .appId
   // Note: chat is handled by the explicit chat.astro page (which replays
   // curated conversations), so it's not in this dynamic-route loader map.
   const loaders: Record<string, () => Promise<unknown>> = {
@@ -143,7 +157,8 @@ const structuredData = {
 
   .noscript-app {
     background: color-mix(in srgb, var(--pai-yellow) 12%, var(--bg-elev));
-    border-bottom: 1px solid color-mix(in srgb, var(--pai-yellow) 30%, var(--border));
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--pai-yellow) 30%, var(--border));
     color: var(--fg);
     font-size: 0.875rem;
     text-align: center;

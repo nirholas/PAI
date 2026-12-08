@@ -1,9 +1,9 @@
 ---
-title: "Persistence"
-description: "Save Ollama models, Open WebUI chat history, and WiFi credentials across PAI sessions with opt-in encrypted storage."
-section: "Guides"
+title: 'Persistence'
+description: 'Save Ollama models, Open WebUI chat history, and WiFi credentials across PAI sessions with opt-in encrypted storage.'
+section: 'Guides'
 order: 4
-editPath: "website/src/content/docs/persistence.mdx"
+editPath: 'website/src/content/docs/persistence.mdx'
 ---
 
 ## Persistence
@@ -47,7 +47,7 @@ The wizard (`pai-persistence-setup`):
 
 1. Detects the boot USB and **refuses** to target it.
 2. Lists eligible drives (unmounted, writable, ≥ 1 GiB, not the boot USB).
-3. Requires you to *type* the target device path to confirm.
+3. Requires you to _type_ the target device path to confirm.
 4. Asks for a LUKS passphrase (minimum 8 characters — choose well,
    there is no recovery mechanism).
 5. Creates a new partition in the drive's free space, formats it
@@ -60,12 +60,12 @@ passphrase on the console before the graphical session starts.
 
 ### What's persisted by default
 
-| Path                                     | Contents                                 |
-| ---------------------------------------- | ---------------------------------------- |
-| `/var/lib/ollama`                        | Downloaded Ollama models                 |
-| `/var/lib/open-webui`                    | Open WebUI chat history and settings     |
-| `/etc/NetworkManager/system-connections` | Saved WiFi networks                      |
-| `/home/pai` *(opt-in)*                   | Dotfiles, shell history, user data       |
+| Path                                     | Contents                             |
+| ---------------------------------------- | ------------------------------------ |
+| `/var/lib/ollama`                        | Downloaded Ollama models             |
+| `/var/lib/open-webui`                    | Open WebUI chat history and settings |
+| `/etc/NetworkManager/system-connections` | Saved WiFi networks                  |
+| `/home/pai` _(opt-in)_                   | Dotfiles, shell history, user data   |
 
 You can extend `/persistence.conf` on the partition after setup — see
 [`/etc/pai/persistence.conf.example`](https://github.com/nirholas/pai/blob/main/config/includes.chroot_after_packages/etc/pai/persistence.conf.example)
@@ -75,7 +75,7 @@ for available entries (system logs, extra home subdirectories, etc.).
 
 With persistence active, writes go directly to the encrypted partition —
 there is no separate "save" step. The `pai-save` command forces a
-filesystem flush so pending writes hit the disk *now*:
+filesystem flush so pending writes hit the disk _now_:
 
 ```bash
 pai-save          # fsync each persisted mount and report usage

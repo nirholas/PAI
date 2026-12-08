@@ -10,7 +10,9 @@
   pointer-events: none;
 }
 
-.shortcuts-help[hidden] { display: none; }
+.shortcuts-help[hidden] {
+  display: none;
+}
 
 .shortcuts-help__backdrop {
   position: absolute;
@@ -23,7 +25,9 @@
   pointer-events: auto;
 }
 
-.shortcuts-help.is-open .shortcuts-help__backdrop { opacity: 1; }
+.shortcuts-help.is-open .shortcuts-help__backdrop {
+  opacity: 1;
+}
 
 .shortcuts-help__panel {
   position: relative;
@@ -80,7 +84,9 @@
   line-height: 1;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 120ms var(--motion-easing), color 120ms var(--motion-easing);
+  transition:
+    background 120ms var(--motion-easing),
+    color 120ms var(--motion-easing);
 }
 
 .shortcuts-help__close:hover {
@@ -100,7 +106,9 @@
   scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
-.shortcuts-help__body::-webkit-scrollbar { width: 6px; }
+.shortcuts-help__body::-webkit-scrollbar {
+  width: 6px;
+}
 .shortcuts-help__body::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.14);
   border-radius: 3px;

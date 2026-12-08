@@ -1,9 +1,9 @@
 ---
-title: "Architecture"
-description: "PAI system architecture — build layout, boot sequence, services, and component overview."
-section: "Reference"
+title: 'Architecture'
+description: 'PAI system architecture — build layout, boot sequence, services, and component overview.'
+section: 'Reference'
 order: 2
-editPath: "docs/architecture.md"
+editPath: 'docs/architecture.md'
 ---
 
 # PAI — System Architecture
@@ -88,11 +88,11 @@ pai/
 
 ISOs are built with Debian `live-build` inside a privileged Docker container. Each edition has its own entry point.
 
-| Edition | Entry point           | Dockerfile                 | Sources consumed                |
-| ------- | --------------------- | -------------------------- | ------------------------------- |
-| Desktop | `desktop/build.sh`    | `desktop/Dockerfile.build` | `shared/` + `desktop/config/`   |
-| Web     | `web/build.sh`        | `web/Dockerfile.build`     | `shared/` + `web/config/`       |
-| ARM64   | root `build.sh`       | `arm64/Dockerfile.build`   | root `config/` (monolithic)     |
+| Edition | Entry point        | Dockerfile                 | Sources consumed              |
+| ------- | ------------------ | -------------------------- | ----------------------------- |
+| Desktop | `desktop/build.sh` | `desktop/Dockerfile.build` | `shared/` + `desktop/config/` |
+| Web     | `web/build.sh`     | `web/Dockerfile.build`     | `shared/` + `web/config/`     |
+| ARM64   | root `build.sh`    | `arm64/Dockerfile.build`   | root `config/` (monolithic)   |
 
 ### Edition assembly (Desktop / Web)
 
@@ -174,15 +174,15 @@ This service does **not** exist in the Desktop or Web editions today. If and whe
 
 ### 4. Desktop — Sway (Wayland)
 
-| Component     | Role                                              |
-| ------------- | ------------------------------------------------- |
-| Sway          | Tiling Wayland compositor (i3-compatible config)  |
-| Waybar        | Status bar (privacy, persistence, crypto, system) |
-| Foot          | Terminal emulator                                 |
-| Firefox ESR   | Default browser — auto-opens the chat UI          |
-| Swaylock      | Screen lock                                       |
-| PCManFM       | File manager                                      |
-| Mousepad      | Text editor                                       |
+| Component   | Role                                              |
+| ----------- | ------------------------------------------------- |
+| Sway        | Tiling Wayland compositor (i3-compatible config)  |
+| Waybar      | Status bar (privacy, persistence, crypto, system) |
+| Foot        | Terminal emulator                                 |
+| Firefox ESR | Default browser — auto-opens the chat UI          |
+| Swaylock    | Screen lock                                       |
+| PCManFM     | File manager                                      |
+| Mousepad    | Text editor                                       |
 
 Default keybindings: `Alt+Enter` (terminal), `Alt+F4` (close), `Alt+L` (lock), `Alt+1/2/3` (workspaces).
 
@@ -192,18 +192,20 @@ The Web edition swaps Sway+Waybar for Cage + CTRL web-OS and drops the terminal,
 
 All privacy features are staged at build time; some are opt-in at runtime.
 
-| Feature                       | State at boot              | Control                          |
-| ----------------------------- | -------------------------- | -------------------------------- |
-| MAC address randomization     | **On** (every boot)        | NetworkManager + `pai-mac-spoof` |
-| UFW firewall (deny inbound)   | **On**                     | Always on                        |
-| Tor transparent proxy + DNS   | **Off**                    | `sudo pai-privacy on`/`off`      |
+| Feature                     | State at boot       | Control                          |
+| --------------------------- | ------------------- | -------------------------------- |
+| MAC address randomization   | **On** (every boot) | NetworkManager + `pai-mac-spoof` |
+| UFW firewall (deny inbound) | **On**              | Always on                        |
+| Tor transparent proxy + DNS | **Off**             | `sudo pai-privacy on`/`off`      |
 
 Privacy mode off:
+
 ```
 app → system resolver → internet (direct)
 ```
 
 Privacy mode on:
+
 ```
 app → iptables → Tor TransPort (9040) → Tor network → internet
 DNS → Tor DNSPort (5353)
@@ -229,13 +231,13 @@ The root filesystem is a read-only squashfs — anything written to `/` disappea
 
 **Default persisted paths** (from `shared/includes/etc/pai/persistence.conf.example`):
 
-| Path                                     | Contents                         | State       |
-| ---------------------------------------- | -------------------------------- | ----------- |
-| `/var/lib/ollama`                        | Downloaded Ollama models         | enabled     |
-| `/var/lib/open-webui`                    | Chat UI data                     | enabled     |
-| `/etc/NetworkManager/system-connections` | Saved WiFi networks              | enabled     |
-| `/home/pai`                              | Dotfiles, shell history, data    | opt-in      |
-| `/var/log`                               | System logs                      | opt-in      |
+| Path                                     | Contents                      | State   |
+| ---------------------------------------- | ----------------------------- | ------- |
+| `/var/lib/ollama`                        | Downloaded Ollama models      | enabled |
+| `/var/lib/open-webui`                    | Chat UI data                  | enabled |
+| `/etc/NetworkManager/system-connections` | Saved WiFi networks           | enabled |
+| `/home/pai`                              | Dotfiles, shell history, data | opt-in  |
+| `/var/log`                               | System logs                   | opt-in  |
 
 ## Build Hook Pipeline
 
@@ -243,41 +245,41 @@ Hooks run inside the `lb chroot` stage in numerical order. Shared hooks ship for
 
 ### Shared (`shared/hooks/live/`)
 
-| #    | Hook                                  | Purpose                                              |
-| ---- | ------------------------------------- | ---------------------------------------------------- |
-| 0100 | install-ollama                        | Download Ollama binary, create user, enable service  |
-| 0400 | plymouth-theme                        | Boot splash                                          |
-| 0450 | mac-spoof                             | NetworkManager MAC randomization                     |
-| 0500 | firewall                              | UFW: deny inbound, allow loopback, enable on boot    |
-| 0550 | tor-config                            | Pre-configure Tor (inactive)                         |
-| 0600 | configure-electrum                    | Bitcoin wallet setup                                 |
-| 0610 | install-monero-wallet                 | Monero wallet setup                                  |
-| 0650 | install-ai-tools                      | Extra AI utilities                                   |
-| 0710 | install-dev-languages                 | Python / Node / Rust / Go runtimes                   |
-| 0730 | install-git-tools                     | Git, Git LFS, SSH                                    |
-| 0740 | configure-terminal                    | Shell prompt, aliases, theme                         |
-| 0750 | configure-media                       | PipeWire, media players                              |
-| 0800 | configure-networking-privacy          | DNS, hostname, network hardening                     |
-| 0830 | configure-encryption-privacy          | GPG + disk-encryption tooling                        |
-| 0840 | configure-utilities                   | System utilities, convenience scripts                |
-| 0900 | configure-persistence                 | Persistence services, sudoers, MOTD                  |
+| #    | Hook                         | Purpose                                             |
+| ---- | ---------------------------- | --------------------------------------------------- |
+| 0100 | install-ollama               | Download Ollama binary, create user, enable service |
+| 0400 | plymouth-theme               | Boot splash                                         |
+| 0450 | mac-spoof                    | NetworkManager MAC randomization                    |
+| 0500 | firewall                     | UFW: deny inbound, allow loopback, enable on boot   |
+| 0550 | tor-config                   | Pre-configure Tor (inactive)                        |
+| 0600 | configure-electrum           | Bitcoin wallet setup                                |
+| 0610 | install-monero-wallet        | Monero wallet setup                                 |
+| 0650 | install-ai-tools             | Extra AI utilities                                  |
+| 0710 | install-dev-languages        | Python / Node / Rust / Go runtimes                  |
+| 0730 | install-git-tools            | Git, Git LFS, SSH                                   |
+| 0740 | configure-terminal           | Shell prompt, aliases, theme                        |
+| 0750 | configure-media              | PipeWire, media players                             |
+| 0800 | configure-networking-privacy | DNS, hostname, network hardening                    |
+| 0830 | configure-encryption-privacy | GPG + disk-encryption tooling                       |
+| 0840 | configure-utilities          | System utilities, convenience scripts               |
+| 0900 | configure-persistence        | Persistence services, sudoers, MOTD                 |
 
 ### Desktop-only (`desktop/config/hooks/live/`)
 
-| #    | Hook                   | Purpose                                               |
-| ---- | ---------------------- | ----------------------------------------------------- |
-| 0200 | install-open-webui     | Stage `/opt/pai-chat/` + enable `open-webui.service`  |
-| 0300 | configure-desktop      | Sway config, Waybar, wallpaper                        |
-| 0350 | auto-login             | Getty auto-login on tty1 → Sway                       |
-| 0400 | plymouth-theme         | Overrides shared hook with desktop-specific splash    |
+| #    | Hook               | Purpose                                              |
+| ---- | ------------------ | ---------------------------------------------------- |
+| 0200 | install-open-webui | Stage `/opt/pai-chat/` + enable `open-webui.service` |
+| 0300 | configure-desktop  | Sway config, Waybar, wallpaper                       |
+| 0350 | auto-login         | Getty auto-login on tty1 → Sway                      |
+| 0400 | plymouth-theme     | Overrides shared hook with desktop-specific splash   |
 
 ### Web-only (`web/config/hooks/live/`)
 
-| #    | Hook                   | Purpose                                               |
-| ---- | ---------------------- | ----------------------------------------------------- |
-| 0200 | install-ctrl-webos     | Install CTRL web-OS                                   |
-| 0300 | configure-kiosk        | Cage / kiosk config, minimal Wayland                  |
-| 0350 | auto-login             | Auto-login into the kiosk session                     |
+| #    | Hook               | Purpose                              |
+| ---- | ------------------ | ------------------------------------ |
+| 0200 | install-ctrl-webos | Install CTRL web-OS                  |
+| 0300 | configure-kiosk    | Cage / kiosk config, minimal Wayland |
+| 0350 | auto-login         | Auto-login into the kiosk session    |
 
 ### ARM64 (`config/hooks/live/`, parallel tree)
 
@@ -285,80 +287,80 @@ Mirrors shared + desktop but adds model pre-pull (`0150-prepull-ollama-models`),
 
 ## Systemd Services
 
-| Service                          | Where                  | Role                                                    |
-| -------------------------------- | ---------------------- | ------------------------------------------------------- |
-| `ollama.service`                 | shared                 | Ollama LLM server on `:11434`                           |
-| `pai-mac-spoof.service`          | shared                 | Randomize MAC on every boot (oneshot)                   |
-| `pai-persistence.service`        | shared                 | Verify LUKS bind-mounts, set state marker (oneshot)     |
-| `pai-save-on-shutdown.service`   | shared                 | Auto-sync persisted dirs before shutdown (oneshot)      |
-| `pai-setup.service`              | shared                 | First-boot initialization (oneshot)                     |
-| `open-webui.service`             | desktop / arm64        | Chat UI — static files via `python3 -m http.server`     |
-| `pai-ui.service`                 | arm64 only             | Next.js PAI UI on `:3210`                               |
-| `pai-profile.service`            | arm64 only             | Profile initializer (runs before Ollama + Chat UI)      |
+| Service                        | Where           | Role                                                |
+| ------------------------------ | --------------- | --------------------------------------------------- |
+| `ollama.service`               | shared          | Ollama LLM server on `:11434`                       |
+| `pai-mac-spoof.service`        | shared          | Randomize MAC on every boot (oneshot)               |
+| `pai-persistence.service`      | shared          | Verify LUKS bind-mounts, set state marker (oneshot) |
+| `pai-save-on-shutdown.service` | shared          | Auto-sync persisted dirs before shutdown (oneshot)  |
+| `pai-setup.service`            | shared          | First-boot initialization (oneshot)                 |
+| `open-webui.service`           | desktop / arm64 | Chat UI — static files via `python3 -m http.server` |
+| `pai-ui.service`               | arm64 only      | Next.js PAI UI on `:3210`                           |
+| `pai-profile.service`          | arm64 only      | Profile initializer (runs before Ollama + Chat UI)  |
 
 ## Bundled `pai-*` Scripts
 
 Installed under `/usr/local/bin/` from `shared/includes/…/usr/local/bin/` unless noted.
 
-| Script                  | Purpose                                                             |
-| ----------------------- | ------------------------------------------------------------------- |
-| `pai-persistence`       | Persistence lifecycle: `setup`, `unlock`, `status`, `save`          |
-| `pai-persistence-setup` | Interactive wizard invoked by `pai-persistence setup`               |
-| `pai-save`              | Sync persisted mounts now                                           |
-| `pai-privacy`           | `on` / `off` / `status` — toggle Tor transparent proxy              |
-| `pai-mac-spoof`         | Force MAC randomization (also invoked by the service)               |
-| `pai-ssh-setup`         | Generate SSH keys, configure agent                                  |
-| `pai-transcribe`        | Local speech-to-text via Whisper                                    |
-| `pai-waybar-privacy`    | Waybar module — current privacy state                               |
-| `pai-waybar-persistence`| Waybar module — persistence state                                   |
-| `pai-waybar-crypto`     | Waybar module — crypto price ticker (desktop edition only)          |
+| Script                   | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `pai-persistence`        | Persistence lifecycle: `setup`, `unlock`, `status`, `save` |
+| `pai-persistence-setup`  | Interactive wizard invoked by `pai-persistence setup`      |
+| `pai-save`               | Sync persisted mounts now                                  |
+| `pai-privacy`            | `on` / `off` / `status` — toggle Tor transparent proxy     |
+| `pai-mac-spoof`          | Force MAC randomization (also invoked by the service)      |
+| `pai-ssh-setup`          | Generate SSH keys, configure agent                         |
+| `pai-transcribe`         | Local speech-to-text via Whisper                           |
+| `pai-waybar-privacy`     | Waybar module — current privacy state                      |
+| `pai-waybar-persistence` | Waybar module — persistence state                          |
+| `pai-waybar-crypto`      | Waybar module — crypto price ticker (desktop edition only) |
 
 The ARM64 tree adds edition-local scripts: `pai-launcher`, `pai-model-picker`, `pai-models`, `pai-recommend-model`, `pai-memory-wipe`, `pai-profile-init`, `pai-settings`, `pai-shutdown`, `pai-welcome`, `pai-waybar-ollama`, `pai-status`, `pai-waybar-status`, plus `pocket-ai-setup`.
 
 ## Editions at a Glance
 
-| Aspect           | Desktop                      | Web                                 | ARM64                                  |
-| ---------------- | ---------------------------- | ----------------------------------- | -------------------------------------- |
-| Arch             | amd64                        | amd64                               | arm64                                  |
-| Build path       | `desktop/build.sh`           | `web/build.sh`                      | root `build.sh` (monolithic `config/`) |
-| Sources          | `shared/` + `desktop/config/`| `shared/` + `web/config/`           | `config/` only                         |
-| Compositor       | Sway (tiling)                | Cage / Sway fallback (kiosk)        | Sway (tiling)                          |
-| Status bar       | Waybar                       | none                                | Waybar                                 |
-| Terminal         | Foot                         | none                                | Foot                                   |
-| Browser          | Firefox ESR                  | Firefox ESR fullscreen              | Firefox ESR                            |
-| AI interface     | Chat UI (`:8080`)            | CTRL web-OS + Chat UI (`:8080`)     | Chat UI (`:8080`) + PAI UI (`:3210`)   |
-| TorBrowser       | yes                          | no                                  | no (unavailable on arm64)              |
-| Model pre-pull   | no                           | no                                  | yes (hook `0150`)                      |
+| Aspect         | Desktop                       | Web                             | ARM64                                  |
+| -------------- | ----------------------------- | ------------------------------- | -------------------------------------- |
+| Arch           | amd64                         | amd64                           | arm64                                  |
+| Build path     | `desktop/build.sh`            | `web/build.sh`                  | root `build.sh` (monolithic `config/`) |
+| Sources        | `shared/` + `desktop/config/` | `shared/` + `web/config/`       | `config/` only                         |
+| Compositor     | Sway (tiling)                 | Cage / Sway fallback (kiosk)    | Sway (tiling)                          |
+| Status bar     | Waybar                        | none                            | Waybar                                 |
+| Terminal       | Foot                          | none                            | Foot                                   |
+| Browser        | Firefox ESR                   | Firefox ESR fullscreen          | Firefox ESR                            |
+| AI interface   | Chat UI (`:8080`)             | CTRL web-OS + Chat UI (`:8080`) | Chat UI (`:8080`) + PAI UI (`:3210`)   |
+| TorBrowser     | yes                           | no                              | no (unavailable on arm64)              |
+| Model pre-pull | no                            | no                              | yes (hook `0150`)                      |
 
 ## Network Ports
 
 All ports listed are bound to localhost; UFW denies inbound on every interface.
 
-| Port  | Service            | Editions              |
-| ----- | ------------------ | --------------------- |
-| 11434 | Ollama             | all                   |
-| 8080  | PAI Chat UI        | desktop, web, arm64   |
-| 3210  | PAI UI (Next.js)   | arm64 only            |
-| 9040  | Tor TransPort      | all, privacy-mode on  |
-| 5353  | Tor DNSPort        | all, privacy-mode on  |
+| Port  | Service          | Editions             |
+| ----- | ---------------- | -------------------- |
+| 11434 | Ollama           | all                  |
+| 8080  | PAI Chat UI      | desktop, web, arm64  |
+| 3210  | PAI UI (Next.js) | arm64 only           |
+| 9040  | Tor TransPort    | all, privacy-mode on |
+| 5353  | Tor DNSPort      | all, privacy-mode on |
 
 ## Technology Stack
 
-| Layer             | Technology                                   |
-| ----------------- | -------------------------------------------- |
-| Base OS           | Debian 12 (Bookworm)                         |
-| Build             | Debian `live-build` inside Docker            |
-| Compositor        | Sway (Wayland) / Cage (web edition)          |
-| Terminal          | Foot                                         |
-| Browser           | Firefox ESR                                  |
-| LLM engine        | Ollama (CPU inference)                       |
-| Chat UI           | Static HTML/JS served by `python3 -m http.server` |
-| PAI UI (arm64)    | Next.js (Node runtime)                       |
-| Audio             | PipeWire + WirePlumber                       |
-| Firewall          | UFW (iptables)                               |
-| Anonymity         | Tor                                          |
-| Encryption        | LUKS2 / dm-crypt, argon2id                   |
-| Crypto wallets    | Electrum (BTC), Monero CLI/GUI               |
+| Layer          | Technology                                        |
+| -------------- | ------------------------------------------------- |
+| Base OS        | Debian 12 (Bookworm)                              |
+| Build          | Debian `live-build` inside Docker                 |
+| Compositor     | Sway (Wayland) / Cage (web edition)               |
+| Terminal       | Foot                                              |
+| Browser        | Firefox ESR                                       |
+| LLM engine     | Ollama (CPU inference)                            |
+| Chat UI        | Static HTML/JS served by `python3 -m http.server` |
+| PAI UI (arm64) | Next.js (Node runtime)                            |
+| Audio          | PipeWire + WirePlumber                            |
+| Firewall       | UFW (iptables)                                    |
+| Anonymity      | Tor                                               |
+| Encryption     | LUKS2 / dm-crypt, argon2id                        |
+| Crypto wallets | Electrum (BTC), Monero CLI/GUI                    |
 
 ## Do-Not Rules
 

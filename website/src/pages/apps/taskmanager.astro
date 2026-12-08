@@ -19,9 +19,24 @@ import '../../apps/taskmanager/taskmanager.css'
     <AppStandalone appId="taskmanager" />
     <main class="tm-root" id="tm-root">
       <div class="tm-tabs" role="tablist">
-        <button class="tm-tab" role="tab" aria-selected="true" data-tab="windows">Windows</button>
-        <button class="tm-tab" role="tab" aria-selected="false" data-tab="metrics">Performance</button>
-        <button class="tm-tab" role="tab" aria-selected="false" data-tab="services">Services</button>
+        <button
+          class="tm-tab"
+          role="tab"
+          aria-selected="true"
+          data-tab="windows">Windows</button
+        >
+        <button
+          class="tm-tab"
+          role="tab"
+          aria-selected="false"
+          data-tab="metrics">Performance</button
+        >
+        <button
+          class="tm-tab"
+          role="tab"
+          aria-selected="false"
+          data-tab="services">Services</button
+        >
       </div>
 
       <section class="tm-panel active" data-panel="windows" role="tabpanel">
@@ -34,7 +49,9 @@ import '../../apps/taskmanager/taskmanager.css'
       </section>
 
       <section class="tm-panel" data-panel="metrics" role="tabpanel">
-        <p style="color:var(--fg-muted);font-size:0.8rem;margin-bottom:var(--s-3);">
+        <p
+          style="color:var(--fg-muted);font-size:0.8rem;margin-bottom:var(--s-3);"
+        >
           Simulated metrics for this demo — the real PAI shows live system data.
         </p>
         <div class="tm-metrics"></div>

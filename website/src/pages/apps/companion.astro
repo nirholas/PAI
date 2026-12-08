@@ -24,8 +24,14 @@ import Head from '../../components/Head.astro'
       body {
         height: 100%;
         font-family:
-          ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-          Helvetica, Arial, sans-serif;
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
         background: #0f0f1a;
         color: #e0e0e0;
       }
@@ -159,37 +165,34 @@ import Head from '../../components/Head.astro'
         >
           <defs>
             <radialGradient id="cmp-grad" cx="50%" cy="40%" r="55%">
-              <stop offset="0" stop-color="#f472b6" />
-              <stop offset="1" stop-color="#9f7aea" />
+              <stop offset="0" stop-color="#f472b6"></stop>
+              <stop offset="1" stop-color="#9f7aea"></stop>
             </radialGradient>
           </defs>
-          <circle cx="48" cy="48" r="42" fill="url(#cmp-grad)" />
+          <circle cx="48" cy="48" r="42" fill="url(#cmp-grad)"></circle>
           <ellipse
             class="cmp-eye cmp-eye--left"
             cx="36"
             cy="42"
             rx="4"
             ry="5"
-            fill="#0f0f1a"
-          />
+            fill="#0f0f1a"></ellipse>
           <ellipse
             class="cmp-eye cmp-eye--right"
             cx="60"
             cy="42"
             rx="4"
             ry="5"
-            fill="#0f0f1a"
-          />
+            fill="#0f0f1a"></ellipse>
           <path
             class="cmp-mouth"
             d="M 32 58 Q 48 72 64 58"
             stroke="#0f0f1a"
             stroke-width="3"
             stroke-linecap="round"
-            fill="none"
-          />
-          <circle cx="26" cy="54" r="3" fill="#ffffff" opacity="0.35" />
-          <circle cx="70" cy="54" r="3" fill="#ffffff" opacity="0.35" />
+            fill="none"></path>
+          <circle cx="26" cy="54" r="3" fill="#ffffff" opacity="0.35"></circle>
+          <circle cx="70" cy="54" r="3" fill="#ffffff" opacity="0.35"></circle>
         </svg>
         <div>
           <div class="cmp-name">PAI Companion</div>
@@ -213,7 +216,11 @@ import Head from '../../components/Head.astro'
     <script>
       import '../../apps/companion/avatar.css'
       import { bridge } from '../../apps/_bridge.js'
-      import { brain, type Reply, type Chip } from '../../apps/companion/brain.ts'
+      import {
+        brain,
+        type Reply,
+        type Chip,
+      } from '../../apps/companion/brain.ts'
 
       bridge.ready()
 
@@ -231,12 +238,6 @@ import Head from '../../components/Head.astro'
           'cmp-thinking',
         )
         avatar.classList.add(`cmp-${m}`)
-      }
-
-      function escapeText(s: string): string {
-        const d = document.createElement('div')
-        d.textContent = s
-        return d.innerHTML
       }
 
       function pushBubble(text: string, who: 'cmp' | 'me'): void {

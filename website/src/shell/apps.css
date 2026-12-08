@@ -78,7 +78,11 @@
   height: 100%;
   overflow-y: auto;
   padding: 20px;
-  background: linear-gradient(180deg, rgba(30, 30, 40, 0.9) 0%, rgba(20, 20, 30, 0.95) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 30, 40, 0.9) 0%,
+    rgba(20, 20, 30, 0.95) 100%
+  );
   font-size: 13px;
   line-height: 1.6;
   color: #e0e0e0;

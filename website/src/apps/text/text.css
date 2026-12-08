@@ -1,8 +1,15 @@
 /* Text editor app — PAI */
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body {
+html,
+body {
   height: 100%;
   background: var(--bg);
   color: var(--fg);
@@ -39,9 +46,18 @@ html, body {
   cursor: pointer;
   transition: background var(--motion-duration) var(--motion-easing);
 }
-.txt-btn:hover { background: color-mix(in srgb, var(--pai-blue) 15%, var(--bg-elev)); }
-.txt-btn.toggle[aria-pressed="true"] { background: color-mix(in srgb, var(--pai-blue) 25%, var(--bg-elev)); color: var(--pai-blue); border-color: var(--pai-blue); }
-.txt-btn:focus-visible { outline: 2px solid var(--pai-blue); outline-offset: 1px; }
+.txt-btn:hover {
+  background: color-mix(in srgb, var(--pai-blue) 15%, var(--bg-elev));
+}
+.txt-btn.toggle[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--pai-blue) 25%, var(--bg-elev));
+  color: var(--pai-blue);
+  border-color: var(--pai-blue);
+}
+.txt-btn:focus-visible {
+  outline: 2px solid var(--pai-blue);
+  outline-offset: 1px;
+}
 
 .txt-sep {
   width: 1px;
@@ -50,7 +66,9 @@ html, body {
   margin: 0 var(--s-1);
 }
 
-.txt-spacer { flex: 1; }
+.txt-spacer {
+  flex: 1;
+}
 
 .txt-status {
   color: var(--fg-muted);
@@ -82,7 +100,9 @@ html, body {
   display: none;
 }
 
-.txt-body.with-gutter .txt-gutter { display: block; }
+.txt-body.with-gutter .txt-gutter {
+  display: block;
+}
 
 .txt-area {
   flex: 1;
@@ -100,7 +120,10 @@ html, body {
   tab-size: 2;
 }
 
-.txt-area.wrap { white-space: pre-wrap; word-break: break-word; }
+.txt-area.wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 
 .txt-findbar {
   position: absolute;
@@ -112,10 +135,14 @@ html, body {
   border: 1px solid var(--border);
   border-radius: var(--r-icon);
   padding: var(--s-1);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   z-index: 5;
 }
-.txt-findbar.open { display: flex; flex-wrap: wrap; max-width: 320px; }
+.txt-findbar.open {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 320px;
+}
 
 .txt-findbar input {
   background: var(--bg);
@@ -129,4 +156,6 @@ html, body {
   min-width: 0;
   width: 120px;
 }
-.txt-findbar input:focus { border-color: var(--pai-blue); }
+.txt-findbar input:focus {
+  border-color: var(--pai-blue);
+}

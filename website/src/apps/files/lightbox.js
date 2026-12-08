@@ -171,11 +171,20 @@ export class Lightbox {
       fetchTextPreview(item.src)
         .then((text) => {
           if (this.#renderToken !== token) return
-          preview.innerHTML = renderPreviewHtml('text', item.src, item.caption, text)
+          preview.innerHTML = renderPreviewHtml(
+            'text',
+            item.src,
+            item.caption,
+            text,
+          )
         })
         .catch(() => {
           if (this.#renderToken !== token) return
-          preview.innerHTML = renderPreviewHtml('unknown', item.src, item.caption)
+          preview.innerHTML = renderPreviewHtml(
+            'unknown',
+            item.src,
+            item.caption,
+          )
         })
       return
     }

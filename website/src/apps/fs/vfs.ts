@@ -117,19 +117,19 @@ function openDb(): Promise<IDBDatabase> {
   return _dbPromise
 }
 
-function tx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => Promise<T> | T): Promise<T> {
+function tx<T>(
+  mode: IDBTransactionMode,
+  run: (store: IDBObjectStore) => Promise<T> | T,
+): Promise<T> {
   return openDb().then(
     (db) =>
       new Promise<T>((resolve, reject) => {
         const t = db.transaction(STORE, mode)
         const store = t.objectStore(STORE)
         let out: T
-        Promise.resolve(run(store)).then(
-          (v) => {
-            out = v
-          },
-          reject,
-        )
+        Promise.resolve(run(store)).then((v) => {
+          out = v
+        }, reject)
         t.oncomplete = () => resolve(out)
         t.onerror = () => reject(t.error)
         t.onabort = () => reject(t.error)
@@ -195,15 +195,7 @@ async function seedIfEmpty(): Promise<void> {
   if (existing > 0) return
 
   const now = Date.now()
-  const dirs = [
-    '/',
-    '/home',
-    HOME,
-    DESKTOP,
-    DOCUMENTS,
-    DOWNLOADS,
-    PICTURES,
-  ]
+  const dirs = ['/', '/home', HOME, DESKTOP, DOCUMENTS, DOWNLOADS, PICTURES]
 
   await tx('readwrite', (s) => {
     for (const path of dirs) {
@@ -236,7 +228,12 @@ async function seedIfEmpty(): Promise<void> {
 
     // Seed screenshots manifest into Pictures as read-only virtual images.
     // content is the public URL; the Files app treats it as an external src.
-    for (const item of manifest as Array<{ id: string; src: string; caption: string; alt: string }>) {
+    for (const item of manifest as Array<{
+      id: string
+      src: string
+      caption: string
+      alt: string
+    }>) {
       const fileName = `${item.id}.png`
       const entry: VfsEntry = {
         path: joinPath(PICTURES, fileName),
@@ -286,7 +283,10 @@ export async function list(dirPath: string): Promise<VfsEntry[]> {
   const entries = (rows as VfsEntry[]).slice()
   entries.sort((a, b) => {
     if (a.kind !== b.kind) return a.kind === 'dir' ? -1 : 1
-    return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+    return a.name.localeCompare(b.name, undefined, {
+      numeric: true,
+      sensitivity: 'base',
+    })
   })
   return entries
 }
@@ -301,10 +301,14 @@ export async function read(path: string): Promise<string> {
 async function ensureParent(parent: string): Promise<void> {
   const entry = await get(parent)
   if (!entry) throw new Error(`Parent does not exist: ${parent}`)
-  if (entry.kind !== 'dir') throw new Error(`Parent is not a directory: ${parent}`)
+  if (entry.kind !== 'dir')
+    throw new Error(`Parent is not a directory: ${parent}`)
 }
 
-export async function mkdir(dirPath: string, opts: { silent?: boolean } = {}): Promise<VfsEntry> {
+export async function mkdir(
+  dirPath: string,
+  opts: { silent?: boolean } = {},
+): Promise<VfsEntry> {
   await ready()
   const p = normalize(dirPath)
   if (p === '/') throw new Error('Cannot create root')
@@ -355,7 +359,8 @@ export async function write(
     name,
     kind: 'file',
     content,
-    contentType: opts.contentType ?? prev?.contentType ?? guessContentType(name),
+    contentType:
+      opts.contentType ?? prev?.contentType ?? guessContentType(name),
     size: content.length,
     created: prev?.created ?? now,
     modified: now,
@@ -426,10 +431,12 @@ export async function move(path: string, newDir: string): Promise<VfsEntry> {
   if (!entry) throw new Error(`No such entry: ${p}`)
   if (entry.readOnly) throw new Error(`Read-only: ${p}`)
   const targetDir = await get(target)
-  if (!targetDir || targetDir.kind !== 'dir') throw new Error(`Not a directory: ${target}`)
+  if (!targetDir || targetDir.kind !== 'dir')
+    throw new Error(`Not a directory: ${target}`)
   const newPath = joinPath(target, entry.name)
   if (newPath === p) return entry
-  if (await exists(newPath)) throw new Error(`Already exists at target: ${entry.name}`)
+  if (await exists(newPath))
+    throw new Error(`Already exists at target: ${entry.name}`)
   if (entry.kind === 'dir' && (target === p || target.startsWith(p + '/'))) {
     throw new Error('Cannot move a folder into itself')
   }
@@ -489,7 +496,10 @@ export async function quotaInfo(): Promise<{ used: number; quota: number }> {
 
 // ── Naming helpers ───────────────────────────────────────────────────────────
 
-export async function uniqueName(dir: string, desired: string): Promise<string> {
+export async function uniqueName(
+  dir: string,
+  desired: string,
+): Promise<string> {
   const ext = extname(desired)
   const stem = ext ? desired.slice(0, -ext.length) : desired
   let candidate = desired
@@ -527,12 +537,16 @@ export function guessContentType(pathOrName: string): string {
   return EXT_TYPES[extname(pathOrName)] ?? 'application/octet-stream'
 }
 
-export function isTextLike(entry: Pick<VfsEntry, 'contentType' | 'name'>): boolean {
+export function isTextLike(
+  entry: Pick<VfsEntry, 'contentType' | 'name'>,
+): boolean {
   const ct = entry.contentType ?? guessContentType(entry.name)
   return ct.startsWith('text/') || ct === 'application/json'
 }
 
-export function isImage(entry: Pick<VfsEntry, 'contentType' | 'name'>): boolean {
+export function isImage(
+  entry: Pick<VfsEntry, 'contentType' | 'name'>,
+): boolean {
   const ct = entry.contentType ?? guessContentType(entry.name)
   return ct.startsWith('image/')
 }

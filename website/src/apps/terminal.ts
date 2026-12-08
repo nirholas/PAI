@@ -35,9 +35,13 @@ export class TerminalApp {
         input.value = ''
       } else if (e.key === 'ArrowUp') {
         e.preventDefault()
-        this.historyIndex = Math.min(this.historyIndex + 1, this.history.length - 1)
+        this.historyIndex = Math.min(
+          this.historyIndex + 1,
+          this.history.length - 1,
+        )
         if (this.historyIndex >= 0) {
-          input.value = this.history[this.history.length - 1 - this.historyIndex]
+          input.value =
+            this.history[this.history.length - 1 - this.historyIndex]
         }
       } else if (e.key === 'ArrowDown') {
         e.preventDefault()

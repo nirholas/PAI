@@ -18,9 +18,16 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
     />
     <link rel="icon" type="image/svg+xml" href="/icons/verify.svg" />
     <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-      html, body {
+      html,
+      body {
         height: 100%;
         background: #0f0f1a;
         color: #e0e0e0;
@@ -28,7 +35,11 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         font-size: 13px;
       }
 
-      body { display: flex; flex-direction: column; overflow: hidden; }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
 
       #app-content {
         flex: 1;
@@ -97,9 +108,14 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         color: #0f1a0f;
       }
 
-      .step-title { font-weight: 600; font-size: 13px; }
+      .step-title {
+        font-weight: 600;
+        font-size: 13px;
+      }
 
-      .step-body { padding: 14px 16px; }
+      .step-body {
+        padding: 14px 16px;
+      }
 
       /* ── Drop zone ──────────────────────────────────────────────────────────── */
       .drop-zone {
@@ -108,24 +124,39 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         padding: 28px 16px;
         text-align: center;
         cursor: pointer;
-        transition: border-color 0.15s, background 0.15s;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
         margin-bottom: 14px;
         background: #12121f;
       }
 
       .drop-zone:hover,
-      .drop-zone.over { border-color: #7aa2f7; background: #0f1a2e; }
+      .drop-zone.over {
+        border-color: #7aa2f7;
+        background: #0f1a2e;
+      }
 
-      .drop-zone input[type="file"] {
+      .drop-zone input[type='file'] {
         display: none;
       }
 
-      .drop-icon { font-size: 28px; margin-bottom: 8px; }
-      .drop-text { color: #888; font-size: 12px; }
-      .drop-text strong { color: #7aa2f7; }
+      .drop-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .drop-text {
+        color: #888;
+        font-size: 12px;
+      }
+      .drop-text strong {
+        color: #7aa2f7;
+      }
 
       /* ── Progress ───────────────────────────────────────────────────────────── */
-      .progress-wrap { margin-bottom: 14px; }
+      .progress-wrap {
+        margin-bottom: 14px;
+      }
 
       .progress-bar {
         background: #2a2a3e;
@@ -142,10 +173,16 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         border-radius: 4px;
       }
 
-      .progress-label { color: #888; font-size: 11px; margin-top: 5px; }
+      .progress-label {
+        color: #888;
+        font-size: 11px;
+        margin-top: 5px;
+      }
 
       /* ── Hash result ─────────────────────────────────────────────────────────── */
-      .hash-result { display: none; }
+      .hash-result {
+        display: none;
+      }
 
       .hash-row {
         display: grid;
@@ -194,7 +231,10 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         color: #f87171;
       }
 
-      .status-icon { font-size: 18px; flex-shrink: 0; }
+      .status-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
 
       /* ── Privacy note ────────────────────────────────────────────────────────── */
       .privacy-note {
@@ -242,14 +282,24 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         padding: 3px 7px;
         font-family: inherit;
       }
-      .copy-btn:hover { color: #7aa2f7; border-color: #7aa2f7; }
-      .copy-btn.copied { color: #4ade80; border-color: #4ade80; }
+      .copy-btn:hover {
+        color: #7aa2f7;
+        border-color: #7aa2f7;
+      }
+      .copy-btn.copied {
+        color: #4ade80;
+        border-color: #4ade80;
+      }
 
       /* ── Links ───────────────────────────────────────────────────────────────── */
-      a { color: #7aa2f7; }
+      a {
+        color: #7aa2f7;
+      }
 
       /* ── Collapsible ──────────────────────────────────────────────────────────── */
-      details { margin-top: 12px; }
+      details {
+        margin-top: 12px;
+      }
       summary {
         cursor: pointer;
         color: #7aa2f7;
@@ -259,9 +309,17 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         align-items: center;
         gap: 6px;
       }
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: '▶'; font-size: 9px; transition: transform 0.15s; }
-      details[open] summary::before { transform: rotate(90deg); }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::before {
+        content: '▶';
+        font-size: 9px;
+        transition: transform 0.15s;
+      }
+      details[open] summary::before {
+        transform: rotate(90deg);
+      }
 
       .details-body {
         color: #888;
@@ -303,161 +361,280 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
         color: #c0c0d0;
         text-decoration: none;
       }
-      .transparency-link:last-child { border-bottom: none; }
-      .transparency-link:hover { color: #7aa2f7; }
-      .tl-icon { font-size: 16px; width: 24px; text-align: center; }
+      .transparency-link:last-child {
+        border-bottom: none;
+      }
+      .transparency-link:hover {
+        color: #7aa2f7;
+      }
+      .tl-icon {
+        font-size: 16px;
+        width: 24px;
+        text-align: center;
+      }
     </style>
   </head>
   <body>
     <AppStandalone appId="verify" />
     <main id="app-content">
       <div class="verify-app">
-
         <div class="app-title">Verify PAI image</div>
         <div class="app-subtitle">
-          Three steps: hash the file, check the signature, trace the build. All client-side — nothing is uploaded.
+          Three steps: hash the file, check the signature, trace the build. All
+          client-side — nothing is uploaded.
         </div>
 
-        {noRelease ? (
-          <div style="margin-top:32px;text-align:center;color:#888;font-size:13px;line-height:1.7;">
-            <div style="font-size:28px;margin-bottom:12px;">🔜</div>
-            <p style="color:#c0c0d0;font-weight:600;margin-bottom:6px;">No release published yet — check back soon.</p>
-            <p>The first PAI image is being prepared. Once published,<br>this page will show the SHA256 checksum and GPG signature.</p>
-            <p style="margin-top:12px;"><a href="https://github.com/nirholas/pai/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a></p>
-          </div>
-        ) : (
-          <Fragment>
-
-        <!-- ── Step 1: File hash ──────────────────────────────────────────────── -->
-        <section class="step">
-          <div class="step-header">
-            <div class="step-num" id="step1-num">1</div>
-            <span class="step-title">File — SHA256 checksum</span>
-          </div>
-          <div class="step-body">
-
-            <div class="privacy-note" role="note">
-              <span>🔒</span>
-              <span>Computed entirely in your browser. The file never leaves your device.</span>
-            </div>
-
-            <label class="drop-zone" id="drop-zone" for="file-input">
-              <input type="file" id="file-input" accept=".iso,application/octet-stream" />
-              <div class="drop-icon">⬇</div>
-              <div class="drop-text">
-                <strong>Drop your .iso here</strong> or click to select<br>
-                Works with files of any size, including 6+ GB images
-              </div>
-            </label>
-
-            <div class="progress-wrap" id="hash-progress" style="display:none" role="status" aria-live="polite">
-              <div class="progress-bar"><div class="progress-fill" id="hash-fill"></div></div>
-              <div class="progress-label" id="hash-label">Computing SHA256…</div>
-            </div>
-
-            <div class="hash-result" id="hash-result">
-              <div class="hash-row">
-                <span class="hash-label">Computed</span>
-                <span class="hash-value" id="computed-hash"></span>
-              </div>
-              <div class="hash-row">
-                <span class="hash-label">Expected</span>
-                <span class="hash-value" id="expected-hash">{release.sha256}</span>
-              </div>
-              <div class="hash-status" id="hash-status" role="alert" aria-live="assertive"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ── Step 2: GPG signature ──────────────────────────────────────────── -->
-        <section class="step">
-          <div class="step-header">
-            <div class="step-num" id="step2-num">2</div>
-            <span class="step-title">Signature — GPG verification</span>
-          </div>
-          <div class="step-body">
-            {hasGpg ? (
-              <Fragment>
-                <p style="color:#888;font-size:12px;line-height:1.6;margin-bottom:12px">
-                  GPG verification requires native tooling — we intentionally don't run it in the
-                  browser to avoid a complex JS cryptography dependency. Run these commands in your
-                  terminal.
-                </p>
-
-                <p style="font-size:12px;color:#c0c0d0;margin-bottom:6px">1. Import the signing key:</p>
-                <div class="code-wrap">
-                  <pre>gpg --recv-keys {release.gpgFingerprint.replace(/\s/g, '')}</pre>
-                  <button class="copy-btn" data-copy={`gpg --recv-keys ${release.gpgFingerprint.replace(/\s/g, '')}`}>copy</button>
-                </div>
-
-                <p style="font-size:12px;color:#c0c0d0;margin:10px 0 6px">2. Verify:</p>
-                <div class="code-wrap">
-                  <pre>gpg --verify {release.isoName}.asc {release.isoName}</pre>
-                  <button class="copy-btn" data-copy={`gpg --verify ${release.isoName}.asc ${release.isoName}`}>copy</button>
-                </div>
-
-                <p style="font-size:11px;color:#888;margin-top:8px">
-                  Expected: <em>Good signature from "PAI Release Signing Key"</em><br>
-                  Key fingerprint: <span class="fingerprint">{release.gpgFingerprint}</span>
-                </p>
-              </Fragment>
-            ) : (
-              <div class="notice">
-                GPG signing is in progress — signature files will be available with the
-                first stable release.
-              </div>
-            )}
-
-            {hasGpg && (
-              <p style="font-size:12px;color:#888;margin-top:10px">
-                <a href={release.signatureUrl} target="_blank" rel="noopener noreferrer">Download signature file (.asc)</a>
+        {
+          noRelease ? (
+            <div style="margin-top:32px;text-align:center;color:#888;font-size:13px;line-height:1.7;">
+              <div style="font-size:28px;margin-bottom:12px;">🔜</div>
+              <p style="color:#c0c0d0;font-weight:600;margin-bottom:6px;">
+                No release published yet — check back soon.
               </p>
-            )}
-          </div>
-        </section>
+              <p>
+                The first PAI image is being prepared. Once published,
+                <br />
+                this page will show the SHA256 checksum and GPG signature.
+              </p>
+              <p style="margin-top:12px;">
+                <a
+                  href="https://github.com/nirholas/pai/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub releases
+                </a>
+              </p>
+            </div>
+          ) : (
+            <Fragment>
+              {/* Step 1: File hash */}
+              <section class="step">
+                <div class="step-header">
+                  <div class="step-num" id="step1-num">
+                    1
+                  </div>
+                  <span class="step-title">File — SHA256 checksum</span>
+                </div>
+                <div class="step-body">
+                  <div class="privacy-note" role="note">
+                    <span>🔒</span>
+                    <span>
+                      Computed entirely in your browser. The file never leaves
+                      your device.
+                    </span>
+                  </div>
 
-        <!-- ── Step 3: Transparency ───────────────────────────────────────────── -->
-        <section class="step">
-          <div class="step-header">
-            <div class="step-num">3</div>
-            <span class="step-title">Transparency — build provenance</span>
-          </div>
-          <div class="step-body">
+                  <label class="drop-zone" id="drop-zone" for="file-input">
+                    <input
+                      type="file"
+                      id="file-input"
+                      accept=".iso,application/octet-stream"
+                    />
+                    <div class="drop-icon">⬇</div>
+                    <div class="drop-text">
+                      <strong>Drop your .iso here</strong> or click to select
+                      <br />
+                      Works with files of any size, including 6+ GB images
+                    </div>
+                  </label>
 
-            <a class="transparency-link" href={release.releaseUrl} target="_blank" rel="noreferrer">
-              <span class="tl-icon">🏷</span>
-              <span>GitHub release — {release.isoName} v{release.version}</span>
-            </a>
-            <a class="transparency-link" href={release.buildWorkflowUrl} target="_blank" rel="noreferrer">
-              <span class="tl-icon">⚙️</span>
-              <span>CI/CD build workflow run</span>
-            </a>
+                  <div
+                    class="progress-wrap"
+                    id="hash-progress"
+                    style="display:none"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <div class="progress-bar">
+                      <div class="progress-fill" id="hash-fill" />
+                    </div>
+                    <div class="progress-label" id="hash-label">
+                      Computing SHA256…
+                    </div>
+                  </div>
 
-            <details>
-              <summary>Why should I trust this?</summary>
-              <div class="details-body">
-                <p>PAI images are built by a public CI/CD pipeline on GitHub Actions. You can:</p>
-                <ul style="padding-left:16px;margin-top:6px;line-height:2">
-                  <li>Inspect every line of the <a href="https://github.com/pai-os/pai" target="_blank" rel="noopener noreferrer">build scripts</a></li>
-                  <li>Re-run the workflow yourself on your own GitHub account</li>
-                  <li>Compare the SHA256 hash of your locally-built image to the released one</li>
-                  <li>Verify the GPG signature against a key whose fingerprint is published in the repo</li>
-                </ul>
-                <p style="margin-top:10px">
-                  If the SHA256 in Step 1 matches and the GPG signature in Step 2 is valid,
-                  you have cryptographic proof the file you downloaded is identical to what
-                  the build pipeline produced — byte for byte.
-                </p>
-              </div>
-            </details>
+                  <div class="hash-result" id="hash-result">
+                    <div class="hash-row">
+                      <span class="hash-label">Computed</span>
+                      <span class="hash-value" id="computed-hash" />
+                    </div>
+                    <div class="hash-row">
+                      <span class="hash-label">Expected</span>
+                      <span class="hash-value" id="expected-hash">
+                        {release.sha256}
+                      </span>
+                    </div>
+                    <div
+                      class="hash-status"
+                      id="hash-status"
+                      role="alert"
+                      aria-live="assertive"
+                    />
+                  </div>
+                </div>
+              </section>
 
-          </div>
-        </section>
+              {/* Step 2: GPG signature */}
+              <section class="step">
+                <div class="step-header">
+                  <div class="step-num" id="step2-num">
+                    2
+                  </div>
+                  <span class="step-title">Signature — GPG verification</span>
+                </div>
+                <div class="step-body">
+                  {hasGpg ? (
+                    <Fragment>
+                      <p style="color:#888;font-size:12px;line-height:1.6;margin-bottom:12px">
+                        GPG verification requires native tooling — we
+                        intentionally don't run it in the browser to avoid a
+                        complex JS cryptography dependency. Run these commands
+                        in your terminal.
+                      </p>
 
-          </Fragment>
-        )}
+                      <p style="font-size:12px;color:#c0c0d0;margin-bottom:6px">
+                        1. Import the signing key:
+                      </p>
+                      <div class="code-wrap">
+                        <pre>
+                          gpg --recv-keys{' '}
+                          {release.gpgFingerprint.replace(/\s/g, '')}
+                        </pre>
+                        <button
+                          class="copy-btn"
+                          data-copy={`gpg --recv-keys ${release.gpgFingerprint.replace(/\s/g, '')}`}
+                        >
+                          copy
+                        </button>
+                      </div>
 
-      <script type="application/json" id="release-data" set:text={JSON.stringify(release)}></script>
+                      <p style="font-size:12px;color:#c0c0d0;margin:10px 0 6px">
+                        2. Verify:
+                      </p>
+                      <div class="code-wrap">
+                        <pre>
+                          gpg --verify {release.isoName}.asc {release.isoName}
+                        </pre>
+                        <button
+                          class="copy-btn"
+                          data-copy={`gpg --verify ${release.isoName}.asc ${release.isoName}`}
+                        >
+                          copy
+                        </button>
+                      </div>
+
+                      <p style="font-size:11px;color:#888;margin-top:8px">
+                        Expected:{' '}
+                        <em>Good signature from "PAI Release Signing Key"</em>
+                        <br />
+                        Key fingerprint:{' '}
+                        <span class="fingerprint">
+                          {release.gpgFingerprint}
+                        </span>
+                      </p>
+                    </Fragment>
+                  ) : (
+                    <div class="notice">
+                      GPG signing is in progress — signature files will be
+                      available with the first stable release.
+                    </div>
+                  )}
+
+                  {hasGpg && (
+                    <p style="font-size:12px;color:#888;margin-top:10px">
+                      <a
+                        href={release.signatureUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Download signature file (.asc)
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </section>
+
+              {/* Step 3: Transparency */}
+              <section class="step">
+                <div class="step-header">
+                  <div class="step-num">3</div>
+                  <span class="step-title">
+                    Transparency — build provenance
+                  </span>
+                </div>
+                <div class="step-body">
+                  <a
+                    class="transparency-link"
+                    href={release.releaseUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span class="tl-icon">🏷</span>
+                    <span>
+                      GitHub release — {release.isoName} v{release.version}
+                    </span>
+                  </a>
+                  <a
+                    class="transparency-link"
+                    href={release.buildWorkflowUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span class="tl-icon">⚙️</span>
+                    <span>CI/CD build workflow run</span>
+                  </a>
+
+                  <details>
+                    <summary>Why should I trust this?</summary>
+                    <div class="details-body">
+                      <p>
+                        PAI images are built by a public CI/CD pipeline on
+                        GitHub Actions. You can:
+                      </p>
+                      <ul style="padding-left:16px;margin-top:6px;line-height:2">
+                        <li>
+                          Inspect every line of the{' '}
+                          <a
+                            href="https://github.com/pai-os/pai"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            build scripts
+                          </a>
+                        </li>
+                        <li>
+                          Re-run the workflow yourself on your own GitHub
+                          account
+                        </li>
+                        <li>
+                          Compare the SHA256 hash of your locally-built image to
+                          the released one
+                        </li>
+                        <li>
+                          Verify the GPG signature against a key whose
+                          fingerprint is published in the repo
+                        </li>
+                      </ul>
+                      <p style="margin-top:10px">
+                        If the SHA256 in Step 1 matches and the GPG signature in
+                        Step 2 is valid, you have cryptographic proof the file
+                        you downloaded is identical to what the build pipeline
+                        produced — byte for byte.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+              </section>
+            </Fragment>
+          )
+        }
+
+        <script
+          type="application/json"
+          id="release-data"
+          set:text={JSON.stringify(release)}
+        />
       </div>
     </main>
   </body>
@@ -467,7 +644,9 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
   import { bridge } from '../../apps/_bridge.js'
   import { hashFile } from '../../apps/verify/hash.js'
 
-  const release = JSON.parse(document.getElementById('release-data')!.textContent!)
+  const release = JSON.parse(
+    document.getElementById('release-data')!.textContent!,
+  )
 
   bridge.ready()
 
@@ -482,9 +661,14 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
   const step1Num = document.getElementById('step1-num')
 
   // Drag-and-drop highlight
-  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over') })
-  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'))
-  dropZone.addEventListener('drop', e => {
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault()
+    dropZone.classList.add('over')
+  })
+  dropZone.addEventListener('dragleave', () =>
+    dropZone.classList.remove('over'),
+  )
+  dropZone.addEventListener('drop', (e) => {
     e.preventDefault()
     dropZone.classList.remove('over')
     const file = e.dataTransfer?.files?.[0]
@@ -503,7 +687,7 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
     resultEl.style.display = 'none'
 
     try {
-      const hash = await hashFile(file, pct => {
+      const hash = await hashFile(file, (pct) => {
         fill.style.width = (pct * 100).toFixed(1) + '%'
         label.textContent = `Computing SHA256… ${(pct * 100).toFixed(0)}%  (${(file.size / 1e9).toFixed(1)} GB file)`
       })
@@ -519,7 +703,8 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
 
       if (match) {
         statusEl.className = 'hash-status match'
-        statusEl.innerHTML = '<span class="status-icon" aria-hidden="true">✓</span><span>Match — this file is genuine</span>'
+        statusEl.innerHTML =
+          '<span class="status-icon" aria-hidden="true">✓</span><span>Match — this file is genuine</span>'
         step1Num.classList.add('done')
         step1Num.textContent = '✓'
       } else {
@@ -535,12 +720,15 @@ const hasGpg = Boolean(release.gpgFingerprint?.trim())
   }
 
   // Copy buttons
-  document.querySelectorAll('.copy-btn').forEach(btn => {
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(btn.dataset.copy).catch(() => {})
       btn.textContent = 'copied!'
       btn.classList.add('copied')
-      setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied') }, 1800)
+      setTimeout(() => {
+        btn.textContent = 'copy'
+        btn.classList.remove('copied')
+      }, 1800)
     })
   })
 </script>

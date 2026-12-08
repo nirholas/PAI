@@ -39,7 +39,7 @@ for (const doc of sorted) {
           autocomplete="off"
         />
       </div>
-      <div id="docs-results" class="sb-results" hidden></div>
+      <div id="docs-results" class="sb-results" hidden />
     </div>
   )
 }
@@ -61,70 +61,11 @@ for (const doc of sorted) {
 }
 
 <hr class="sb-divider" />
-<a href="/apps/about" class="sb-link" style="font-size:0.8125rem">← About PAI</a>
+<a href="/apps/about" class="sb-link" style="font-size:0.8125rem">← About PAI</a
+>
 
-{
-  showSearch && (
-    <script>
-      const input = document.getElementById('docs-search') as HTMLInputElement
-      const results = document.getElementById('docs-results') as HTMLElement
-      if (!input || !results) throw new Error()
+<script>
+  import { initDocsSearch } from './docs-search.ts'
 
-      let index: Array<{ slug: string; title: string; section: string; excerpt: string }> = []
-
-      async function loadIndex() {
-        if (index.length) return
-        try {
-          const res = await fetch('/search-index.json')
-          index = await res.json()
-        } catch {}
-      }
-
-      function search(q: string) {
-        const lq = q.toLowerCase().trim()
-        if (!lq) return []
-        return index
-          .map((d) => ({
-            ...d,
-            score:
-              (d.title.toLowerCase().includes(lq) ? 4 : 0) +
-              (d.section.toLowerCase().includes(lq) ? 2 : 0) +
-              (d.excerpt.toLowerCase().includes(lq) ? 1 : 0),
-          }))
-          .filter((d) => d.score > 0)
-          .sort((a, b) => b.score - a.score)
-          .slice(0, 7)
-      }
-
-      input.addEventListener('focus', loadIndex)
-      input.addEventListener('input', async () => {
-        await loadIndex()
-        const q = input.value
-        if (!q.trim()) {
-          results.hidden = true
-          return
-        }
-        const hits = search(q)
-        if (!hits.length) {
-          results.innerHTML = '<p class="sb-no-results">No results</p>'
-        } else {
-          results.innerHTML = hits
-            .map(
-              (h) =>
-                `<a href="/apps/docs/${h.id}" class="sb-result">` +
-                `<span class="sb-result-title">${h.title}</span> ` +
-                `<span class="sb-result-section">${h.section}</span></a>`
-            )
-            .join('')
-        }
-        results.hidden = false
-      })
-
-      document.addEventListener('click', (e) => {
-        if (!input.contains(e.target as Node) && !results.contains(e.target as Node)) {
-          results.hidden = true
-        }
-      })
-    </script>
-  )
-}
+  initDocsSearch()
+</script>

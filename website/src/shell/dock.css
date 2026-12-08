@@ -56,7 +56,9 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background 0.15s ease, transform 0.12s ease;
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease;
 }
 
 .dock-icon:hover {
@@ -64,7 +66,9 @@
   transform: translateY(-1px);
 }
 
-.dock-icon:active { transform: translateY(0); }
+.dock-icon:active {
+  transform: translateY(0);
+}
 
 .dock-icon:focus-visible {
   outline: 2px solid var(--pai-blue);
@@ -107,7 +111,7 @@
 /* ─── Running / focused indicator — Win12-style underline bar ────────────────── */
 
 .dock-icon--running::after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -4px;
   left: 50%;
@@ -116,7 +120,9 @@
   height: 3px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.55);
-  transition: width 0.15s ease, background 0.15s ease;
+  transition:
+    width 0.15s ease,
+    background 0.15s ease;
   pointer-events: none;
 }
 
@@ -152,7 +158,9 @@
   font-family: var(--font-ui);
 }
 
-.dock-ctx-menu button:hover { background: rgba(122, 162, 247, 0.12); }
+.dock-ctx-menu button:hover {
+  background: rgba(122, 162, 247, 0.12);
+}
 .dock-ctx-menu button:focus-visible {
   outline: 2px solid var(--pai-blue);
   outline-offset: -2px;

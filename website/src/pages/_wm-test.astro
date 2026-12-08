@@ -15,12 +15,18 @@ import '../shell/windows.css'
     </div>
   </div>
 
-  <div slot="windows" class="wm-test-controls" role="toolbar" aria-label="Test controls">
-    <button id="btn-about"    type="button">Open About</button>
-    <button id="btn-docs"     type="button">Open Docs</button>
-    <button id="btn-flash"    type="button">Open Flash</button>
+  <div
+    slot="windows"
+    class="wm-test-controls"
+    role="toolbar"
+    aria-label="Test controls"
+  >
+    <button id="btn-about" type="button">Open About</button>
+    <button id="btn-docs" type="button">Open Docs</button>
+    <button id="btn-flash" type="button">Open Flash</button>
     <button id="btn-close-all" type="button">Close All</button>
-    <div class="wm-test-status" id="wm-status" role="status" aria-live="polite"></div>
+    <div class="wm-test-status" id="wm-status" role="status" aria-live="polite">
+    </div>
   </div>
 </Shell>
 
@@ -32,10 +38,12 @@ import '../shell/windows.css'
     if (el) el.textContent = msg
   }
 
-  wm.on('open',     ({ id, appId }) => status(`Opened ${appId} → ${id}`))
-  wm.on('close',    ({ id, appId }) => status(`Closed ${appId} (${id})`))
-  wm.on('focus',    ({ id, appId }) => status(`Focused ${appId} (${id})`))
-  wm.on('minimize', ({ id, minimized }) => status(`${minimized ? 'Minimized' : 'Restored'} ${id}`))
+  wm.on('open', ({ id, appId }) => status(`Opened ${appId} → ${id}`))
+  wm.on('close', ({ id, appId }) => status(`Closed ${appId} (${id})`))
+  wm.on('focus', ({ id, appId }) => status(`Focused ${appId} (${id})`))
+  wm.on('minimize', ({ id, minimized }) =>
+    status(`${minimized ? 'Minimized' : 'Restored'} ${id}`),
+  )
 
   document.getElementById('btn-about')?.addEventListener('click', () => {
     wm.open('about', { title: 'About PAI' })
@@ -50,7 +58,7 @@ import '../shell/windows.css'
   })
 
   document.getElementById('btn-close-all')?.addEventListener('click', () => {
-    wm.list().forEach(w => wm.close(w.id))
+    wm.list().forEach((w) => wm.close(w.id))
     status('All windows closed')
   })
 
@@ -74,8 +82,16 @@ import '../shell/windows.css'
     inset: 0;
     background: var(--bg);
     background-image:
-      radial-gradient(circle at 20% 30%, rgba(122, 162, 247, 0.06) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(159, 122, 234, 0.06) 0%, transparent 50%);
+      radial-gradient(
+        circle at 20% 30%,
+        rgba(122, 162, 247, 0.06) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 70%,
+        rgba(159, 122, 234, 0.06) 0%,
+        transparent 50%
+      );
   }
 
   .wm-test-hint {

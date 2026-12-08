@@ -1,9 +1,9 @@
 ---
-title: "Troubleshooting"
-description: "Fix common issues with booting, AI inference, networking, and persistence."
-section: "Guides"
+title: 'Troubleshooting'
+description: 'Fix common issues with booting, AI inference, networking, and persistence.'
+section: 'Guides'
 order: 5
-editPath: "docs/troubleshooting.md"
+editPath: 'docs/troubleshooting.md'
 ---
 
 ## Troubleshooting
@@ -44,8 +44,9 @@ free -h
 ```
 
 Models need free RAM to run:
+
 - 3B models: ~2 GB RAM
-- 7B models: ~5 GB RAM  
+- 7B models: ~5 GB RAM
 - 13B models: ~10 GB RAM
 
 ### Chat interface not loading
@@ -119,11 +120,13 @@ journalctl -u pai-persistence
 ### Performance is very slow
 
 CPU inference is slower than GPU inference. Expected speeds on 8 GB RAM laptop:
+
 - 3B model: 15–40 tokens/sec
 - 7B model: 5–15 tokens/sec
 - 13B model: 2–5 tokens/sec
 
 To improve performance:
+
 - Use a smaller/quantized model (e.g., `phi3:mini` instead of `llama3:8b`)
 - Close other applications to free RAM
 - Use a machine with AVX-512 CPU support

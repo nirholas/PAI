@@ -14,7 +14,8 @@ import release from '../../data/release.json'
 >
   <h2>Download &amp; Verify</h2>
   <p class="step-desc">
-    Downloading <strong>{release.isoName}</strong> and verifying its SHA256 checksum in your browser.
+    Downloading <strong>{release.isoName}</strong> and verifying its SHA256 checksum
+    in your browser.
   </p>
 
   <div class="download-card" id="download-card">
@@ -25,7 +26,15 @@ import release from '../../data/release.json'
 
     <div class="progress-wrap" id="progress-wrap">
       <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        <div
+          class="progress-fill"
+          id="progress-fill"
+          role="progressbar"
+          aria-valuenow="0"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+        </div>
       </div>
       <div class="progress-stats">
         <span id="progress-pct">0%</span>
@@ -38,10 +47,17 @@ import release from '../../data/release.json'
       Waiting to start…
     </div>
 
-    <div class="download-error" id="download-error" aria-live="assertive" hidden>
+    <div
+      class="download-error"
+      id="download-error"
+      aria-live="assertive"
+      hidden
+    >
       <p id="download-error-msg"></p>
       <button class="btn btn--secondary" id="btn-retry-download">Retry</button>
-      <button class="btn btn--ghost" id="btn-copy-error">Copy error details</button>
+      <button class="btn btn--ghost" id="btn-copy-error"
+        >Copy error details</button
+      >
     </div>
   </div>
 
@@ -56,9 +72,15 @@ import release from '../../data/release.json'
   </div>
 </section>
 
-<script define:vars={{ downloadUrl: release.downloadUrl, expectedSha256: release.sha256, isoName: release.isoName }}>
+<script
+  define:vars={{
+    downloadUrl: release.downloadUrl,
+    expectedSha256: release.sha256,
+    isoName: release.isoName,
+  }}
+>
   // These vars are embedded at build time for offline fallback
-  window.__PAI_RELEASE__ = { downloadUrl, expectedSha256, isoName };
+  window.__PAI_RELEASE__ = { downloadUrl, expectedSha256, isoName }
 </script>
 
 <style>
@@ -73,9 +95,17 @@ import release from '../../data/release.json'
     justify-content: space-between;
     margin-bottom: 16px;
   }
-  .download-filename { font-weight: 600; color: #e0e0e0; }
-  .download-size { color: #888; font-size: 0.9rem; }
-  .progress-wrap { margin-bottom: 16px; }
+  .download-filename {
+    font-weight: 600;
+    color: #e0e0e0;
+  }
+  .download-size {
+    color: #888;
+    font-size: 0.9rem;
+  }
+  .progress-wrap {
+    margin-bottom: 16px;
+  }
   .progress-bar {
     height: 8px;
     background: rgba(255, 255, 255, 0.08);

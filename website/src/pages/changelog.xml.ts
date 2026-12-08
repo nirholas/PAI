@@ -10,7 +10,8 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: 'PAI Changelog',
-    description: 'Release notes and updates for PAI — Private AI on a bootable USB drive.',
+    description:
+      'Release notes and updates for PAI — Private AI on a bootable USB drive.',
     site: context.site!,
     items: sorted.map((entry) => ({
       title: entry.data.title,

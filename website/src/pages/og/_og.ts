@@ -40,12 +40,15 @@ function h(
   props: Record<string, unknown> = {},
   ...children: unknown[]
 ): Node {
-  const kids = children.flat().filter((c) => c !== null && c !== undefined && c !== false)
+  const kids = children
+    .flat()
+    .filter((c) => c !== null && c !== undefined && c !== false)
   return {
     type,
     props: {
       ...props,
-      children: kids.length === 0 ? undefined : kids.length === 1 ? kids[0] : kids,
+      children:
+        kids.length === 0 ? undefined : kids.length === 1 ? kids[0] : kids,
     },
   }
 }
@@ -102,23 +105,22 @@ export async function renderOg(
         },
         'PAI',
       ),
-      h(
-        'div',
-        {
-          style: {
-            width: '10px',
-            height: '10px',
-            borderRadius: '999px',
-            background: BLUE,
-            marginLeft: '16px',
-            marginTop: '18px',
-          },
+      h('div', {
+        style: {
+          width: '10px',
+          height: '10px',
+          borderRadius: '999px',
+          background: BLUE,
+          marginLeft: '16px',
+          marginTop: '18px',
         },
-      ),
+      }),
     ),
     h(
       'div',
-      { style: { display: 'flex', flexDirection: 'column', maxWidth: '1000px' } },
+      {
+        style: { display: 'flex', flexDirection: 'column', maxWidth: '1000px' },
+      },
       h(
         'div',
         {
@@ -159,17 +161,14 @@ export async function renderOg(
           alignItems: 'flex-end',
         },
       },
-      h(
-        'div',
-        {
-          style: {
-            width: '80px',
-            height: '4px',
-            background: BLUE,
-            display: 'flex',
-          },
+      h('div', {
+        style: {
+          width: '80px',
+          height: '4px',
+          background: BLUE,
+          display: 'flex',
         },
-      ),
+      }),
       h(
         'div',
         {
@@ -191,7 +190,9 @@ export async function renderOg(
     height: HEIGHT,
     fonts: [{ name: 'Geist', data: font, weight: 400, style: 'normal' }],
   })
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng()
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } })
+    .render()
+    .asPng()
 
   return new Response(png, {
     headers: {

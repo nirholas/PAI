@@ -9,7 +9,6 @@ import {
   basename,
   dirname,
   guessContentType,
-  isTextLike,
   joinPath,
   read,
   ready,
@@ -114,11 +113,17 @@ export class NotepadApp {
       </div>
     `
 
-    this.textarea = this.container.querySelector('#np-text') as HTMLTextAreaElement
-    this.filenameInput = this.container.querySelector('#np-name') as HTMLInputElement
+    this.textarea = this.container.querySelector(
+      '#np-text',
+    ) as HTMLTextAreaElement
+    this.filenameInput = this.container.querySelector(
+      '#np-name',
+    ) as HTMLInputElement
     this.directoryEl = this.container.querySelector('#np-dir') as HTMLElement
     this.statusEl = this.container.querySelector('#np-status') as HTMLElement
-    this.storageNoteEl = this.container.querySelector('#np-storage') as HTMLElement
+    this.storageNoteEl = this.container.querySelector(
+      '#np-storage',
+    ) as HTMLElement
 
     this.applyPrefs()
     this.renderLocation()
@@ -134,7 +139,9 @@ export class NotepadApp {
 
   private renderLocation(): void {
     this.directoryEl.textContent = `${this.currentDir}/`
-    this.filenameInput.value = this.currentPath ? basename(this.currentPath) : ''
+    this.filenameInput.value = this.currentPath
+      ? basename(this.currentPath)
+      : ''
     this.filenameInput.placeholder = UNTITLED
   }
 
@@ -175,10 +182,15 @@ export class NotepadApp {
       }
     })
 
-    const importInput = this.container.querySelector('#np-import') as HTMLInputElement
+    const importInput = this.container.querySelector(
+      '#np-import',
+    ) as HTMLInputElement
     importInput.addEventListener('change', () => {
       const file = importInput.files?.[0]
-      if (file) this.importFile(file).catch((err) => this.setStatus(`Error: ${String(err?.message ?? err)}`))
+      if (file)
+        this.importFile(file).catch((err) =>
+          this.setStatus(`Error: ${String(err?.message ?? err)}`),
+        )
       importInput.value = ''
     })
 
@@ -244,7 +256,9 @@ export class NotepadApp {
         await this.openPath(pathParam)
         return
       } catch (err) {
-        this.setStatus(`Couldn't open ${pathParam}: ${String((err as Error).message)}`)
+        this.setStatus(
+          `Couldn't open ${pathParam}: ${String((err as Error).message)}`,
+        )
       }
     }
     // Empty untitled buffer.
@@ -272,7 +286,9 @@ export class NotepadApp {
       case 'save-as':
         return this.saveAs()
       case 'import':
-        ;(this.container.querySelector('#np-import') as HTMLInputElement).click()
+        ;(
+          this.container.querySelector('#np-import') as HTMLInputElement
+        ).click()
         return
       case 'download':
         return this.download()
@@ -320,7 +336,10 @@ export class NotepadApp {
 
   private async save(): Promise<void> {
     const typedName = this.filenameInput.value.trim()
-    if (this.currentPath && (!typedName || typedName === basename(this.currentPath))) {
+    if (
+      this.currentPath &&
+      (!typedName || typedName === basename(this.currentPath))
+    ) {
       await this.writeToPath(this.currentPath)
       return
     }
@@ -336,7 +355,9 @@ export class NotepadApp {
   }
 
   private async saveAs(): Promise<void> {
-    const defaultName = this.currentPath ? basename(this.currentPath) : this.filenameInput.value.trim() || UNTITLED
+    const defaultName = this.currentPath
+      ? basename(this.currentPath)
+      : this.filenameInput.value.trim() || UNTITLED
     const input = prompt('Save as (path or filename):', defaultName)
     if (input == null) return
     const trimmed = input.trim()
@@ -390,7 +411,7 @@ export class NotepadApp {
   private download(): void {
     const name = this.currentPath
       ? basename(this.currentPath)
-      : (this.filenameInput.value.trim() || UNTITLED)
+      : this.filenameInput.value.trim() || UNTITLED
     const type = guessContentType(name)
     const blob = new Blob([this.textarea.value], { type })
     const url = URL.createObjectURL(blob)
@@ -406,7 +427,10 @@ export class NotepadApp {
 
   private adjustFont(delta: number): void {
     const idx = FONT_SIZES.indexOf(this.prefs.fontSize)
-    const next = Math.max(0, Math.min(FONT_SIZES.length - 1, (idx < 0 ? 2 : idx) + delta))
+    const next = Math.max(
+      0,
+      Math.min(FONT_SIZES.length - 1, (idx < 0 ? 2 : idx) + delta),
+    )
     this.prefs.fontSize = FONT_SIZES[next]
     savePrefs(this.prefs)
     this.applyPrefs()
@@ -433,7 +457,8 @@ export class NotepadApp {
     const chars = v.length
     const lines = v === '' ? 1 : v.split('\n').length
     const counter = this.container.querySelector('#np-counter')
-    if (counter) counter.textContent = `${chars} char${chars === 1 ? '' : 's'} · ${lines} line${lines === 1 ? '' : 's'}`
+    if (counter)
+      counter.textContent = `${chars} char${chars === 1 ? '' : 's'} · ${lines} line${lines === 1 ? '' : 's'}`
   }
 
   private setStatus(msg: string): void {

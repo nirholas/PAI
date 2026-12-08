@@ -14,8 +14,7 @@ interface TourStep {
 const STEPS: TourStep[] = [
   {
     title: 'Welcome to PAI',
-    body:
-      'This is a preview of the PAI desktop — the same look and feel as the live USB boot. Take a quick tour to get oriented.',
+    body: 'This is a preview of the PAI desktop — the same look and feel as the live USB boot. Take a quick tour to get oriented.',
     placement: 'center',
   },
   {
@@ -32,15 +31,13 @@ const STEPS: TourStep[] = [
   },
   {
     title: 'Right-click the desktop',
-    body:
-      'A context menu opens with wallpapers, icon arrangement, and quick actions.',
+    body: 'A context menu opens with wallpapers, icon arrangement, and quick actions.',
     selector: '.shell__desktop',
     placement: 'center',
   },
   {
     title: 'Quick search',
-    body:
-      'Press Cmd+K (or Ctrl+K) to open search — find apps, docs, and settings in one place.',
+    body: 'Press Cmd+K (or Ctrl+K) to open search — find apps, docs, and settings in one place.',
     placement: 'center',
   },
   {
@@ -154,8 +151,14 @@ function positionCard(
     top = rect.top + rect.height / 2 - card.offsetHeight / 2
     left = rect.right + margin
   }
-  top = Math.max(margin, Math.min(top, window.innerHeight - card.offsetHeight - margin))
-  left = Math.max(margin, Math.min(left, window.innerWidth - card.offsetWidth - margin))
+  top = Math.max(
+    margin,
+    Math.min(top, window.innerHeight - card.offsetHeight - margin),
+  )
+  left = Math.max(
+    margin,
+    Math.min(left, window.innerWidth - card.offsetWidth - margin),
+  )
   card.style.top = `${top}px`
   card.style.left = `${left}px`
 }
@@ -251,7 +254,9 @@ export function startTour(): Promise<void> {
       }
 
       // Position after the DOM has a size.
-      requestAnimationFrame(() => positionCard(card, rect, step.placement ?? 'center'))
+      requestAnimationFrame(() =>
+        positionCard(card, rect, step.placement ?? 'center'),
+      )
       const primary = card.querySelector<HTMLButtonElement>(
         '.pai-tour-btn--primary',
       )
@@ -269,7 +274,13 @@ function escapeText(s: string): string {
   return d.innerHTML
 }
 
-export const welcomeTour = { startTour, hasTourRun, markTourDone, resetTour, STEPS }
+export const welcomeTour = {
+  startTour,
+  hasTourRun,
+  markTourDone,
+  resetTour,
+  STEPS,
+}
 
 // Shell-side: listen for app requests to (re-)start the tour.
 if (typeof window !== 'undefined') {

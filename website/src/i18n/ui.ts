@@ -3,37 +3,37 @@ import { defaultLocale, locales, rtlLocales } from './config'
 export { defaultLocale, locales, rtlLocales }
 
 export const languageNames: Record<string, string> = {
-  'en': 'English',
-  'es': 'Español',
+  en: 'English',
+  es: 'Español',
   'pt-BR': 'Português (Brasil)',
   'zh-Hans': '简体中文',
-  'ar': 'العربية',
-  'fr': 'Français',
-  'de': 'Deutsch',
-  'ja': '日本語',
-  'ru': 'Русский',
+  ar: 'العربية',
+  fr: 'Français',
+  de: 'Deutsch',
+  ja: '日本語',
+  ru: 'Русский',
 }
 
 export const ui = {
-  'en': {
+  en: {
     'nav.about': 'About',
     'nav.docs': 'Docs',
     'nav.flash': 'Flash',
     'nav.faq': 'FAQ',
     'nav.download': 'Download',
     'nav.changelog': 'Changelog',
-    'tagline': 'Private, offline AI on a USB stick.',
+    tagline: 'Private, offline AI on a USB stick.',
     'cta.get': 'Get PAI',
     'language.switch': 'Language',
   },
-  'es': {
+  es: {
     'nav.about': 'Acerca',
     'nav.docs': 'Documentación',
     'nav.flash': 'Grabar',
     'nav.faq': 'Preguntas',
     'nav.download': 'Descargar',
     'nav.changelog': 'Cambios',
-    'tagline': 'IA privada y sin conexión en una memoria USB.',
+    tagline: 'IA privada y sin conexión en una memoria USB.',
     'cta.get': 'Obtener PAI',
     'language.switch': 'Idioma',
   },

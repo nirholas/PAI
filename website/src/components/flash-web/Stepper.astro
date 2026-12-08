@@ -13,20 +13,24 @@ const steps = [
 ---
 
 <nav class="stepper" aria-label="Install progress" role="tablist">
-  {steps.map(step => (
-    <button
-      class="stepper__step"
-      role="tab"
-      id={`step-tab-${step.id}`}
-      aria-controls={`step-panel-${step.id}`}
-      aria-selected={step.id === 1 ? 'true' : 'false'}
-      data-step={step.id}
-      tabindex={step.id === 1 ? '0' : '-1'}
-    >
-      <span class="stepper__number" aria-hidden="true">{step.id}</span>
-      <span class="stepper__label">{step.label}</span>
-    </button>
-  ))}
+  {
+    steps.map((step) => (
+      <button
+        class="stepper__step"
+        role="tab"
+        id={`step-tab-${step.id}`}
+        aria-controls={`step-panel-${step.id}`}
+        aria-selected={step.id === 1 ? 'true' : 'false'}
+        data-step={step.id}
+        tabindex={step.id === 1 ? '0' : '-1'}
+      >
+        <span class="stepper__number" aria-hidden="true">
+          {step.id}
+        </span>
+        <span class="stepper__label">{step.label}</span>
+      </button>
+    ))
+  }
 </nav>
 
 <style>
@@ -50,7 +54,9 @@ const steps = [
     font-size: 0.9rem;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
+    transition:
+      background 0.15s,
+      color 0.15s;
     flex: 1;
     justify-content: center;
   }
@@ -86,7 +92,11 @@ const steps = [
     background: rgba(34, 197, 94, 0.2);
   }
   @media (max-width: 640px) {
-    .stepper__label { display: none; }
-    .stepper__step { padding: 8px 12px; }
+    .stepper__label {
+      display: none;
+    }
+    .stepper__step {
+      padding: 8px 12px;
+    }
   }
 </style>

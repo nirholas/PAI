@@ -90,6 +90,8 @@ const { title, description, ogImage, canonical, structuredData } = Astro.props
   import { initDock } from '../shell/dock.js'
   import { StartMenu } from '../shell/startmenu.ts'
   import { APPS } from '../shell/apps.js'
+
+  type AppDefinition = { title: string; default?: { w: number; h: number } }
   import { hotkeys } from '../shell/hotkeys.ts'
   import { openSpotlight, initSpotlight } from '../shell/search.ts'
   import { initShortcutsHelp } from '../shell/shortcuts-help.ts'
@@ -102,7 +104,9 @@ const { title, description, ogImage, canonical, structuredData } = Astro.props
   import '../shell/gestures.ts'
   import '../shell/welcome-tour.ts'
 
-  const MOBILE_MQ = window.matchMedia('(max-width: 767px), (any-pointer: coarse)')
+  const MOBILE_MQ = window.matchMedia(
+    '(max-width: 767px), (any-pointer: coarse)',
+  )
 
   async function initShell(): Promise<void> {
     if (MOBILE_MQ.matches) return
@@ -141,16 +145,22 @@ const { title, description, ogImage, canonical, structuredData } = Astro.props
     )
 
     const startmenu = new StartMenu((appId: string) => {
-      const app = (APPS as Record<string, any>)[appId]
+      const app = (APPS as Record<string, AppDefinition>)[appId]
       if (!app) return
       wm.open(appId, { title: app.title, w: app.default?.w, h: app.default?.h })
     })
-    ;(window as any).__startmenu = startmenu
-    ;(window as any).__wm = wm
+    const shellWindow = window as Window & {
+      __startmenu?: StartMenu
+      __wm?: typeof wm
+    }
+    shellWindow.__startmenu = startmenu
+    shellWindow.__wm = wm
 
     maybeAutoOpenDocs()
 
-    console.log('[PAI] Desktop initialized — Alt+D for Start menu, Super+D for dock')
+    console.log(
+      '[PAI] Desktop initialized — Alt+D for Start menu, Super+D for dock',
+    )
   }
 
   const DOCS_AUTOOPEN_KEY = 'pai-docs-autoopened'
@@ -158,7 +168,9 @@ const { title, description, ogImage, canonical, structuredData } = Astro.props
   function maybeAutoOpenDocs(): void {
     try {
       if (localStorage.getItem(DOCS_AUTOOPEN_KEY)) return
-    } catch { return }
+    } catch {
+      return
+    }
 
     // Skip if a deep-link already opened something
     if (location.hash.startsWith('#app=')) return
@@ -172,7 +184,9 @@ const { title, description, ogImage, canonical, structuredData } = Astro.props
 
     wm.open('about', { title: 'About', w, h, x, y })
 
-    try { localStorage.setItem(DOCS_AUTOOPEN_KEY, '1') } catch {}
+    try {
+      localStorage.setItem(DOCS_AUTOOPEN_KEY, '1')
+    } catch {}
   }
 
   // Re-check on viewport resize (DevTools responsive toggle, window resize)
@@ -256,7 +270,8 @@ const { title, description, ogImage, canonical, structuredData } = Astro.props
   /* No-JS banner */
   .noscript-banner {
     background: color-mix(in srgb, var(--pai-yellow) 12%, var(--bg-elev));
-    border-bottom: 1px solid color-mix(in srgb, var(--pai-yellow) 30%, var(--border));
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--pai-yellow) 30%, var(--border));
     color: var(--fg);
     font-size: 0.875rem;
     text-align: center;

@@ -15,7 +15,8 @@
   </div>
 
   <!-- Icon grid layer (populated by desktop.js) -->
-  <div class="desktop__icons" id="desktop-icons" aria-label="Desktop icons"></div>
+  <div class="desktop__icons" id="desktop-icons" aria-label="Desktop icons">
+  </div>
 
   <!-- Marquee selection rect -->
   <div class="desktop__marquee" id="desktop-marquee" aria-hidden="true"></div>
@@ -43,20 +44,20 @@
       <dd id="icon-props-location">—</dd>
     </dl>
     <p class="icon-properties__note">
-      This is a web demo of the PAI desktop environment. The real PAI OS runs
-      as a bootable live-USB — no installation required.
+      This is a web demo of the PAI desktop environment. The real PAI OS runs as
+      a bootable live-USB — no installation required.
     </p>
   </div>
 </dialog>
 
 <script>
-  import { initWallpaper } from '../shell/wallpaper.js';
-  import { initDesktop } from '../shell/desktop.js';
-  import { initContextMenu } from '../shell/context-menu.js';
-  import { initDesktopUserIcons } from '../shell/desktop-files.ts';
+  import { initWallpaper } from '../shell/wallpaper.js'
+  import { initDesktop } from '../shell/desktop.js'
+  import { initContextMenu } from '../shell/context-menu.js'
+  import { initDesktopUserIcons } from '../shell/desktop-files.ts'
 
-  const iconPositions = initDesktop() ?? {};
-  initWallpaper();
-  initContextMenu(iconPositions);
-  initDesktopUserIcons();
+  const iconPositions = initDesktop() ?? {}
+  initWallpaper()
+  initContextMenu(iconPositions)
+  initDesktopUserIcons()
 </script>

@@ -12,15 +12,35 @@ interface WindowInfo {
 
 const SERVICES = [
   { name: 'ollama.service', desc: 'Local AI model runtime', active: true },
-  { name: 'pai-privacy.service', desc: 'Network privacy hardening (DNS, firewall)', active: true },
-  { name: 'pai-persistence.service', desc: 'Encrypted persistence volume', active: true },
+  {
+    name: 'pai-privacy.service',
+    desc: 'Network privacy hardening (DNS, firewall)',
+    active: true,
+  },
+  {
+    name: 'pai-persistence.service',
+    desc: 'Encrypted persistence volume',
+    active: true,
+  },
   { name: 'sway.service', desc: 'Sway Wayland compositor', active: true },
   { name: 'pipewire.service', desc: 'Audio and video session', active: true },
-  { name: 'NetworkManager.service', desc: 'Network connection manager', active: true },
-  { name: 'pai-airgap.timer', desc: 'Airgap watchdog (periodic check)', active: true },
+  {
+    name: 'NetworkManager.service',
+    desc: 'Network connection manager',
+    active: true,
+  },
+  {
+    name: 'pai-airgap.timer',
+    desc: 'Airgap watchdog (periodic check)',
+    active: true,
+  },
   { name: 'bluetooth.service', desc: 'Bluetooth radio stack', active: false },
   { name: 'cups.service', desc: 'Printing daemon', active: false },
-  { name: 'pai-backup.timer', desc: 'Scheduled encrypted backup', active: false },
+  {
+    name: 'pai-backup.timer',
+    desc: 'Scheduled encrypted backup',
+    active: false,
+  },
 ]
 
 export function mountTaskManager(root: HTMLElement) {
@@ -30,8 +50,12 @@ export function mountTaskManager(root: HTMLElement) {
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.tab!
-      tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'))
-      panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === target))
+      tabs.forEach((t) =>
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false'),
+      )
+      panels.forEach((p) =>
+        p.classList.toggle('active', p.dataset.panel === target),
+      )
     })
   })
 
@@ -42,7 +66,8 @@ export function mountTaskManager(root: HTMLElement) {
   function renderWindows(list: WindowInfo[]) {
     lastList = list
     if (!list.length) {
-      winBody.innerHTML = '<tr><td colspan="4" class="tm-empty">No open windows.</td></tr>'
+      winBody.innerHTML =
+        '<tr><td colspan="4" class="tm-empty">No open windows.</td></tr>'
       return
     }
     winBody.innerHTML = ''
@@ -51,8 +76,8 @@ export function mountTaskManager(root: HTMLElement) {
       const status = w.minimized
         ? '<span class="pill min">Minimized</span>'
         : w.focused
-        ? '<span class="pill focused">Focused</span>'
-        : '<span class="pill inactive">Idle</span>'
+          ? '<span class="pill focused">Focused</span>'
+          : '<span class="pill inactive">Idle</span>'
       tr.innerHTML = `
         <td>${escHtml(w.title || w.appId)}</td>
         <td><code style="color:var(--fg-muted);font-size:0.75rem;">${escHtml(w.appId)}</code></td>
@@ -68,18 +93,28 @@ export function mountTaskManager(root: HTMLElement) {
   }
 
   winBody.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest('button.tm-action-btn') as HTMLButtonElement | null
+    const t = (e.target as HTMLElement).closest(
+      'button.tm-action-btn',
+    ) as HTMLButtonElement | null
     if (!t) return
     const id = t.dataset.id
     const action = t.dataset.action
     if (!id || !action) return
     // send via bridge.send (custom)
-    ;(window as any).parent?.postMessage(
+    window.parent.postMessage(
       {
         v: 1,
         source: 'pai-app',
         type: 'window-action',
-        payload: { id, action: action === 'minimize' ? (lastList.find((w) => w.id === id)?.minimized ? 'unminimize' : 'minimize') : action },
+        payload: {
+          id,
+          action:
+            action === 'minimize'
+              ? lastList.find((w) => w.id === id)?.minimized
+                ? 'unminimize'
+                : 'minimize'
+              : action,
+        },
       },
       window.location.origin,
     )
@@ -87,8 +122,8 @@ export function mountTaskManager(root: HTMLElement) {
     setTimeout(requestWindows, 120)
   })
 
-  bridge.on('windows', (payload: any) => {
-    if (Array.isArray(payload?.list)) renderWindows(payload.list as WindowInfo[])
+  bridge.on('windows', (payload: { list?: unknown }) => {
+    if (Array.isArray(payload.list)) renderWindows(payload.list as WindowInfo[])
   })
 
   function requestWindows() {
@@ -96,7 +131,7 @@ export function mountTaskManager(root: HTMLElement) {
       renderWindows([])
       return
     }
-    ;(window as any).parent?.postMessage(
+    window.parent.postMessage(
       { v: 1, source: 'pai-app', type: 'list-windows', payload: {} },
       window.location.origin,
     )
@@ -105,12 +140,52 @@ export function mountTaskManager(root: HTMLElement) {
   setInterval(requestWindows, 2000)
 
   // ── Metrics
-  interface Series { label: string; unit: string; base: number; range: [number, number]; val: number; hist: number[]; color: string }
+  interface Series {
+    label: string
+    unit: string
+    base: number
+    range: [number, number]
+    val: number
+    hist: number[]
+    color: string
+  }
   const metrics: Series[] = [
-    { label: 'CPU', unit: '%', base: 15, range: [3, 65], val: 15, hist: [], color: 'var(--pai-blue)' },
-    { label: 'RAM', unit: '%', base: 42, range: [30, 75], val: 42, hist: [], color: 'var(--pai-green)' },
-    { label: 'Disk I/O', unit: 'MB/s', base: 4, range: [0, 40], val: 4, hist: [], color: 'var(--pai-yellow)' },
-    { label: 'Network', unit: 'KB/s', base: 12, range: [0, 200], val: 12, hist: [], color: 'var(--pai-purple)' },
+    {
+      label: 'CPU',
+      unit: '%',
+      base: 15,
+      range: [3, 65],
+      val: 15,
+      hist: [],
+      color: 'var(--pai-blue)',
+    },
+    {
+      label: 'RAM',
+      unit: '%',
+      base: 42,
+      range: [30, 75],
+      val: 42,
+      hist: [],
+      color: 'var(--pai-green)',
+    },
+    {
+      label: 'Disk I/O',
+      unit: 'MB/s',
+      base: 4,
+      range: [0, 40],
+      val: 4,
+      hist: [],
+      color: 'var(--pai-yellow)',
+    },
+    {
+      label: 'Network',
+      unit: 'KB/s',
+      base: 12,
+      range: [0, 200],
+      val: 12,
+      hist: [],
+      color: 'var(--pai-purple)',
+    },
   ]
 
   const metricsGrid = root.querySelector<HTMLElement>('.tm-metrics')!
@@ -163,7 +238,6 @@ export function mountTaskManager(root: HTMLElement) {
         ctx.stroke()
       }
 
-      const color = getComputedStyle(cvs).getPropertyValue('--pai-blue') // fallback
       const resolvedColor = resolveCssVar(m.color)
 
       // fill area
@@ -204,7 +278,11 @@ export function mountTaskManager(root: HTMLElement) {
     const m = v.match(/var\(([^)]+)\)/)
     if (!m) return v
     const name = m[1].trim()
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#7aa2f7'
+    return (
+      getComputedStyle(document.documentElement)
+        .getPropertyValue(name)
+        .trim() || '#7aa2f7'
+    )
   }
 
   draw()
@@ -228,5 +306,11 @@ export function mountTaskManager(root: HTMLElement) {
 }
 
 function escHtml(s: string): string {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ] as string,
+  )
 }

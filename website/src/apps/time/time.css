@@ -1,8 +1,15 @@
 /* Time app — PAI */
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body {
+html,
+body {
   height: 100%;
   background: var(--bg);
   color: var(--fg);
@@ -36,11 +43,13 @@ html, body {
   position: relative;
   transition: color var(--motion-duration) var(--motion-easing);
 }
-.time-tab:hover { color: var(--fg); }
-.time-tab[aria-selected="true"] {
+.time-tab:hover {
+  color: var(--fg);
+}
+.time-tab[aria-selected='true'] {
   color: var(--pai-blue);
 }
-.time-tab[aria-selected="true"]::after {
+.time-tab[aria-selected='true']::after {
   content: '';
   position: absolute;
   left: 0;
@@ -49,7 +58,10 @@ html, body {
   height: 2px;
   background: var(--pai-blue);
 }
-.time-tab:focus-visible { outline: 2px solid var(--pai-blue); outline-offset: -2px; }
+.time-tab:focus-visible {
+  outline: 2px solid var(--pai-blue);
+  outline-offset: -2px;
+}
 
 .time-panel {
   flex: 1;
@@ -57,7 +69,9 @@ html, body {
   padding: var(--s-5);
   display: none;
 }
-.time-panel.active { display: block; }
+.time-panel.active {
+  display: block;
+}
 
 /* ── Clock panel */
 .clock-main {
@@ -67,7 +81,10 @@ html, body {
   gap: var(--s-3);
   margin-bottom: var(--s-5);
 }
-.clock-analog { width: 200px; height: 200px; }
+.clock-analog {
+  width: 200px;
+  height: 200px;
+}
 .clock-digital {
   font-family: var(--font-mono);
   font-size: 2.5rem;
@@ -75,7 +92,10 @@ html, body {
   color: var(--fg);
   letter-spacing: 0.05em;
 }
-.clock-date { color: var(--fg-muted); font-size: 0.9rem; }
+.clock-date {
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
 .clock-zones {
   display: grid;
   gap: var(--s-2);
@@ -90,8 +110,14 @@ html, body {
   border-radius: var(--r-icon);
   padding: var(--s-2) var(--s-3);
 }
-.zone-name { flex: 1; font-size: 0.85rem; }
-.zone-time { font-family: var(--font-mono); color: var(--pai-blue); }
+.zone-name {
+  flex: 1;
+  font-size: 0.85rem;
+}
+.zone-time {
+  font-family: var(--font-mono);
+  color: var(--pai-blue);
+}
 .zone-remove {
   background: transparent;
   border: none;
@@ -100,7 +126,9 @@ html, body {
   font-size: 1rem;
   padding: 0 var(--s-1);
 }
-.zone-remove:hover { color: var(--pai-red); }
+.zone-remove:hover {
+  color: var(--pai-red);
+}
 
 .zone-add {
   display: flex;
@@ -127,8 +155,15 @@ html, body {
   margin: var(--s-5) 0;
   letter-spacing: 0.04em;
 }
-.bigtime.ringing { color: var(--pai-red); animation: pulse 0.6s infinite; }
-@keyframes pulse { 50% { opacity: 0.3; } }
+.bigtime.ringing {
+  color: var(--pai-red);
+  animation: pulse 0.6s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
 
 .ctrl-row {
   display: flex;
@@ -149,11 +184,25 @@ html, body {
   cursor: pointer;
   transition: background var(--motion-duration) var(--motion-easing);
 }
-.btn:hover { background: color-mix(in srgb, var(--pai-blue) 15%, var(--bg-elev)); }
-.btn.primary { background: var(--pai-blue); color: var(--bg); border-color: var(--pai-blue); }
-.btn.primary:hover { background: color-mix(in srgb, var(--pai-blue) 80%, #fff); }
-.btn.danger { border-color: var(--pai-red); color: var(--pai-red); }
-.btn:focus-visible { outline: 2px solid var(--pai-blue); outline-offset: 1px; }
+.btn:hover {
+  background: color-mix(in srgb, var(--pai-blue) 15%, var(--bg-elev));
+}
+.btn.primary {
+  background: var(--pai-blue);
+  color: var(--bg);
+  border-color: var(--pai-blue);
+}
+.btn.primary:hover {
+  background: color-mix(in srgb, var(--pai-blue) 80%, #fff);
+}
+.btn.danger {
+  border-color: var(--pai-red);
+  color: var(--pai-red);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--pai-blue);
+  outline-offset: 1px;
+}
 
 .timer-set {
   display: flex;
@@ -172,7 +221,11 @@ html, body {
   text-align: center;
   font-size: 1rem;
 }
-.timer-set label { align-self: center; color: var(--fg-muted); font-size: 0.85rem; }
+.timer-set label {
+  align-self: center;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+}
 
 .laps {
   margin-top: var(--s-4);
@@ -195,7 +248,7 @@ html, body {
   gap: var(--s-2);
   margin-bottom: var(--s-3);
 }
-.alarm-add input[type="time"] {
+.alarm-add input[type='time'] {
   background: var(--bg-elev);
   color: var(--fg);
   border: 1px solid var(--border);
@@ -203,7 +256,7 @@ html, body {
   padding: var(--s-2);
   font-family: var(--font-mono);
 }
-.alarm-add input[type="text"] {
+.alarm-add input[type='text'] {
   flex: 1;
   background: var(--bg-elev);
   color: var(--fg);
@@ -212,7 +265,11 @@ html, body {
   padding: var(--s-2);
   font-family: var(--font-ui);
 }
-.alarm-list { display: flex; flex-direction: column; gap: var(--s-2); }
+.alarm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
 .alarm-row {
   display: flex;
   align-items: center;
@@ -232,5 +289,11 @@ html, body {
   color: var(--fg-muted);
   font-size: 0.85rem;
 }
-.alarm-row.disabled .time-label { opacity: 0.4; }
-.alarm-row.firing { border-color: var(--pai-red); background: color-mix(in srgb, var(--pai-red) 15%, var(--bg-elev)); animation: pulse 0.6s infinite; }
+.alarm-row.disabled .time-label {
+  opacity: 0.4;
+}
+.alarm-row.firing {
+  border-color: var(--pai-red);
+  background: color-mix(in srgb, var(--pai-red) 15%, var(--bg-elev));
+  animation: pulse 0.6s infinite;
+}

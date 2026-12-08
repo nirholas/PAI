@@ -1,16 +1,16 @@
 // Fake shell REPL. Call createREPL(containerEl) to boot a terminal session.
 
-import helpCmd   from './commands/help.js'
-import lsCmd     from './commands/ls.js'
-import catCmd    from './commands/cat.js'
+import helpCmd from './commands/help.js'
+import lsCmd from './commands/ls.js'
+import catCmd from './commands/cat.js'
 import ollamaCmd from './commands/ollama.js'
-import ipCmd     from './commands/ip.js'
-import unameCmd  from './commands/uname.js'
+import ipCmd from './commands/ip.js'
+import unameCmd from './commands/uname.js'
 import whoamiCmd from './commands/whoami.js'
-import sudoCmd   from './commands/sudo.js'
+import sudoCmd from './commands/sudo.js'
 import neofetchCmd from './commands/neofetch.js'
-import clearCmd  from './commands/clear.js'
-import exitCmd   from './commands/exit.js'
+import clearCmd from './commands/clear.js'
+import exitCmd from './commands/exit.js'
 
 const COMMANDS = {
   help: helpCmd,
@@ -26,7 +26,8 @@ const COMMANDS = {
   exit: exitCmd,
 }
 
-const PROMPT = '<span class="term-ps1">pai@demo</span><span class="term-sep">:</span><span class="term-cwd">~</span><span class="term-dollar">$</span>'
+const PROMPT =
+  '<span class="term-ps1">pai@demo</span><span class="term-sep">:</span><span class="term-cwd">~</span><span class="term-dollar">$</span>'
 
 function escHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -109,11 +110,13 @@ export function createREPL(container, bridgeClose) {
     // Parse: split on whitespace, handle quoted strings minimally
     const parts = trimmed.match(/(?:[^\s"]+|"[^"]*")+/g) || []
     const cmdName = parts[0]
-    const args = parts.slice(1).map(a => a.replace(/^"|"$/g, ''))
+    const args = parts.slice(1).map((a) => a.replace(/^"|"$/g, ''))
 
     const fn = COMMANDS[cmdName]
     if (!fn) {
-      printLine(`bash: ${escHtml(cmdName)}: command not found &mdash; try &#39;help&#39;`)
+      printLine(
+        `bash: ${escHtml(cmdName)}: command not found &mdash; try &#39;help&#39;`,
+      )
       container.scrollTop = container.scrollHeight
       return
     }
@@ -132,7 +135,7 @@ export function createREPL(container, bridgeClose) {
 
   function tabComplete() {
     const names = Object.keys(COMMANDS)
-    const matches = names.filter(n => n.startsWith(inputBuf))
+    const matches = names.filter((n) => n.startsWith(inputBuf))
     if (matches.length === 1) {
       inputBuf = matches[0] + ' '
       updateDisplay()
@@ -142,11 +145,12 @@ export function createREPL(container, bridgeClose) {
     }
   }
 
-  document.addEventListener('keydown', async e => {
+  document.addEventListener('keydown', async (e) => {
     // Don't steal from other inputs
     if (e.target !== document.body && e.target !== container) {
       const tag = e.target.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable)
+        return
     }
 
     if (!enabled) return
@@ -230,10 +234,12 @@ export function createREPL(container, bridgeClose) {
   container.focus()
 
   // Boot message
-  printLine([
-    '<span class="term-dim">PAI demo terminal — <strong>non-networked simulation</strong></span>',
-    '<span class="term-dim">Type <span class="term-cmd">help</span> for available commands.</span>',
-    '',
-  ].join('\n'))
+  printLine(
+    [
+      '<span class="term-dim">PAI demo terminal — <strong>non-networked simulation</strong></span>',
+      '<span class="term-dim">Type <span class="term-cmd">help</span> for available commands.</span>',
+      '',
+    ].join('\n'),
+  )
   updateDisplay()
 }

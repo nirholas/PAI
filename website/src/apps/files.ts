@@ -75,7 +75,8 @@ function formatDate(ts: number): string {
     d.getFullYear() === now.getFullYear() &&
     d.getMonth() === now.getMonth() &&
     d.getDate() === now.getDate()
-  if (sameDay) return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  if (sameDay)
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
   return d.toLocaleDateString()
 }
 
@@ -152,11 +153,15 @@ export class FilesApp {
     this.container.querySelectorAll('[data-action]').forEach((el) => {
       el.addEventListener('click', () => {
         const action = (el as HTMLElement).dataset.action
-        this.handleAction(action).catch((err) => this.setStatus(`Error: ${String(err?.message ?? err)}`))
+        this.handleAction(action).catch((err) =>
+          this.setStatus(`Error: ${String(err?.message ?? err)}`),
+        )
       })
     })
 
-    const importInput = this.container.querySelector('#fx-import') as HTMLInputElement
+    const importInput = this.container.querySelector(
+      '#fx-import',
+    ) as HTMLInputElement
     importInput.addEventListener('change', () => {
       const files = importInput.files
       if (files && files.length) this.importFiles(files)
@@ -165,7 +170,9 @@ export class FilesApp {
 
     const content = this.container.querySelector('#fx-content') as HTMLElement
     content.addEventListener('click', (e) => {
-      const tile = (e.target as HTMLElement).closest('[data-entry-path]') as HTMLElement | null
+      const tile = (e.target as HTMLElement).closest(
+        '[data-entry-path]',
+      ) as HTMLElement | null
       if (!tile) {
         this.clearSelection()
         return
@@ -173,7 +180,9 @@ export class FilesApp {
       this.onTileClick(tile, e)
     })
     content.addEventListener('dblclick', (e) => {
-      const tile = (e.target as HTMLElement).closest('[data-entry-path]') as HTMLElement | null
+      const tile = (e.target as HTMLElement).closest(
+        '[data-entry-path]',
+      ) as HTMLElement | null
       if (tile) this.openEntry(tile.dataset.entryPath!)
     })
     content.addEventListener('contextmenu', (e) => this.onContextMenu(e))
@@ -206,21 +215,34 @@ export class FilesApp {
   }
 
   private onGlobalKey = (e: KeyboardEvent): void => {
-    if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); this.goBack() }
-    else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); this.goForward() }
-    else if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); this.goUp() }
+    if (e.altKey && e.key === 'ArrowLeft') {
+      e.preventDefault()
+      this.goBack()
+    } else if (e.altKey && e.key === 'ArrowRight') {
+      e.preventDefault()
+      this.goForward()
+    } else if (e.altKey && e.key === 'ArrowUp') {
+      e.preventDefault()
+      this.goUp()
+    }
   }
 
   private async bootstrap(): Promise<void> {
     await ready()
     const params = new URLSearchParams(window.location.search)
     const startPath = params.get('path')
-    await this.navigate(startPath && startPath.startsWith('/') ? startPath : HOME, { push: false })
+    await this.navigate(
+      startPath && startPath.startsWith('/') ? startPath : HOME,
+      { push: false },
+    )
   }
 
   // ── Navigation ─────────────────────────────────────────────────────────────
 
-  private async navigate(path: string, opts: { push?: boolean } = {}): Promise<void> {
+  private async navigate(
+    path: string,
+    opts: { push?: boolean } = {},
+  ): Promise<void> {
     const push = opts.push ?? true
     if (push && path !== this.cwd) {
       this.historyBack.push(this.cwd)
@@ -238,7 +260,9 @@ export class FilesApp {
       this.entries = await list(this.cwd)
     } catch (err) {
       this.entries = []
-      this.setStatus(`Can't list ${this.cwd}: ${String((err as Error).message)}`)
+      this.setStatus(
+        `Can't list ${this.cwd}: ${String((err as Error).message)}`,
+      )
     }
     this.renderCrumbs()
     this.renderContent()
@@ -455,21 +479,33 @@ export class FilesApp {
   private async handleAction(action: string | undefined): Promise<void> {
     switch (action) {
       case 'back':
-        this.goBack(); return
+        this.goBack()
+        return
       case 'forward':
-        this.goForward(); return
+        this.goForward()
+        return
       case 'up':
-        this.goUp(); return
+        this.goUp()
+        return
       case 'new-file':
         return this.newFile()
       case 'new-folder':
         return this.newFolder()
       case 'import':
-        ;(this.container.querySelector('#fx-import') as HTMLInputElement).click(); return
+        ;(
+          this.container.querySelector('#fx-import') as HTMLInputElement
+        ).click()
+        return
       case 'view-grid':
-        this.view = 'grid'; this.renderContent(); this.updateToolbarState(); return
+        this.view = 'grid'
+        this.renderContent()
+        this.updateToolbarState()
+        return
       case 'view-list':
-        this.view = 'list'; this.renderContent(); this.updateToolbarState(); return
+        this.view = 'list'
+        this.renderContent()
+        this.updateToolbarState()
+        return
     }
   }
 
@@ -477,7 +513,10 @@ export class FilesApp {
     const name = prompt('Name for new file:', 'untitled.txt')
     if (!name) return
     const err = validateName(name.trim())
-    if (err) { alert(err); return }
+    if (err) {
+      alert(err)
+      return
+    }
     const resolved = await uniqueName(this.cwd, name.trim())
     const path = joinPath(this.cwd, resolved)
     await write(path, '', { contentType: guessContentType(path) })
@@ -488,7 +527,10 @@ export class FilesApp {
     const name = prompt('Name for new folder:', 'New Folder')
     if (!name) return
     const err = validateName(name.trim())
-    if (err) { alert(err); return }
+    if (err) {
+      alert(err)
+      return
+    }
     const resolved = await uniqueName(this.cwd, name.trim())
     await mkdir(joinPath(this.cwd, resolved))
   }
@@ -498,7 +540,10 @@ export class FilesApp {
     const next = prompt('Rename to:', current)
     if (!next || next === current) return
     const err = validateName(next.trim())
-    if (err) { alert(err); return }
+    if (err) {
+      alert(err)
+      return
+    }
     if (await exists(joinPath(dirname(path), next.trim()))) {
       alert(`"${next.trim()}" already exists`)
       return
@@ -562,7 +607,8 @@ export class FilesApp {
     for (const file of Array.from(files)) {
       const name = await uniqueName(this.cwd, file.name)
       const path = joinPath(this.cwd, name)
-      const ct = guessContentType(name) || file.type || 'application/octet-stream'
+      const ct =
+        guessContentType(name) || file.type || 'application/octet-stream'
       if (ct.startsWith('image/')) {
         const dataUrl = await new Promise<string>((resolve, reject) => {
           const r = new FileReader()
@@ -576,7 +622,9 @@ export class FilesApp {
         await write(path, text, { contentType: ct })
       }
     }
-    this.setStatus(`Imported ${files.length} item${files.length === 1 ? '' : 's'}`)
+    this.setStatus(
+      `Imported ${files.length} item${files.length === 1 ? '' : 's'}`,
+    )
   }
 
   // ── Open ───────────────────────────────────────────────────────────────────
@@ -611,7 +659,9 @@ export class FilesApp {
 
   private onContextMenu(e: MouseEvent): void {
     e.preventDefault()
-    const tile = (e.target as HTMLElement).closest('[data-entry-path]') as HTMLElement | null
+    const tile = (e.target as HTMLElement).closest(
+      '[data-entry-path]',
+    ) as HTMLElement | null
     this.dismissMenu()
     if (tile) {
       const path = tile.dataset.entryPath!
@@ -637,18 +687,31 @@ export class FilesApp {
   private showEntryMenu(path: string, x: number, y: number): void {
     const entry = this.entries.find((x) => x.path === path)
     if (!entry) return
-    const items: Array<{ label: string; action: () => void; disabled?: boolean } | null> = [
-      { label: 'Open', action: () => this.openEntry(path) },
-    ]
+    const items: Array<{
+      label: string
+      action: () => void
+      disabled?: boolean
+    } | null> = [{ label: 'Open', action: () => this.openEntry(path) }]
     if (entry.kind === 'file' && isTextLike(entry)) {
-      items.push({ label: 'Open with Notepad', action: () => bridge.openApp('notepad', { path }) })
+      items.push({
+        label: 'Open with Notepad',
+        action: () => bridge.openApp('notepad', { path }),
+      })
     }
     if (entry.kind === 'file') {
       items.push({ label: 'Download', action: () => this.downloadEntry(path) })
     }
     items.push(null)
-    items.push({ label: 'Rename', action: () => this.renameEntry(path), disabled: !!entry.readOnly })
-    items.push({ label: 'Delete', action: () => this.deleteSelected(), disabled: !!entry.readOnly })
+    items.push({
+      label: 'Rename',
+      action: () => this.renameEntry(path),
+      disabled: !!entry.readOnly,
+    })
+    items.push({
+      label: 'Delete',
+      action: () => this.deleteSelected(),
+      disabled: !!entry.readOnly,
+    })
     this.openMenuAt(items, x, y)
   }
 
@@ -657,13 +720,27 @@ export class FilesApp {
       { label: 'New text file…', action: () => this.newFile() },
       { label: 'New folder…', action: () => this.newFolder() },
       null,
-      { label: 'Import file…', action: () => (this.container.querySelector('#fx-import') as HTMLInputElement).click() },
+      {
+        label: 'Import file…',
+        action: () =>
+          (
+            this.container.querySelector('#fx-import') as HTMLInputElement
+          ).click(),
+      },
       { label: 'Refresh', action: () => this.refresh() },
     ]
     this.openMenuAt(items, x, y)
   }
 
-  private openMenuAt(items: Array<{ label: string; action: () => void; disabled?: boolean } | null>, x: number, y: number): void {
+  private openMenuAt(
+    items: Array<{
+      label: string
+      action: () => void
+      disabled?: boolean
+    } | null>,
+    x: number,
+    y: number,
+  ): void {
     const ul = document.createElement('ul')
     ul.className = 'fx-menu'
     for (const item of items) {
@@ -697,9 +774,13 @@ export class FilesApp {
       }
     }
     document.addEventListener('mousedown', dismiss, true)
-    document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') this.dismissMenu()
-    }, { once: true })
+    document.addEventListener(
+      'keydown',
+      (ev) => {
+        if (ev.key === 'Escape') this.dismissMenu()
+      },
+      { once: true },
+    )
   }
 
   // ── Status ─────────────────────────────────────────────────────────────────

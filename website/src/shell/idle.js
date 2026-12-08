@@ -1,4 +1,10 @@
-const RESET_EVENTS = ['mousemove', 'keydown', 'pointerdown', 'touchstart', 'scroll']
+const RESET_EVENTS = [
+  'mousemove',
+  'keydown',
+  'pointerdown',
+  'touchstart',
+  'scroll',
+]
 
 export function initIdleDetector(onIdle) {
   const params = new URLSearchParams(location.search)
@@ -16,7 +22,9 @@ export function initIdleDetector(onIdle) {
     if (document.visibilityState === 'visible') reset()
   }
 
-  RESET_EVENTS.forEach((e) => window.addEventListener(e, reset, { passive: true }))
+  RESET_EVENTS.forEach((e) =>
+    window.addEventListener(e, reset, { passive: true }),
+  )
   document.addEventListener('visibilitychange', onVisibility)
 
   reset()

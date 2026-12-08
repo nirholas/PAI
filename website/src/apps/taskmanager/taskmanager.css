@@ -1,8 +1,15 @@
 /* Task Manager — PAI */
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body {
+html,
+body {
   height: 100%;
   background: var(--bg);
   color: var(--fg);
@@ -34,9 +41,17 @@ html, body {
   font-size: 0.85rem;
   cursor: pointer;
 }
-.tm-tab[aria-selected="true"] { color: var(--pai-blue); border-bottom-color: var(--pai-blue); }
-.tm-tab:hover { color: var(--fg); }
-.tm-tab:focus-visible { outline: 2px solid var(--pai-blue); outline-offset: -2px; }
+.tm-tab[aria-selected='true'] {
+  color: var(--pai-blue);
+  border-bottom-color: var(--pai-blue);
+}
+.tm-tab:hover {
+  color: var(--fg);
+}
+.tm-tab:focus-visible {
+  outline: 2px solid var(--pai-blue);
+  outline-offset: -2px;
+}
 
 .tm-panel {
   flex: 1;
@@ -44,7 +59,9 @@ html, body {
   padding: var(--s-3);
   display: none;
 }
-.tm-panel.active { display: block; }
+.tm-panel.active {
+  display: block;
+}
 
 /* ── Processes table */
 .tm-table {
@@ -52,7 +69,8 @@ html, body {
   border-collapse: collapse;
   font-size: 0.85rem;
 }
-.tm-table th, .tm-table td {
+.tm-table th,
+.tm-table td {
   padding: var(--s-2) var(--s-3);
   text-align: left;
   border-bottom: 1px solid var(--border);
@@ -67,7 +85,9 @@ html, body {
   position: sticky;
   top: 0;
 }
-.tm-table tr:hover { background: color-mix(in srgb, var(--pai-blue) 8%, transparent); }
+.tm-table tr:hover {
+  background: color-mix(in srgb, var(--pai-blue) 8%, transparent);
+}
 
 .pill {
   display: inline-block;
@@ -78,10 +98,22 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.pill.active { background: color-mix(in srgb, var(--pai-green) 22%, transparent); color: var(--pai-green); }
-.pill.inactive { background: color-mix(in srgb, var(--fg-muted) 22%, transparent); color: var(--fg-muted); }
-.pill.focused { background: color-mix(in srgb, var(--pai-blue) 22%, transparent); color: var(--pai-blue); }
-.pill.min { background: color-mix(in srgb, var(--pai-yellow) 22%, transparent); color: var(--pai-yellow); }
+.pill.active {
+  background: color-mix(in srgb, var(--pai-green) 22%, transparent);
+  color: var(--pai-green);
+}
+.pill.inactive {
+  background: color-mix(in srgb, var(--fg-muted) 22%, transparent);
+  color: var(--fg-muted);
+}
+.pill.focused {
+  background: color-mix(in srgb, var(--pai-blue) 22%, transparent);
+  color: var(--pai-blue);
+}
+.pill.min {
+  background: color-mix(in srgb, var(--pai-yellow) 22%, transparent);
+  color: var(--pai-yellow);
+}
 
 .tm-action-btn {
   background: transparent;
@@ -93,8 +125,14 @@ html, body {
   cursor: pointer;
   margin-right: var(--s-1);
 }
-.tm-action-btn:hover { background: var(--bg-elev); border-color: var(--pai-blue); }
-.tm-action-btn.danger:hover { border-color: var(--pai-red); color: var(--pai-red); }
+.tm-action-btn:hover {
+  background: var(--bg-elev);
+  border-color: var(--pai-blue);
+}
+.tm-action-btn.danger:hover {
+  border-color: var(--pai-red);
+  color: var(--pai-red);
+}
 
 /* ── Metrics panel */
 .tm-metrics {

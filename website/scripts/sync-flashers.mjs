@@ -27,7 +27,14 @@
  */
 
 import { createHash } from 'crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'fs'
 import { dirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -120,19 +127,28 @@ async function tryDownloadSigned(name, dst) {
     }
     const res = await fetch(
       `https://api.github.com/repos/${REPO}/releases/assets/${asset.id}`,
-      { headers: apiHeaders({ accept: 'application/octet-stream' }), redirect: 'follow' },
+      {
+        headers: apiHeaders({ accept: 'application/octet-stream' }),
+        redirect: 'follow',
+      },
     )
     if (!res.ok) {
       const body = await res.text().catch(() => '')
-      throw new Error(`HTTP ${res.status}${body ? `: ${body.slice(0, 160)}` : ''}`)
+      throw new Error(
+        `HTTP ${res.status}${body ? `: ${body.slice(0, 160)}` : ''}`,
+      )
     }
     const buf = Buffer.from(await res.arrayBuffer())
     if (buf.length === 0) throw new Error('asset body is empty')
     writeFileSync(dst, buf)
-    console.log(`[sync-flashers] downloaded signed ${name} from release ${release.tag_name}`)
+    console.log(
+      `[sync-flashers] downloaded signed ${name} from release ${release.tag_name}`,
+    )
     return true
   } catch (err) {
-    console.warn(`[sync-flashers] could not download signed ${name}: ${err.message}`)
+    console.warn(
+      `[sync-flashers] could not download signed ${name}: ${err.message}`,
+    )
     return false
   }
 }
@@ -157,7 +173,9 @@ async function syncFile(name, { allowSigned = false } = {}) {
       return
     }
     if (allowSigned && SIGNED_FLASHERS.has(name)) {
-      console.warn(`[sync-flashers] WARNING: using unsigned local copy of ${name}`)
+      console.warn(
+        `[sync-flashers] WARNING: using unsigned local copy of ${name}`,
+      )
     }
     copyFileSync(src, dst)
   }
@@ -170,7 +188,8 @@ async function syncFile(name, { allowSigned = false } = {}) {
   console.log(
     `[sync-flashers] published ${name} (${size} bytes, sha256=${digest.slice(0, 12)}\u2026, ${label})`,
   )
-  if (usedSigned) signed++; else unsigned++
+  if (usedSigned) signed++
+  else unsigned++
   copied++
 }
 
@@ -183,7 +202,11 @@ for (const name of TRY_SCRIPTS) {
 }
 
 if (copied === 0) {
-  console.error('[sync-flashers] ERROR: no flashers published — /scripts/ empty?')
+  console.error(
+    '[sync-flashers] ERROR: no flashers published — /scripts/ empty?',
+  )
   process.exit(1)
 }
-console.log(`[sync-flashers] done: ${copied} published (${signed} signed, ${unsigned} unsigned)`)
+console.log(
+  `[sync-flashers] done: ${copied} published (${signed} signed, ${unsigned} unsigned)`,
+)

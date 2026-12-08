@@ -1,9 +1,9 @@
 ---
-title: "Security Model"
+title: 'Security Model'
 description: "PAI's threat model, privacy layers, and what it does and does not protect against."
-section: "Reference"
+section: 'Reference'
 order: 3
-editPath: "README.md"
+editPath: 'README.md'
 ---
 
 ## Security Model
@@ -26,12 +26,12 @@ There is no forensic residue. The machine returns to its pre-boot state.
 
 ### Layer 2: Network anonymity
 
-| Feature | Implementation | Default |
-|---|---|---|
-| MAC spoofing | `macchanger` via `pai-mac-spoof.service` | ✅ Always on |
-| Firewall | UFW — deny incoming, allow outgoing | ✅ Always on |
-| Tor routing | Transparent proxy via `tor` + `iptables` | ⬡ Opt-in |
-| DNS privacy | Tor DNS resolution when enabled | ⬡ Opt-in |
+| Feature             | Implementation                             | Default      |
+| ------------------- | ------------------------------------------ | ------------ |
+| MAC spoofing        | `macchanger` via `pai-mac-spoof.service`   | ✅ Always on |
+| Firewall            | UFW — deny incoming, allow outgoing        | ✅ Always on |
+| Tor routing         | Transparent proxy via `tor` + `iptables`   | ⬡ Opt-in     |
+| DNS privacy         | Tor DNS resolution when enabled            | ⬡ Opt-in     |
 | Wi-Fi randomization | NetworkManager `cloned-mac-address=random` | ✅ Always on |
 
 MAC spoofing randomizes your hardware address on every boot. The access point, ISP, and any local observer sees a different device each time.
@@ -64,6 +64,7 @@ The AI runs **entirely on-device** using Ollama. No tokens, no API keys, no clou
 ### Threat model
 
 **PAI protects against:**
+
 - Network surveillance (MAC spoofing + Tor + encrypted DNS)
 - Forensic analysis of the host machine (amnesic, no disk writes)
 - Cloud AI data harvesting (all inference is local)
@@ -71,6 +72,7 @@ The AI runs **entirely on-device** using Ollama. No tokens, no API keys, no clou
 - Local network attacks on AI services (firewall blocks all incoming)
 
 **PAI does NOT protect against:**
+
 - Physical keyloggers or hardware implants on the host machine
 - Compromised BIOS/UEFI firmware
 - Shoulder surfing or screen recording
@@ -80,10 +82,10 @@ The AI runs **entirely on-device** using Ollama. No tokens, no API keys, no clou
 
 ### Comparison with cloud AI
 
-| | Cloud AI | PAI |
-|---|---|---|
-| **Where prompts go** | Remote servers | Nowhere — stays on your hardware |
-| **Who can read them** | Provider, employees, subprocessors | Only you |
-| **Network required** | Always | Never (fully offline) |
-| **Traces left** | Server logs, training data | None — RAM wiped on shutdown |
-| **Cost** | $20–200/month | Free |
+|                       | Cloud AI                           | PAI                              |
+| --------------------- | ---------------------------------- | -------------------------------- |
+| **Where prompts go**  | Remote servers                     | Nowhere — stays on your hardware |
+| **Who can read them** | Provider, employees, subprocessors | Only you                         |
+| **Network required**  | Always                             | Never (fully offline)            |
+| **Traces left**       | Server logs, training data         | None — RAM wiped on shutdown     |
+| **Cost**              | $20–200/month                      | Free                             |

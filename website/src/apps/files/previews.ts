@@ -66,7 +66,16 @@ const TEXT_EXT = new Set([
   'gitignore',
   'env',
 ])
-const AUDIO_EXT = new Set(['mp3', 'wav', 'ogg', 'oga', 'flac', 'm4a', 'aac', 'opus'])
+const AUDIO_EXT = new Set([
+  'mp3',
+  'wav',
+  'ogg',
+  'oga',
+  'flac',
+  'm4a',
+  'aac',
+  'opus',
+])
 const VIDEO_EXT = new Set(['mp4', 'webm', 'ogv', 'mov', 'm4v', 'mkv'])
 const PDF_EXT = new Set(['pdf'])
 

@@ -16,16 +16,27 @@ const { Content, headings } = await render(doc)
 
 const GITHUB_REPO = 'https://github.com/nirholas/pai'
 const editPath = doc.data.editPath
-const editUrl = editPath ? `${GITHUB_REPO}/blob/main/${editPath}` : `${GITHUB_REPO}/blob/main/docs/${doc.id}.md`
+const editUrl = editPath
+  ? `${GITHUB_REPO}/blob/main/${editPath}`
+  : `${GITHUB_REPO}/blob/main/docs/${doc.id}.md`
 ---
 
-<ContentApp title={doc.data.title} description={doc.data.description} toc={headings}>
+<ContentApp
+  title={doc.data.title}
+  description={doc.data.description}
+  toc={headings}
+>
   <DocsSidebar slot="sidebar" currentSlug={doc.id} />
 
   <Content />
 
   <footer class="doc-footer">
-    <a href={editUrl} class="edit-link" target="_blank" rel="noopener noreferrer">
+    <a
+      href={editUrl}
+      class="edit-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Edit this page on GitHub ↗
     </a>
     <a href="/apps/docs" class="back-link">← All docs</a>

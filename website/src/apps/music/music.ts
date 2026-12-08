@@ -42,7 +42,9 @@ function loadPrefs(): Prefs {
 }
 
 function savePrefs(p: Prefs): void {
-  try { localStorage.setItem(PREF_KEY, JSON.stringify(p)) } catch {}
+  try {
+    localStorage.setItem(PREF_KEY, JSON.stringify(p))
+  } catch {}
 }
 
 function loadQueueStub(): string[] {
@@ -57,7 +59,9 @@ function loadQueueStub(): string[] {
 }
 
 function saveQueueStub(names: string[]): void {
-  try { localStorage.setItem(QUEUE_KEY, JSON.stringify(names)) } catch {}
+  try {
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(names))
+  } catch {}
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -180,17 +184,27 @@ export class MusicApp {
       </div>
     `
 
-    this.canvas = this.container.querySelector('#mp-canvas') as HTMLCanvasElement
+    this.canvas = this.container.querySelector(
+      '#mp-canvas',
+    ) as HTMLCanvasElement
     this.queueEl = this.container.querySelector('#mp-queue') as HTMLElement
-    this.dropzoneEl = this.container.querySelector('#mp-dropzone') as HTMLElement
+    this.dropzoneEl = this.container.querySelector(
+      '#mp-dropzone',
+    ) as HTMLElement
     this.nowPlayingEl = this.container.querySelector('#mp-now') as HTMLElement
     this.playBtn = this.container.querySelector('#mp-play') as HTMLButtonElement
     this.seekEl = this.container.querySelector('#mp-seek') as HTMLInputElement
-    this.volumeEl = this.container.querySelector('#mp-volume') as HTMLInputElement
+    this.volumeEl = this.container.querySelector(
+      '#mp-volume',
+    ) as HTMLInputElement
     this.curTimeEl = this.container.querySelector('#mp-cur') as HTMLElement
     this.durTimeEl = this.container.querySelector('#mp-dur') as HTMLElement
-    this.shuffleBtn = this.container.querySelector('#mp-shuffle') as HTMLButtonElement
-    this.repeatBtn = this.container.querySelector('#mp-repeat') as HTMLButtonElement
+    this.shuffleBtn = this.container.querySelector(
+      '#mp-shuffle',
+    ) as HTMLButtonElement
+    this.repeatBtn = this.container.querySelector(
+      '#mp-repeat',
+    ) as HTMLButtonElement
   }
 
   // ── Bind ──────────────────────────────────────────────────────────────
@@ -203,7 +217,9 @@ export class MusicApp {
       })
     })
 
-    const fileInput = this.container.querySelector('#mp-file') as HTMLInputElement
+    const fileInput = this.container.querySelector(
+      '#mp-file',
+    ) as HTMLInputElement
     fileInput.addEventListener('change', () => {
       const files = Array.from(fileInput.files ?? [])
       if (files.length) this.addFiles(files)
@@ -228,7 +244,11 @@ export class MusicApp {
     root.addEventListener('drop', (e) => {
       e.preventDefault()
       const files = Array.from((e as DragEvent).dataTransfer?.files ?? [])
-      const audio = files.filter((f) => f.type.startsWith('audio/') || /\.(mp3|ogg|wav|flac|m4a|aac|opus)$/i.test(f.name))
+      const audio = files.filter(
+        (f) =>
+          f.type.startsWith('audio/') ||
+          /\.(mp3|ogg|wav|flac|m4a|aac|opus)$/i.test(f.name),
+      )
       if (audio.length) this.addFiles(audio)
     })
 
@@ -254,7 +274,9 @@ export class MusicApp {
     })
 
     // Seek bar
-    this.seekEl.addEventListener('input', () => { this.isSeeking = true })
+    this.seekEl.addEventListener('input', () => {
+      this.isSeeking = true
+    })
     this.seekEl.addEventListener('change', () => {
       this.audio.currentTime = parseFloat(this.seekEl.value)
       this.isSeeking = false
@@ -284,14 +306,18 @@ export class MusicApp {
 
     // Drag-reorder queue
     this.queueEl.addEventListener('dragstart', (e) => {
-      const trackEl = (e.target as HTMLElement).closest('[data-idx]') as HTMLElement | null
+      const trackEl = (e.target as HTMLElement).closest(
+        '[data-idx]',
+      ) as HTMLElement | null
       if (!trackEl) return
       this.dragSrcIdx = parseInt(trackEl.dataset.idx || '-1', 10)
       trackEl.classList.add('is-dragging')
       ;(e as DragEvent).dataTransfer!.effectAllowed = 'move'
     })
     this.queueEl.addEventListener('dragend', () => {
-      this.queueEl.querySelectorAll('.is-dragging').forEach((el) => el.classList.remove('is-dragging'))
+      this.queueEl
+        .querySelectorAll('.is-dragging')
+        .forEach((el) => el.classList.remove('is-dragging'))
       this.dragSrcIdx = null
     })
     this.queueEl.addEventListener('dragover', (e) => {
@@ -299,7 +325,9 @@ export class MusicApp {
     })
     this.queueEl.addEventListener('drop', (e) => {
       e.preventDefault()
-      const trackEl = (e.target as HTMLElement).closest('[data-idx]') as HTMLElement | null
+      const trackEl = (e.target as HTMLElement).closest(
+        '[data-idx]',
+      ) as HTMLElement | null
       if (!trackEl || this.dragSrcIdx == null) return
       const dstIdx = parseInt(trackEl.dataset.idx || '-1', 10)
       if (dstIdx < 0 || dstIdx === this.dragSrcIdx) return
@@ -326,7 +354,10 @@ export class MusicApp {
         break
       case 'ArrowRight':
         e.preventDefault()
-        this.audio.currentTime = Math.min(this.audio.duration || 0, this.audio.currentTime + 5)
+        this.audio.currentTime = Math.min(
+          this.audio.duration || 0,
+          this.audio.currentTime + 5,
+        )
         break
       case 'ArrowUp':
         e.preventDefault()
@@ -359,7 +390,7 @@ export class MusicApp {
   private handleAction(action: string | undefined): void {
     switch (action) {
       case 'add':
-        (this.container.querySelector('#mp-file') as HTMLInputElement).click()
+        ;(this.container.querySelector('#mp-file') as HTMLInputElement).click()
         break
       case 'clear':
         this.clearQueue()
@@ -381,7 +412,11 @@ export class MusicApp {
         break
       case 'repeat':
         this.prefs.repeat =
-          this.prefs.repeat === 'off' ? 'all' : this.prefs.repeat === 'all' ? 'one' : 'off'
+          this.prefs.repeat === 'off'
+            ? 'all'
+            : this.prefs.repeat === 'all'
+              ? 'one'
+              : 'off'
         this.applyRepeat()
         savePrefs(this.prefs)
         this.updateTransport()
@@ -423,7 +458,9 @@ export class MusicApp {
     const stubs = this.queue.filter((t) => !t.url)
     if (!stubs.length) return
     for (const stub of stubs) {
-      const match = this.queue.find((t) => t !== stub && t.url && t.name === stub.name)
+      const match = this.queue.find(
+        (t) => t !== stub && t.url && t.name === stub.name,
+      )
       if (match) {
         const stubIdx = this.queue.indexOf(stub)
         const matchIdx = this.queue.indexOf(match)
@@ -475,13 +512,21 @@ export class MusicApp {
   }
 
   private reorder(srcIdx: number, dstIdx: number): void {
-    if (srcIdx < 0 || srcIdx >= this.queue.length || dstIdx < 0 || dstIdx >= this.queue.length) return
+    if (
+      srcIdx < 0 ||
+      srcIdx >= this.queue.length ||
+      dstIdx < 0 ||
+      dstIdx >= this.queue.length
+    )
+      return
     const [moved] = this.queue.splice(srcIdx, 1)
     this.queue.splice(dstIdx, 0, moved)
     // Track current index
     if (this.currentIdx === srcIdx) this.currentIdx = dstIdx
-    else if (srcIdx < this.currentIdx && dstIdx >= this.currentIdx) this.currentIdx -= 1
-    else if (srcIdx > this.currentIdx && dstIdx <= this.currentIdx) this.currentIdx += 1
+    else if (srcIdx < this.currentIdx && dstIdx >= this.currentIdx)
+      this.currentIdx -= 1
+    else if (srcIdx > this.currentIdx && dstIdx <= this.currentIdx)
+      this.currentIdx += 1
     this.persistQueueStub()
     this.rebuildOrder()
     this.renderQueue()
@@ -613,7 +658,8 @@ export class MusicApp {
       }
     }
     this.playOrder = indices
-    this.orderPos = this.currentIdx >= 0 ? Math.max(0, indices.indexOf(this.currentIdx)) : 0
+    this.orderPos =
+      this.currentIdx >= 0 ? Math.max(0, indices.indexOf(this.currentIdx)) : 0
   }
 
   private applyShuffle(): void {
@@ -632,7 +678,10 @@ export class MusicApp {
 
   private updateTransport(): void {
     this.playBtn.textContent = this.audio.paused ? '▶' : '⏸'
-    this.playBtn.setAttribute('aria-label', this.audio.paused ? 'Play' : 'Pause')
+    this.playBtn.setAttribute(
+      'aria-label',
+      this.audio.paused ? 'Play' : 'Pause',
+    )
   }
 
   // ── Queue render ──────────────────────────────────────────────────────
@@ -673,9 +722,14 @@ export class MusicApp {
     if (this.audioCtx) return
     try {
       const Ctx: typeof AudioContext =
-        (window as unknown as { AudioContext: typeof AudioContext; webkitAudioContext?: typeof AudioContext })
-          .AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+        (
+          window as unknown as {
+            AudioContext: typeof AudioContext
+            webkitAudioContext?: typeof AudioContext
+          }
+        ).AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext
       if (!Ctx) return
       this.audioCtx = new Ctx()
       this.analyser = this.audioCtx.createAnalyser()

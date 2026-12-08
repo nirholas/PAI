@@ -103,21 +103,24 @@ interface HotkeyRegistryEntry {
   group?: string
 }
 
+type HotkeyRegistry =
+  | HotkeyRegistryEntry[]
+  | { list?: () => HotkeyRegistryEntry[]; registered?: HotkeyRegistryEntry[] }
+
 /**
  * Try to pull live hotkeys from window.hotkeys (registered by Tranche 1).
  * Returns null if no registry is present or it isn't in an expected shape.
  */
 export function getLiveHotkeys(): ShortcutGroup[] | null {
-  const hk = (window as any).hotkeys
+  const hk = (window as Window & { hotkeys?: HotkeyRegistry }).hotkeys
   if (!hk) return null
-  const list: HotkeyRegistryEntry[] | undefined =
-    typeof hk.list === 'function'
+  const list: HotkeyRegistryEntry[] | undefined = Array.isArray(hk)
+    ? hk
+    : typeof hk.list === 'function'
       ? hk.list()
       : Array.isArray(hk.registered)
         ? hk.registered
-        : Array.isArray(hk)
-          ? (hk as any)
-          : undefined
+        : undefined
   if (!Array.isArray(list) || list.length === 0) return null
 
   const groups = new Map<string, ShortcutGroup>()

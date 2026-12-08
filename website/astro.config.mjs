@@ -31,7 +31,12 @@ export default defineConfig({
       serialize(item) {
         const url = new URL(item.url)
         if (url.pathname === '/') item.priority = 1.0
-        else if (/^\/(apps\/(flash|how-it-works|about|faq|install)|install|how-pai-works)\/?$/.test(url.pathname)) item.priority = 0.9
+        else if (
+          /^\/(apps\/(flash|how-it-works|about|faq|install)|install|how-pai-works)\/?$/.test(
+            url.pathname,
+          )
+        )
+          item.priority = 0.9
         return item
       },
     }),
@@ -39,17 +44,17 @@ export default defineConfig({
 
   // Clean URL redirects: /flash → /apps/flash etc.
   redirects: {
-    '/about':     '/apps/about',
-    '/docs':      '/apps/docs',
-    '/flash':     '/apps/flash',
-    '/terminal':  '/apps/terminal',
-    '/chat':      '/apps/chat',
-    '/security':  '/apps/security',
-    '/verify':    '/apps/verify',
-    '/hardware':  '/apps/hardware',
-    '/press':     '/apps/press',
+    '/about': '/apps/about',
+    '/docs': '/apps/docs',
+    '/flash': '/apps/flash',
+    '/terminal': '/apps/terminal',
+    '/chat': '/apps/chat',
+    '/security': '/apps/security',
+    '/verify': '/apps/verify',
+    '/hardware': '/apps/hardware',
+    '/press': '/apps/press',
     '/changelog': '/apps/changelog',
-    '/faq':       '/apps/faq',
-    '/files':     '/apps/files',
+    '/faq': '/apps/faq',
+    '/files': '/apps/files',
   },
 })

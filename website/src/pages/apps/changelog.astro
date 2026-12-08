@@ -3,20 +3,26 @@ import { getCollection, render } from 'astro:content'
 import ContentApp from '../../layouts/ContentApp.astro'
 
 const allEntries = await getCollection('changelog')
-const sorted = allEntries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const sorted = allEntries.sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+)
 
 const rendered = await Promise.all(
   sorted.map(async (entry) => {
     const { Content } = await render(entry)
     return { entry, Content }
-  })
+  }),
 )
 
 const stable = rendered.filter((r) => r.entry.data.stable !== false)
 const prereleases = rendered.filter((r) => r.entry.data.stable === false)
 
 function formatDate(d: Date) {
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
 }
 ---
 
@@ -78,8 +84,10 @@ function formatDate(d: Date) {
   <h1>Changelog</h1>
   <p>
     Release history for PAI. Pulled from
-    <a href="https://github.com/nirholas/pai/releases" target="_blank" rel="noopener noreferrer"
-      >GitHub Releases</a
+    <a
+      href="https://github.com/nirholas/pai/releases"
+      target="_blank"
+      rel="noopener noreferrer">GitHub Releases</a
     > at build time.
   </p>
 
@@ -87,9 +95,13 @@ function formatDate(d: Date) {
     rendered.length === 0 && (
       <div class="empty-state">
         <p>
-          No releases yet. Run <code>node scripts/build-content.mjs</code> to pull releases from
-          GitHub, or check{' '}
-          <a href="https://github.com/nirholas/pai/releases" target="_blank" rel="noopener noreferrer">
+          No releases yet. Run <code>node scripts/build-content.mjs</code> to
+          pull releases from GitHub, or check{' '}
+          <a
+            href="https://github.com/nirholas/pai/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             GitHub Releases ↗
           </a>
           .
@@ -105,7 +117,10 @@ function formatDate(d: Date) {
           <div class="release-header">
             <div class="release-meta">
               <h2 class="release-version">{entry.data.title}</h2>
-              <time class="release-date" datetime={entry.data.date.toISOString()}>
+              <time
+                class="release-date"
+                datetime={entry.data.date.toISOString()}
+              >
                 {formatDate(entry.data.date)}
               </time>
             </div>

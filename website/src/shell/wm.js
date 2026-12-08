@@ -3,11 +3,7 @@
 
 import { shellBridge } from './bridge.js'
 import { APPS, appUrl } from './apps.js'
-import {
-  tick,
-  open as soundOpen,
-  close as soundClose,
-} from './sound.ts'
+import { tick, open as soundOpen, close as soundClose } from './sound.ts'
 import { hotkeys } from './hotkeys.ts'
 
 const STORAGE_PREFIX = 'pai-wm-'
@@ -115,9 +111,8 @@ function _setFocused(id) {
   if (idx !== -1) _stack.splice(idx, 1)
   _stack.push(id)
   _syncStack()
-  /** @type {HTMLElement|null} */ ;(
-    _windows.get(id)?.el.querySelector('.window-titlebar')
-  )?.focus()
+  /** @type {HTMLElement|null} */
+  _windows.get(id)?.el.querySelector('.window-titlebar')?.focus()
   w.el.classList.remove('focus-flash')
   void w.el.offsetWidth
   w.el.classList.add('focus-flash')
@@ -726,10 +721,15 @@ shellBridge.on('close', (msg) => {
 shellBridge.on('list-windows', (msg) => {
   const w = _windows.get(msg.windowId)
   if (!w) return
-  shellBridge.send(w.iframe, 'windows', { list: wm.list() }, {
-    appId: msg.appId,
-    windowId: msg.windowId,
-  })
+  shellBridge.send(
+    w.iframe,
+    'windows',
+    { list: wm.list() },
+    {
+      appId: msg.appId,
+      windowId: msg.windowId,
+    },
+  )
 })
 
 // Task Manager actions on other windows.

@@ -26,8 +26,19 @@ const DOCS_URL = 'https://docs.pai.direct'
     </div>
 
     <style is:global>
-      html, body { margin: 0; padding: 0; height: 100%; background: #0b0b0f; }
-      iframe { display: block; width: 100vw; height: 100vh; border: 0; }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #0b0b0f;
+      }
+      iframe {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        border: 0;
+      }
       .loader {
         position: fixed;
         inset: 0;
@@ -49,14 +60,20 @@ const DOCS_URL = 'https://docs.pai.direct'
       }
       .loader__text {
         color: #8b8b93;
-        font-family: system-ui, -apple-system, sans-serif;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
         font-size: 0.95rem;
         margin: 0;
       }
       .loader__fallback {
         text-align: center;
         color: #c9c9d1;
-        font-family: system-ui, -apple-system, sans-serif;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
         max-width: 28rem;
         padding: 0 1.5rem;
       }
@@ -66,12 +83,18 @@ const DOCS_URL = 'https://docs.pai.direct'
         color: #7aa2f7;
         text-decoration: none;
       }
-      .loader__fallback a:hover { text-decoration: underline; }
-      @keyframes loader-spin { to { transform: rotate(360deg); } }
+      .loader__fallback a:hover {
+        text-decoration: underline;
+      }
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
     </style>
 
     <script is:inline>
-      (function () {
+      ;(function () {
         var loader = document.getElementById('loader')
         var iframe = document.querySelector('iframe')
         var loaded = false

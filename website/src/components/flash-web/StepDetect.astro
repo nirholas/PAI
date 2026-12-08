@@ -50,10 +50,22 @@
 </section>
 
 <style>
-  .step-panel { display: none; }
-  .step-panel[data-active] { display: block; }
-  .step-desc { color: #aaa; margin-bottom: 1.5rem; }
-  .checks { display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+  .step-panel {
+    display: none;
+  }
+  .step-panel[data-active] {
+    display: block;
+  }
+  .step-desc {
+    color: #aaa;
+    margin-bottom: 1.5rem;
+  }
+  .checks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
   .check-item {
     display: flex;
     align-items: center;
@@ -62,10 +74,25 @@
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.03);
   }
-  .check-icon { font-size: 0.6rem; color: #666; }
-  .check-item.pass .check-icon { color: #22c55e; }
-  .check-item.fail .check-icon { color: #ef4444; }
-  .check-item.warn .check-icon { color: #eab308; }
-  .check-label { flex: 1; font-weight: 500; }
-  .check-value { font-size: 0.85rem; color: #888; }
+  .check-icon {
+    font-size: 0.6rem;
+    color: #666;
+  }
+  .check-item.pass .check-icon {
+    color: #22c55e;
+  }
+  .check-item.fail .check-icon {
+    color: #ef4444;
+  }
+  .check-item.warn .check-icon {
+    color: #eab308;
+  }
+  .check-label {
+    flex: 1;
+    font-weight: 500;
+  }
+  .check-value {
+    font-size: 0.85rem;
+    color: #888;
+  }
 </style>

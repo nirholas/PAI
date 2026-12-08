@@ -8,18 +8,29 @@
  * Run automatically via `prebuild`/`predev` npm scripts.
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'fs'
+import {
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+} from 'fs'
 import { join, basename, extname } from 'path'
 
 const ROOT = new URL('../../', import.meta.url).pathname.replace(/\/$/, '')
 const CONTENT_DOCS = new URL('../src/content/docs/', import.meta.url).pathname
-const CONTENT_CHANGELOG = new URL('../src/content/changelog/', import.meta.url).pathname
+const CONTENT_CHANGELOG = new URL('../src/content/changelog/', import.meta.url)
+  .pathname
 
 mkdirSync(CONTENT_DOCS, { recursive: true })
 mkdirSync(CONTENT_CHANGELOG, { recursive: true })
 
 // Clear Astro's build-time data store so stale content entries don't carry over
-const BUILD_STORE = new URL('../node_modules/.astro/data-store.json', import.meta.url).pathname
+const BUILD_STORE = new URL(
+  '../node_modules/.astro/data-store.json',
+  import.meta.url,
+).pathname
 if (existsSync(BUILD_STORE)) {
   rmSync(BUILD_STORE)
   console.log('[build-content] cleared node_modules/.astro/data-store.json')
@@ -58,27 +69,48 @@ ${clean}`
 
 const DOCS_DIR = join(ROOT, 'docs')
 const DOC_META = {
-  'architecture.md': { title: 'Architecture', section: 'Reference', order: 2, desc: 'PAI system architecture, boot sequence, and component overview.' },
-  'USB-FLASHING.md': { title: 'USB Flashing Guide', section: 'Guides', order: 6, desc: 'Detailed instructions for flashing PAI to a USB drive.' },
-  'editions.md': { title: 'Editions', section: 'Reference', order: 11, desc: 'PAI Desktop, Web, and ARM64 edition differences.' },
+  'architecture.md': {
+    title: 'Architecture',
+    section: 'Reference',
+    order: 2,
+    desc: 'PAI system architecture, boot sequence, and component overview.',
+  },
+  'USB-FLASHING.md': {
+    title: 'USB Flashing Guide',
+    section: 'Guides',
+    order: 6,
+    desc: 'Detailed instructions for flashing PAI to a USB drive.',
+  },
+  'editions.md': {
+    title: 'Editions',
+    section: 'Reference',
+    order: 11,
+    desc: 'PAI Desktop, Web, and ARM64 edition differences.',
+  },
 }
 
 if (existsSync(DOCS_DIR)) {
   const files = readdirSync(DOCS_DIR).filter(
-    (f) => f.endsWith('.md') && !['BUILD-PLAN.md', 'LANDING-PAGE.md'].includes(f)
+    (f) =>
+      f.endsWith('.md') && !['BUILD-PLAN.md', 'LANDING-PAGE.md'].includes(f),
   )
 
   for (const file of files) {
     const meta = DOC_META[file]
     if (!meta) continue
 
-    const slug = file.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
+    const slug = file
+      .toLowerCase()
+      .replace(/\.md$/, '')
+      .replace(/[^a-z0-9]+/g, '-')
     const outPath = join(CONTENT_DOCS, `${slug}.md`)
 
     // Don't overwrite hand-crafted seed files that have more detail
     const handcrafted = ['architecture.md', 'usb-flashing.md']
     if (handcrafted.includes(`${slug}.md`) && existsSync(outPath)) {
-      console.log(`[build-content] skipping ${slug}.md (hand-crafted seed exists)`)
+      console.log(
+        `[build-content] skipping ${slug}.md (hand-crafted seed exists)`,
+      )
       continue
     }
 
@@ -138,10 +170,15 @@ async function fetchReleases() {
   }
 
   try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, { headers })
+    const res = await fetch(
+      `https://api.github.com/repos/${REPO}/releases?per_page=20`,
+      { headers },
+    )
     if (!res.ok) {
       const body = await res.text().catch(() => '')
-      throw new Error(`HTTP ${res.status}${body ? `: ${body.slice(0, 160)}` : ''}`)
+      throw new Error(
+        `HTTP ${res.status}${body ? `: ${body.slice(0, 160)}` : ''}`,
+      )
     }
     const releases = await res.json()
     return releases.map((r) => ({
@@ -183,7 +220,9 @@ if (releases.length > 0) {
   const placeholderPath = join(CONTENT_CHANGELOG, 'v0-1-0.md')
   if (existsSync(placeholderPath) && releases.length > 0) {
     import('fs').then(({ unlinkSync }) => {
-      try { unlinkSync(placeholderPath) } catch {}
+      try {
+        unlinkSync(placeholderPath)
+      } catch {}
     })
   }
 }

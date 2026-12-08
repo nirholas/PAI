@@ -684,9 +684,10 @@ export function initTopbar() {
   const timeEl = document.getElementById('tb-time')
   const clockEl = document.getElementById('tb-clock')
   const locale = navigator.language || 'en-US'
-  const _tzName = new Intl.DateTimeFormat(locale, { timeZoneName: 'short' })
-    .formatToParts(new Date())
-    .find((p) => p.type === 'timeZoneName')?.value || ''
+  const _tzName =
+    new Intl.DateTimeFormat(locale, { timeZoneName: 'short' })
+      .formatToParts(new Date())
+      .find((p) => p.type === 'timeZoneName')?.value || ''
   function refreshClock() {
     const now = new Date()
     const hhmm = now.toLocaleTimeString(locale, {

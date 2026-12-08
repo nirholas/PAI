@@ -146,9 +146,8 @@ export function getEnvInfo(): EnvInfo {
   const br = detectBrowser(ua)
   const arch = detectArch(ua)
   const mem = (performance as unknown as { memory?: MemoryInfo }).memory
-  const conn = (
-    navigator as unknown as { connection?: NetworkInformation }
-  ).connection
+  const conn = (navigator as unknown as { connection?: NetworkInformation })
+    .connection
 
   return {
     osName: os.name,

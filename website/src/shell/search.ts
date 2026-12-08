@@ -4,7 +4,7 @@
 // wm.list()), and built-in system commands. Arrow keys navigate, Enter runs,
 // Esc closes.
 
-import { APPS, appUrl } from './apps.js'
+import { APPS } from './apps.js'
 import { wm } from './wm.js'
 import { tick, open as soundOpen, close as soundClose } from './sound.ts'
 
@@ -59,7 +59,8 @@ export async function searchDocs(query: string, limit = 6): Promise<Result[]> {
   const terms = q.split(/\s+/).filter(Boolean)
   const results: Result[] = []
   for (const e of entries) {
-    const hay = `${e.title} ${e.section} ${e.description} ${e.excerpt}`.toLowerCase()
+    const hay =
+      `${e.title} ${e.section} ${e.description} ${e.excerpt}`.toLowerCase()
     if (terms.every((t) => hay.includes(t))) {
       results.push({
         id: `doc:${e.id}`,
@@ -155,8 +156,13 @@ function windowResults(q: string): Result[] {
       category: 'Windows',
       score: score || 20,
       action: () => {
-        if (w.minimized && (wm as unknown as { unminimize?: (id: string) => void }).unminimize) {
-          ;(wm as unknown as { unminimize: (id: string) => void }).unminimize(w.id)
+        if (
+          w.minimized &&
+          (wm as unknown as { unminimize?: (id: string) => void }).unminimize
+        ) {
+          ;(wm as unknown as { unminimize: (id: string) => void }).unminimize(
+            w.id,
+          )
         } else {
           wm.focus(w.id)
         }
@@ -378,7 +384,9 @@ function render(): void {
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (m) => {
     return (
-      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m] ?? m
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[
+        m
+      ] ?? m
     )
   })
 }
@@ -401,13 +409,13 @@ function runSearch(raw: string): void {
   if (!q) {
     // show a default palette: all apps + commands
     results = [
-      ...appResults('').slice(0, 8).map((r) => ({ ...r, score: 10 })),
+      ...appResults('')
+        .slice(0, 8)
+        .map((r) => ({ ...r, score: 10 })),
       ...SYSTEM_COMMANDS.map((cmd) => ({
         id: `sys:${cmd.id}`,
         title: cmd.title,
-        subtitle: cmd.hotkey
-          ? `${cmd.subtitle} — ${cmd.hotkey}`
-          : cmd.subtitle,
+        subtitle: cmd.hotkey ? `${cmd.subtitle} — ${cmd.hotkey}` : cmd.subtitle,
         category: 'System' as Category,
         score: 5,
         icon: null,
@@ -415,11 +423,7 @@ function runSearch(raw: string): void {
       })),
     ]
   } else {
-    results = [
-      ...appResults(q),
-      ...windowResults(q),
-      ...systemResults(q),
-    ]
+    results = [...appResults(q), ...windowResults(q), ...systemResults(q)]
   }
   _results = rank(results)
   _selectedIdx = 0
@@ -496,7 +500,11 @@ export function initSpotlight(): void {
 }
 
 if (typeof window !== 'undefined') {
-  ;(window as unknown as { __spotlight: { open: () => void; close: () => void; toggle: () => void } }).__spotlight = {
+  ;(
+    window as unknown as {
+      __spotlight: { open: () => void; close: () => void; toggle: () => void }
+    }
+  ).__spotlight = {
     open: openSpotlight,
     close: closeSpotlight,
     toggle: toggleSpotlight,

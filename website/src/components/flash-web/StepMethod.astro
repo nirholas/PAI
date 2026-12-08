@@ -15,21 +15,39 @@
   <p class="step-desc">How would you like to write PAI to your USB drive?</p>
 
   <div class="method-grid">
-    <button class="method-card method-card--recommended" id="method-quick" data-method="quick">
+    <button
+      class="method-card method-card--recommended"
+      id="method-quick"
+      data-method="quick"
+    >
       <span class="method-badge">Recommended</span>
       <h3>Quick — Copy &amp; Run</h3>
-      <p>Get a single command tailored to your OS. Paste it in your terminal and you're done.</p>
+      <p>
+        Get a single command tailored to your OS. Paste it in your terminal and
+        you're done.
+      </p>
     </button>
 
-    <button class="method-card method-card--experimental" id="method-webusb" data-method="webusb" hidden>
+    <button
+      class="method-card method-card--experimental"
+      id="method-webusb"
+      data-method="webusb"
+      hidden
+    >
       <span class="method-badge method-badge--experimental">Experimental</span>
       <h3>In-Browser WebUSB Write</h3>
-      <p>Write directly from your browser — no terminal needed. Chromium only, Linux works best.</p>
+      <p>
+        Write directly from your browser — no terminal needed. Chromium only,
+        Linux works best.
+      </p>
     </button>
 
     <button class="method-card" id="method-manual" data-method="manual">
       <h3>Manual Instructions</h3>
-      <p>Follow the full documentation for your platform with step-by-step details.</p>
+      <p>
+        Follow the full documentation for your platform with step-by-step
+        details.
+      </p>
     </button>
   </div>
 
@@ -58,7 +76,9 @@
     text-align: left;
     cursor: pointer;
     font: inherit;
-    transition: border-color 0.15s, background 0.15s;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
   }
   .method-card:hover {
     background: rgba(255, 255, 255, 0.06);
@@ -74,8 +94,15 @@
   .method-card--experimental {
     border-color: rgba(234, 179, 8, 0.3);
   }
-  .method-card h3 { margin: 0; font-size: 1.05rem; }
-  .method-card p { margin: 0; font-size: 0.85rem; color: #aaa; }
+  .method-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .method-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #aaa;
+  }
   .method-badge {
     position: absolute;
     top: -10px;

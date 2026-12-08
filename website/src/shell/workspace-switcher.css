@@ -10,7 +10,9 @@
   pointer-events: none;
 }
 
-.ws-switcher[hidden] { display: none; }
+.ws-switcher[hidden] {
+  display: none;
+}
 
 .ws-switcher__backdrop {
   position: absolute;
@@ -23,7 +25,9 @@
   pointer-events: auto;
 }
 
-.ws-switcher.is-open .ws-switcher__backdrop { opacity: 1; }
+.ws-switcher.is-open .ws-switcher__backdrop {
+  opacity: 1;
+}
 
 .ws-switcher__panel {
   position: relative;

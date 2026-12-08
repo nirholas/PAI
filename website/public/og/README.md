@@ -2,15 +2,15 @@
 
 Place 1200×630 PNG files here — one per app plus `default.png` and `home.png`.
 
-| File | Used by |
-|------|---------|
-| `home.png` | `/` homepage |
-| `default.png` | Any app without a dedicated image |
-| `flash.png` | `/apps/flash` |
-| `docs.png` | `/apps/docs` |
-| `security.png` | `/apps/security` |
-| `verify.png` | `/apps/verify` |
-| `about.png` | `/apps/about` |
+| File           | Used by                           |
+| -------------- | --------------------------------- |
+| `home.png`     | `/` homepage                      |
+| `default.png`  | Any app without a dedicated image |
+| `flash.png`    | `/apps/flash`                     |
+| `docs.png`     | `/apps/docs`                      |
+| `security.png` | `/apps/security`                  |
+| `verify.png`   | `/apps/verify`                    |
+| `about.png`    | `/apps/about`                     |
 
 ## Generation (Path B, post-launch)
 

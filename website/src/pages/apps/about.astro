@@ -22,8 +22,12 @@ import ContentApp from '../../layouts/ContentApp.astro'
     >
       View on GitHub ↗
     </a>
-    <a href="/apps/how-it-works" class="sb-link" style="font-size:0.8125rem">How PAI works →</a>
-    <a href="/apps/docs" class="sb-link" style="font-size:0.8125rem">Documentation →</a>
+    <a href="/apps/how-it-works" class="sb-link" style="font-size:0.8125rem"
+      >How PAI works →</a
+    >
+    <a href="/apps/docs" class="sb-link" style="font-size:0.8125rem"
+      >Documentation →</a
+    >
     <a href="/apps/faq" class="sb-link" style="font-size:0.8125rem">FAQ →</a>
   </nav>
 
@@ -82,11 +86,15 @@ import ContentApp from '../../layouts/ContentApp.astro'
           <span class="hero-mock-dock-item"></span>
         </div>
       </div>
-      <p class="hero-screenshot-caption">PAI desktop (Sway + Waybar + PAI UI)</p>
+      <p class="hero-screenshot-caption">
+        PAI desktop (Sway + Waybar + PAI UI)
+      </p>
     </div>
 
     <div class="cta-row">
-      <button class="btn btn--primary" data-open-app="Flash">Download PAI</button>
+      <button class="btn btn--primary" data-open-app="Flash"
+        >Download PAI</button
+      >
       <button class="btn" data-open-app="Verify">Verify ISO</button>
       <a
         href="https://github.com/nirholas/pai"
@@ -103,19 +111,25 @@ import ContentApp from '../../layouts/ContentApp.astro'
   <section id="what-pai-is">
     <h2>What PAI is</h2>
     <p>
-      PAI is a <strong>bootable live USB operating system</strong> built on Debian 12
-      that gives you a private, portable AI workstation. Plug it into any x86-64 PC, boot from USB,
-      and you have a complete AI environment that leaves no trace behind.
+      PAI is a <strong>bootable live USB operating system</strong> built on Debian
+      12 that gives you a private, portable AI workstation. Plug it into any x86-64
+      PC, boot from USB, and you have a complete AI environment that leaves no trace
+      behind.
     </p>
     <p>
-      Like <a href="https://tails.net" target="_blank" rel="noopener noreferrer">Tails</a> is to
-      privacy-focused browsing, PAI is to <strong>private AI</strong>. It combines the amnesic,
-      leave-no-trace philosophy of Tails with the power of local large language models running via{' '}
-      <a href="https://ollama.com" target="_blank" rel="noopener noreferrer">Ollama</a>.
+      Like <a href="https://tails.net" target="_blank" rel="noopener noreferrer"
+        >Tails</a
+      > is to privacy-focused browsing, PAI is to <strong>private AI</strong>.
+      It combines the amnesic, leave-no-trace philosophy of Tails with the power
+      of local large language models running via{' '}
+      <a href="https://ollama.com" target="_blank" rel="noopener noreferrer"
+        >Ollama</a
+      >.
     </p>
     <p>
-      Your conversations exist only in RAM while PAI is running. Shut down, and they're gone — no
-      logs, no history, no server-side copies. The machine doesn't even know PAI was there.
+      Your conversations exist only in RAM while PAI is running. Shut down, and
+      they're gone — no logs, no history, no server-side copies. The machine
+      doesn't even know PAI was there.
     </p>
   </section>
 
@@ -126,43 +140,45 @@ import ContentApp from '../../layouts/ContentApp.astro'
       <li>
         <span class="fi" aria-hidden="true">🤖</span>
         <div>
-          <strong>Offline AI assistant</strong> — Ollama runs Llama, Mistral, Phi, Gemma, and 100+
-          models locally. No API keys, no cloud, no data leaving your machine.
+          <strong>Offline AI assistant</strong> — Ollama runs Llama, Mistral, Phi,
+          Gemma, and 100+ models locally. No API keys, no cloud, no data leaving your
+          machine.
         </div>
       </li>
       <li>
         <span class="fi" aria-hidden="true">🔒</span>
         <div>
-          <strong>Privacy-hardened environment</strong> — MAC spoofing on every boot, UFW firewall
-          denying all inbound connections, optional Tor routing.
+          <strong>Privacy-hardened environment</strong> — MAC spoofing on every boot,
+          UFW firewall denying all inbound connections, optional Tor routing.
         </div>
       </li>
       <li>
         <span class="fi" aria-hidden="true">🖥️</span>
         <div>
-          <strong>Complete desktop</strong> — Sway (Wayland tiling WM), Firefox ESR, terminal (foot),
-          file manager, text editor. Everything you need, nothing you don't.
+          <strong>Complete desktop</strong> — Sway (Wayland tiling WM), Firefox ESR,
+          terminal (foot), file manager, text editor. Everything you need, nothing
+          you don't.
         </div>
       </li>
       <li>
         <span class="fi" aria-hidden="true">💾</span>
         <div>
-          <strong>Zero installation</strong> — boots entirely from USB into RAM. Nothing touches the
-          host machine's hard drive.
+          <strong>Zero installation</strong> — boots entirely from USB into RAM. Nothing
+          touches the host machine's hard drive.
         </div>
       </li>
       <li>
         <span class="fi" aria-hidden="true">🔑</span>
         <div>
-          <strong>Crypto wallets</strong> — Electrum (Bitcoin) and Monero wallet pre-configured with
-          sane privacy defaults.
+          <strong>Crypto wallets</strong> — Electrum (Bitcoin) and Monero wallet pre-configured
+          with sane privacy defaults.
         </div>
       </li>
       <li>
         <span class="fi" aria-hidden="true">🛡️</span>
         <div>
-          <strong>Encrypted persistence (opt-in)</strong> — save AI models, SSH keys, and chat
-          history to a LUKS2-encrypted partition on the USB across sessions.
+          <strong>Encrypted persistence (opt-in)</strong> — save AI models, SSH keys,
+          and chat history to a LUKS2-encrypted partition on the USB across sessions.
         </div>
       </li>
     </ul>
@@ -173,25 +189,28 @@ import ContentApp from '../../layouts/ContentApp.astro'
     <h2>Who it's for</h2>
     <ul>
       <li>
-        <strong>Privacy-conscious users</strong> who want to use AI without sending prompts to
-        corporate servers.
+        <strong>Privacy-conscious users</strong> who want to use AI without sending
+        prompts to corporate servers.
       </li>
       <li>
-        <strong>Journalists and researchers</strong> who work with sensitive sources and documents.
+        <strong>Journalists and researchers</strong> who work with sensitive sources
+        and documents.
       </li>
       <li>
-        <strong>Security professionals</strong> who need an isolated, trusted environment for
-        sensitive analysis.
+        <strong>Security professionals</strong> who need an isolated, trusted environment
+        for sensitive analysis.
       </li>
       <li>
-        <strong>Crypto users</strong> who want to manage wallets on a network-isolated machine.
+        <strong>Crypto users</strong> who want to manage wallets on a network-isolated
+        machine.
       </li>
       <li>
-        <strong>Travelers</strong> who want to use AI on any computer without leaving traces.
+        <strong>Travelers</strong> who want to use AI on any computer without leaving
+        traces.
       </li>
       <li>
-        <strong>Developers</strong> who want to experiment with local LLMs without cloud
-        dependencies or costs.
+        <strong>Developers</strong> who want to experiment with local LLMs without
+        cloud dependencies or costs.
       </li>
     </ul>
   </section>
@@ -199,27 +218,31 @@ import ContentApp from '../../layouts/ContentApp.astro'
   <!-- What it's not -->
   <section id="what-its-not">
     <h2>What it's not</h2>
-    <p>PAI raises the cost of surveillance significantly, but informed expectations matter:</p>
+    <p>
+      PAI raises the cost of surveillance significantly, but informed
+      expectations matter:
+    </p>
     <ul>
       <li>
-        <strong>Not a GPU rig</strong> — CPU-only inference. Expect 5–20 tokens/sec for 7B models.
-        Fast enough for most tasks; use smaller models for speed.
+        <strong>Not a GPU rig</strong> — CPU-only inference. Expect 5–20 tokens/sec
+        for 7B models. Fast enough for most tasks; use smaller models for speed.
       </li>
       <li>
-        <strong>Not Tails</strong> — Tails routes everything through Tor by default. PAI makes Tor
-        opt-in. PAI's focus is private AI, not anonymous browsing — though you can combine both.
+        <strong>Not Tails</strong> — Tails routes everything through Tor by default.
+        PAI makes Tor opt-in. PAI's focus is private AI, not anonymous browsing —
+        though you can combine both.
       </li>
       <li>
-        <strong>Not a permanent install</strong> — PAI is a live system. It boots from USB. No
-        traditional hard drive installation.
+        <strong>Not a permanent install</strong> — PAI is a live system. It boots
+        from USB. No traditional hard drive installation.
       </li>
       <li>
-        <strong>Not protection against physical attacks</strong> — hardware keyloggers, compromised
-        BIOS/UEFI firmware, and cold boot attacks are out of scope.
+        <strong>Not protection against physical attacks</strong> — hardware keyloggers,
+        compromised BIOS/UEFI firmware, and cold boot attacks are out of scope.
       </li>
       <li>
-        <strong>Not cloud AI</strong> — you get what runs on your hardware. Local models are
-        powerful and improving rapidly, but they're not GPT-4.
+        <strong>Not cloud AI</strong> — you get what runs on your hardware. Local
+        models are powerful and improving rapidly, but they're not GPT-4.
       </li>
     </ul>
   </section>
@@ -228,8 +251,11 @@ import ContentApp from '../../layouts/ContentApp.astro'
   <div class="cta-row cta-row--bottom">
     <button class="btn btn--primary" data-open-app="Flash">Download PAI</button>
     <button class="btn" data-open-app="Verify">Verify ISO</button>
-    <a href="https://github.com/nirholas/pai" class="btn" target="_blank" rel="noopener noreferrer"
-      >View on GitHub ↗</a
+    <a
+      href="https://github.com/nirholas/pai"
+      class="btn"
+      target="_blank"
+      rel="noopener noreferrer">View on GitHub ↗</a
     >
   </div>
 </ContentApp>

@@ -54,18 +54,21 @@ function _render() {
     <span class="dock-sep" role="separator" aria-hidden="true"></span>
   `
 
-  html += _pinned.map((id) => {
-    const app = APPS[id]
-    const label = app?.title ?? id
-    const color = APP_COLORS[id] ?? '#7aa2f7'
-    const run = running.get(id)
-    const wins = runningByApp.get(id) ?? []
-    const isFoc = run?.focused && !run?.minimized
-    const isRun = !!run && !run.minimized
-    const count = wins.length
-    const countBadge =
-      count > 1 ? `<span class="dock-icon-badge" aria-hidden="true">${count}</span>` : ''
-    return `
+  html += _pinned
+    .map((id) => {
+      const app = APPS[id]
+      const label = app?.title ?? id
+      const color = APP_COLORS[id] ?? '#7aa2f7'
+      const run = running.get(id)
+      const wins = runningByApp.get(id) ?? []
+      const isFoc = run?.focused && !run?.minimized
+      const isRun = !!run && !run.minimized
+      const count = wins.length
+      const countBadge =
+        count > 1
+          ? `<span class="dock-icon-badge" aria-hidden="true">${count}</span>`
+          : ''
+      return `
       <button class="dock-icon${isFoc ? ' dock-icon--focused' : ''}${isRun ? ' dock-icon--running' : ''}"
               data-app="${id}"
               data-pinned="1"
@@ -76,7 +79,8 @@ function _render() {
         ${countBadge}
       </button>
     `
-  }).join('')
+    })
+    .join('')
 
   if (extra.length) {
     html += '<span class="dock-sep" role="separator" aria-hidden="true"></span>'
@@ -197,7 +201,10 @@ function _showPreview(btn, appId) {
   const pr = previewEl.getBoundingClientRect()
   const left = Math.max(
     8,
-    Math.min(window.innerWidth - pr.width - 8, rect.left + rect.width / 2 - pr.width / 2),
+    Math.min(
+      window.innerWidth - pr.width - 8,
+      rect.left + rect.width / 2 - pr.width / 2,
+    ),
   )
   const top = Math.max(8, rect.top - pr.height - 10)
   previewEl.style.left = `${left}px`
@@ -272,8 +279,17 @@ function _onContext(e) {
     { ctx: 'open', label: running ? 'Show' : 'Open' },
     { ctx: 'new-window', label: 'New window' },
     { ctx: 'newtab', label: 'Open in new tab' },
-    running ? { ctx: 'close-all', label: `Close all ${wins.length > 1 ? `(${wins.length})` : ''}`.trim() } : null,
-    { ctx: pinned ? 'unpin' : 'pin', label: pinned ? 'Unpin from dock' : 'Pin to dock' },
+    running
+      ? {
+          ctx: 'close-all',
+          label:
+            `Close all ${wins.length > 1 ? `(${wins.length})` : ''}`.trim(),
+        }
+      : null,
+    {
+      ctx: pinned ? 'unpin' : 'pin',
+      label: pinned ? 'Unpin from dock' : 'Pin to dock',
+    },
     { ctx: 'sep' },
     { ctx: 'about-app', label: `About ${label}` },
   ].filter(Boolean)
@@ -390,7 +406,11 @@ export function initDock() {
   // Dismiss context menu on outside click
   document.addEventListener('click', (e) => {
     if (_ctxMenu && !_ctxMenu.contains(e.target)) _dismissCtx()
-    if (_preview && !_preview.contains(e.target) && !e.target.closest?.('.dock-icon')) {
+    if (
+      _preview &&
+      !_preview.contains(e.target) &&
+      !e.target.closest?.('.dock-icon')
+    ) {
       _dismissPreview()
     }
   })

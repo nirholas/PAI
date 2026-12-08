@@ -45,7 +45,10 @@ function readPersisted(name: PermissionName): PermissionDecision | null {
   }
 }
 
-function writePersisted(name: PermissionName, decision: 'allow-always' | 'deny'): void {
+function writePersisted(
+  name: PermissionName,
+  decision: 'allow-always' | 'deny',
+): void {
   try {
     localStorage.setItem(storageKey(name), decision)
   } catch {}
@@ -173,17 +176,21 @@ function promptUser(
       if (e.key === 'Escape') close('deny')
     }
 
-    overlay.querySelectorAll<HTMLButtonElement>('.pai-perm-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const c = btn.dataset.choice as PermissionDecision
-        close(c)
+    overlay
+      .querySelectorAll<HTMLButtonElement>('.pai-perm-btn')
+      .forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = btn.dataset.choice as PermissionDecision
+          close(c)
+        })
       })
-    })
 
     document.addEventListener('keydown', onKey)
     document.body.appendChild(overlay)
 
-    const first = overlay.querySelector<HTMLButtonElement>('.pai-perm-btn--primary')
+    const first = overlay.querySelector<HTMLButtonElement>(
+      '.pai-perm-btn--primary',
+    )
     first?.focus()
   })
 }

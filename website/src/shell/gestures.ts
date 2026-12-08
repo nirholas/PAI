@@ -8,7 +8,11 @@
 type WM = {
   switchWorkspace: (n: number) => void
   getActiveWorkspace: () => number
+  focus?: (windowId: string) => void
 }
+
+/** The shell exposes its window manager on window.__wm (set in Shell.astro). */
+type WMHost = Window & { __wm?: WM }
 
 function shouldEnable(): boolean {
   try {
@@ -21,7 +25,7 @@ function shouldEnable(): boolean {
 }
 
 function getWM(): WM | null {
-  const wm = (window as any).__wm
+  const wm = (window as WMHost).__wm
   if (!wm) return null
   if (typeof wm.switchWorkspace !== 'function') return null
   return wm
@@ -35,7 +39,9 @@ type ThreeFingerStart = { x: number; y: number; t: number } | null
 let threeStart: ThreeFingerStart = null
 
 function centroid(touches: TouchList): { x: number; y: number } {
-  let x = 0, y = 0, n = touches.length
+  let x = 0,
+    y = 0,
+    n = touches.length
   for (let i = 0; i < n; i++) {
     x += touches[i].clientX
     y += touches[i].clientY
@@ -59,7 +65,10 @@ function onTouchStart(e: TouchEvent): void {
     const startCy = c.y
     const onEnd = (): void => {
       document.removeEventListener('touchend', onEnd)
-      const target = document.elementFromPoint(startCx, startCy) as HTMLElement | null
+      const target = document.elementFromPoint(
+        startCx,
+        startCy,
+      ) as HTMLElement | null
       if (!target) return
       target.dispatchEvent(
         new MouseEvent('contextmenu', {
@@ -80,7 +89,8 @@ function onTouchEnd(e: TouchEvent): void {
 
   // Use any ended touch + remaining ones to compute approximate centroid delta.
   const touches = e.changedTouches
-  let x = 0, y = 0
+  let x = 0,
+    y = 0
   for (let i = 0; i < touches.length; i++) {
     x += touches[i].clientX
     y += touches[i].clientY
@@ -105,7 +115,8 @@ function onTouchEnd(e: TouchEvent): void {
 function switchWS(dir: 'left' | 'right'): void {
   const wm = getWM()
   if (!wm) return
-  const cur = typeof wm.getActiveWorkspace === 'function' ? wm.getActiveWorkspace() : 1
+  const cur =
+    typeof wm.getActiveWorkspace === 'function' ? wm.getActiveWorkspace() : 1
   let next = dir === 'right' ? cur + 1 : cur - 1
   if (next < 1) next = 4
   if (next > 4) next = 1
@@ -121,9 +132,7 @@ function openOverview(): void {
   const layer = document.getElementById('wm-layer')
   if (!layer) return
 
-  const windows = Array.from(
-    layer.querySelectorAll<HTMLElement>('.window'),
-  )
+  const windows = Array.from(layer.querySelectorAll<HTMLElement>('.window'))
   if (!windows.length) return
 
   injectOverviewStyles()
@@ -147,7 +156,7 @@ function openOverview(): void {
     `
     card.addEventListener('click', () => {
       closeOverview()
-      const wm = (window as any).__wm
+      const wm = (window as WMHost).__wm
       if (wm && typeof wm.focus === 'function') wm.focus(id)
     })
     grid.appendChild(card)
@@ -240,7 +249,8 @@ let pinchStart: number | null = null
 const DESKTOP_SEL = '.shell__desktop'
 
 function distance(touches: TouchList): number {
-  const a = touches[0], b = touches[1]
+  const a = touches[0],
+    b = touches[1]
   return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
 }
 

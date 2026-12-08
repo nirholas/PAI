@@ -64,9 +64,7 @@ function buildMenu(items: Array<MenuItem | null>): HTMLUListElement {
 
   ul.addEventListener('keydown', (e) => {
     const focusable = [
-      ...ul.querySelectorAll<HTMLLIElement>(
-        ':scope > .context-menu__item',
-      ),
+      ...ul.querySelectorAll<HTMLLIElement>(':scope > .context-menu__item'),
     ]
     const cur = focusable.indexOf(document.activeElement as HTMLLIElement)
     if (e.key === 'ArrowDown') {
@@ -103,9 +101,7 @@ function siteMenu(): Array<MenuItem | null> {
   const path = window.location.pathname
   const onHome = path === '/' || path === ''
   return [
-    ...(onHome
-      ? []
-      : [{ label: 'PAI home', href: '/' } as MenuItem, null]),
+    ...(onHome ? [] : [{ label: 'PAI home', href: '/' } as MenuItem, null]),
     { label: 'How PAI works', href: '/how-pai-works' },
     { label: 'Install PAI', href: '/install' },
     { label: 'Documentation \u2197', href: 'https://docs.pai.direct' },
@@ -125,7 +121,11 @@ export function initSiteMenu(): void {
     if (!target) return
 
     // Let form controls keep the native menu (paste, spell-check, etc.)
-    if (target.closest('input, textarea, [contenteditable=""], [contenteditable="true"]')) {
+    if (
+      target.closest(
+        'input, textarea, [contenteditable=""], [contenteditable="true"]',
+      )
+    ) {
       return
     }
 

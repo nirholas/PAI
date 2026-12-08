@@ -16,13 +16,15 @@ const px = 16 // each "pixel" renders as 16×16 CSS px
 const width = rows[0].length * px
 const height = rows.length * px
 
-const rects = rows.flatMap((row, y) =>
-  [...row].map((ch, x) =>
-    ch === '#'
-      ? `<rect x="${x * px}" y="${y * px}" width="${px}" height="${px}"/>`
-      : '',
-  ),
-).join('')
+const rects = rows
+  .flatMap((row, y) =>
+    [...row].map((ch, x) =>
+      ch === '#'
+        ? `<rect x="${x * px}" y="${y * px}" width="${px}" height="${px}"/>`
+        : '',
+    ),
+  )
+  .join('')
 ---
 
 <SitePage
@@ -37,9 +39,7 @@ const rects = rows.flatMap((row, y) =>
     />
 
     <h1>This page doesn't exist.</h1>
-    <p class="hint">
-      The link may be broken, or the page may have moved.
-    </p>
+    <p class="hint">The link may be broken, or the page may have moved.</p>
 
     <div class="actions">
       <a class="btn btn--primary" href="/">Go home</a>
@@ -57,7 +57,8 @@ const rects = rows.flatMap((row, y) =>
     gap: 24px;
     padding: 64px 16px 32px;
     color: #e0e0e0;
-    font-family: 'PixelOperator', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family:
+      'PixelOperator', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   .glyph {
@@ -103,7 +104,10 @@ const rects = rows.flatMap((row, y) =>
     text-decoration: none;
     font-size: 0.9375rem;
     font-family: inherit;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
   }
   .btn:hover {
     background: #1c1c2b;

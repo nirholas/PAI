@@ -9,35 +9,35 @@
 
 ## Brand Palette
 
-| Role      | Hex       | Usage                        |
-|-----------|-----------|------------------------------|
-| Red       | `#D62828` | Danger / Flash / action apps |
-| Blue      | `#1B4FFF` | Info / About / Verify        |
-| Pink      | `#EC4899` | Chat / social                |
-| Yellow    | `#D97706` | Security / warnings          |
-| Dark      | `#18181B` | Terminal / system            |
-| Green     | `#16A34A` | Docs / Changelog             |
-| Teal      | `#0F766E` | Files / neutral              |
-| Purple    | `#7C3AED` | Hardware / advanced          |
+| Role   | Hex       | Usage                        |
+| ------ | --------- | ---------------------------- |
+| Red    | `#D62828` | Danger / Flash / action apps |
+| Blue   | `#1B4FFF` | Info / About / Verify        |
+| Pink   | `#EC4899` | Chat / social                |
+| Yellow | `#D97706` | Security / warnings          |
+| Dark   | `#18181B` | Terminal / system            |
+| Green  | `#16A34A` | Docs / Changelog             |
+| Teal   | `#0F766E` | Files / neutral              |
+| Purple | `#7C3AED` | Hardware / advanced          |
 
 ## Current Icons (v1 stubs)
 
 These are placeholder tiles — solid color + first letter in Courier New. Contributions to replace them with proper pixel art are welcome.
 
-| App        | File              | Color     | Target art               |
-|------------|-------------------|-----------|--------------------------|
-| about      | `about.svg`       | `#1B4FFF` | Info circle pixel-art    |
-| docs       | `docs.svg`        | `#16A34A` | Open book                |
-| flash      | `flash.svg`       | `#D62828` | USB stick / lightning    |
-| terminal   | `terminal.svg`    | `#18181B` | `>_` prompt              |
-| chat       | `chat.svg`        | `#EC4899` | Speech bubble            |
-| security   | `security.svg`    | `#D97706` | Shield / lock            |
-| verify     | `verify.svg`      | `#0891B2` | Checkmark / seal         |
-| hardware   | `hardware.svg`    | `#7C3AED` | CPU / chip               |
-| press      | `press.svg`       | `#BE185D` | Camera / press badge     |
-| changelog  | `changelog.svg`   | `#059669` | Scroll / list            |
-| faq        | `faq.svg`         | `#E11D48` | `?` mark                 |
-| files      | `files.svg`       | `#0F766E` | Folder                   |
+| App       | File            | Color     | Target art            |
+| --------- | --------------- | --------- | --------------------- |
+| about     | `about.svg`     | `#1B4FFF` | Info circle pixel-art |
+| docs      | `docs.svg`      | `#16A34A` | Open book             |
+| flash     | `flash.svg`     | `#D62828` | USB stick / lightning |
+| terminal  | `terminal.svg`  | `#18181B` | `>_` prompt           |
+| chat      | `chat.svg`      | `#EC4899` | Speech bubble         |
+| security  | `security.svg`  | `#D97706` | Shield / lock         |
+| verify    | `verify.svg`    | `#0891B2` | Checkmark / seal      |
+| hardware  | `hardware.svg`  | `#7C3AED` | CPU / chip            |
+| press     | `press.svg`     | `#BE185D` | Camera / press badge  |
+| changelog | `changelog.svg` | `#059669` | Scroll / list         |
+| faq       | `faq.svg`       | `#E11D48` | `?` mark              |
+| files     | `files.svg`     | `#0F766E` | Folder                |
 
 ## Contributing an Icon
 

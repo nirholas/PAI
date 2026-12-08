@@ -19,10 +19,31 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
     />
     <link rel="icon" type="image/svg+xml" href="/icons/chat.svg" />
     <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { height: 100%; font-family: system-ui, sans-serif; background: #0f0f1a; color: #e0e0e0; }
-      body { display: flex; flex-direction: column; overflow: hidden; }
-      #app-root { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: system-ui, sans-serif;
+        background: #0f0f1a;
+        color: #e0e0e0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      #app-root {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
 
       /* ── Replay banner ── */
       .replay-banner {
@@ -35,7 +56,9 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         flex-shrink: 0;
         letter-spacing: 0.01em;
       }
-      .replay-banner strong { font-weight: 600; }
+      .replay-banner strong {
+        font-weight: 600;
+      }
 
       /* ── Layout: sidebar + main ── */
       .owui-shell {
@@ -92,14 +115,22 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         font-size: 0.8125rem;
         color: #aaa;
         cursor: pointer;
-        transition: background 0.15s, color 0.15s;
+        transition:
+          background 0.15s,
+          color 0.15s;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         user-select: none;
       }
-      .owui-conv-item:hover { background: rgba(255,255,255,0.05); color: #e0e0e0; }
-      .owui-conv-item.active { background: rgba(122,162,247,0.15); color: #7aa2f7; }
+      .owui-conv-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #e0e0e0;
+      }
+      .owui-conv-item.active {
+        background: rgba(122, 162, 247, 0.15);
+        color: #7aa2f7;
+      }
 
       /* ── Main panel ── */
       .owui-main {
@@ -112,13 +143,13 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
 
       /* ── Topbar ── */
       .owui-topbar {
-        border-bottom: 1px solid rgba(255,255,255,0.07);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         padding: 0.625rem 1rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-shrink: 0;
-        background: rgba(10,10,20,0.5);
+        background: rgba(10, 10, 20, 0.5);
       }
       .owui-model-picker {
         display: flex;
@@ -152,21 +183,32 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         padding: 0.3rem 0.7rem;
         border-radius: 5px;
         font-size: 0.75rem;
-        border: 1px solid rgba(255,255,255,0.12);
-        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
         color: #aaa;
         cursor: pointer;
-        transition: background 0.15s, color 0.15s;
+        transition:
+          background 0.15s,
+          color 0.15s;
         user-select: none;
       }
-      .owui-btn:hover { background: rgba(255,255,255,0.1); color: #e0e0e0; }
-      .owui-btn:disabled { opacity: 0.35; cursor: default; }
+      .owui-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #e0e0e0;
+      }
+      .owui-btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
       .owui-btn--primary {
-        background: rgba(122,162,247,0.2);
-        border-color: rgba(122,162,247,0.4);
+        background: rgba(122, 162, 247, 0.2);
+        border-color: rgba(122, 162, 247, 0.4);
         color: #7aa2f7;
       }
-      .owui-btn--primary:hover { background: rgba(122,162,247,0.35); color: #a8c5ff; }
+      .owui-btn--primary:hover {
+        background: rgba(122, 162, 247, 0.35);
+        color: #a8c5ff;
+      }
 
       /* ── Messages ── */
       .owui-messages {
@@ -178,9 +220,16 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         gap: 1.25rem;
         scroll-behavior: smooth;
       }
-      .owui-messages::-webkit-scrollbar { width: 5px; }
-      .owui-messages::-webkit-scrollbar-track { background: transparent; }
-      .owui-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+      .owui-messages::-webkit-scrollbar {
+        width: 5px;
+      }
+      .owui-messages::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .owui-messages::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
 
       /* ── Play screen ── */
       .owui-play-screen {
@@ -191,7 +240,7 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         align-items: center;
         justify-content: center;
         gap: 1.25rem;
-        background: rgba(10,10,20,0.92);
+        background: rgba(10, 10, 20, 0.92);
         z-index: 10;
         backdrop-filter: blur(4px);
       }
@@ -203,22 +252,33 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         line-height: 1.5;
         padding: 0 1rem;
       }
-      .owui-play-title strong { color: #e0e0e0; display: block; margin-bottom: 0.25rem; }
+      .owui-play-title strong {
+        color: #e0e0e0;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
       .owui-play-btn {
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        border: 2px solid rgba(122,162,247,0.5);
-        background: rgba(122,162,247,0.15);
+        border: 2px solid rgba(122, 162, 247, 0.5);
+        background: rgba(122, 162, 247, 0.15);
         color: #7aa2f7;
         font-size: 1.5rem;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.2s, border-color 0.2s, transform 0.1s;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.1s;
       }
-      .owui-play-btn:hover { background: rgba(122,162,247,0.3); border-color: #7aa2f7; transform: scale(1.05); }
+      .owui-play-btn:hover {
+        background: rgba(122, 162, 247, 0.3);
+        border-color: #7aa2f7;
+        transform: scale(1.05);
+      }
 
       /* ── Message bubbles ── */
       .owui-message {
@@ -229,7 +289,9 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         width: 100%;
         margin: 0 auto;
       }
-      .owui-message--user { flex-direction: row-reverse; }
+      .owui-message--user {
+        flex-direction: row-reverse;
+      }
       .owui-avatar {
         width: 28px;
         height: 28px;
@@ -244,11 +306,11 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         margin-top: 2px;
       }
       .owui-message--user .owui-avatar {
-        background: rgba(122,162,247,0.25);
+        background: rgba(122, 162, 247, 0.25);
         color: #7aa2f7;
       }
       .owui-message--assistant .owui-avatar {
-        background: rgba(74,222,128,0.15);
+        background: rgba(74, 222, 128, 0.15);
         color: #4ade80;
       }
       .owui-bubble {
@@ -261,14 +323,14 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         word-break: break-word;
       }
       .owui-message--user .owui-bubble {
-        background: rgba(122,162,247,0.15);
-        border: 1px solid rgba(122,162,247,0.25);
+        background: rgba(122, 162, 247, 0.15);
+        border: 1px solid rgba(122, 162, 247, 0.25);
         color: #dde5ff;
         border-radius: 10px 10px 2px 10px;
       }
       .owui-message--assistant .owui-bubble {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         color: #d4d4d4;
         border-radius: 10px 10px 10px 2px;
       }
@@ -276,9 +338,9 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
       /* ── Input bar ── */
       .owui-inputbar {
         padding: 0.75rem 1rem;
-        border-top: 1px solid rgba(255,255,255,0.07);
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
         flex-shrink: 0;
-        background: rgba(10,10,20,0.5);
+        background: rgba(10, 10, 20, 0.5);
       }
       .owui-input-wrapper {
         max-width: 720px;
@@ -289,8 +351,8 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
       }
       .owui-input {
         flex: 1;
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 8px;
         color: #555;
         font-size: 0.875rem;
@@ -303,8 +365,8 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
       .owui-send-btn {
         padding: 0.625rem 1rem;
         border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.1);
-        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
         color: #444;
         font-size: 0.875rem;
         cursor: not-allowed;
@@ -316,13 +378,18 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
     <AppStandalone appId="chat" />
     <div id="app-root">
       <div class="replay-banner">
-        <strong>Replay</strong> — this is a recording. In PAI, this runs 100% locally on your machine.
+        <strong>Replay</strong> — this is a recording. In PAI, this runs 100% locally
+        on your machine.
       </div>
       <div class="owui-shell">
         <!-- Sidebar -->
         <nav class="owui-sidebar" aria-label="Conversations">
           <div class="owui-sidebar-header">
-            <img class="owui-sidebar-logo" src="/logo/favicon-32.png" alt="PAI" />
+            <img
+              class="owui-sidebar-logo"
+              src="/logo/favicon-32.png"
+              alt="PAI"
+            />
             <span class="owui-sidebar-brand">Open WebUI</span>
           </div>
           <div class="owui-sidebar-section">Demo conversations</div>
@@ -333,9 +400,13 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
         <div class="owui-main">
           <div class="owui-topbar">
             <div class="owui-model-picker">
-              <label for="chat-model-select" class="owui-model-label">Model</label>
+              <label for="chat-model-select" class="owui-model-label"
+                >Model</label
+              >
               <select id="chat-model-select" class="owui-model-select">
-                <option value="llama3.2:3b" selected>Llama 3.2 (3B) — default</option>
+                <option value="llama3.2:3b" selected
+                  >Llama 3.2 (3B) — default</option
+                >
                 <option value="llama3.2:1b">Llama 3.2 (1B) — fast</option>
                 <option value="mistral:7b">Mistral 7B</option>
                 <option value="phi3:mini">Phi-3 Mini</option>
@@ -344,21 +415,48 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
               </select>
             </div>
             <div class="owui-controls">
-              <button class="owui-btn" id="btn-restart" title="Restart" aria-label="Restart replay">↺ Restart</button>
-              <button class="owui-btn" id="btn-pause-resume" title="Pause / Resume" aria-label="Pause replay">⏸ Pause</button>
-              <button class="owui-btn" id="btn-skip" title="Skip typing animation" aria-label="Skip typing animation">⏭ Skip</button>
+              <button
+                class="owui-btn"
+                id="btn-restart"
+                title="Restart"
+                aria-label="Restart replay">↺ Restart</button
+              >
+              <button
+                class="owui-btn"
+                id="btn-pause-resume"
+                title="Pause / Resume"
+                aria-label="Pause replay">⏸ Pause</button
+              >
+              <button
+                class="owui-btn"
+                id="btn-skip"
+                title="Skip typing animation"
+                aria-label="Skip typing animation">⏭ Skip</button
+              >
             </div>
           </div>
 
-          <div class="owui-messages" id="messages" aria-live="polite" aria-label="Chat messages"></div>
+          <div
+            class="owui-messages"
+            id="messages"
+            aria-live="polite"
+            aria-label="Chat messages"
+          >
+          </div>
 
           <!-- Play screen overlay -->
-          <div class="owui-play-screen" id="play-screen" aria-label="Click to start replay">
+          <div
+            class="owui-play-screen"
+            id="play-screen"
+            aria-label="Click to start replay"
+          >
             <div class="owui-play-title" id="play-title">
               <strong>Click Play to begin</strong>
               Select a conversation from the sidebar
             </div>
-            <button class="owui-play-btn" id="btn-play" aria-label="Play replay">▶</button>
+            <button class="owui-play-btn" id="btn-play" aria-label="Play replay"
+              >▶</button
+            >
           </div>
 
           <!-- Disabled input (visual only) -->
@@ -369,9 +467,10 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
                 rows="1"
                 disabled
                 placeholder="Replay mode — open PAI to send real messages"
-                aria-label="Input disabled in replay mode"
-              ></textarea>
-              <button class="owui-send-btn" disabled aria-hidden="true">Send</button>
+                aria-label="Input disabled in replay mode"></textarea>
+              <button class="owui-send-btn" disabled aria-hidden="true"
+                >Send</button
+              >
             </div>
           </div>
         </div>
@@ -411,7 +510,9 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
     currentReplay = replay
     player = null
 
-    document.querySelectorAll('.owui-conv-item').forEach(i => i.classList.remove('active'))
+    document
+      .querySelectorAll('.owui-conv-item')
+      .forEach((i) => i.classList.remove('active'))
     el.classList.add('active')
 
     modelSelect.value = replay.model ?? 'llama3.2:3b'
@@ -461,7 +562,10 @@ const replays = [quantumTunneling, summarizeArticle, pythonCsv, privacyModel]
   })
 
   function escapeHtml(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
   }
 
   // Init bridge

@@ -1,8 +1,12 @@
 ---
 import release from '../../data/release.json'
 
-const isUnreleased = release.sha256 === 'not-yet-released' || release.sizeBytes === 0
-const shaDisplay = release.sha256 && !isUnreleased ? `${release.sha256.slice(0, 16)}…` : 'pending'
+const isUnreleased =
+  release.sha256 === 'not-yet-released' || release.sizeBytes === 0
+const shaDisplay =
+  release.sha256 && !isUnreleased
+    ? `${release.sha256.slice(0, 16)}…`
+    : 'pending'
 const gpgDisplay = release.gpgFingerprint ? release.gpgFingerprint : 'pending'
 const sizeGB = (release.sizeMB / 1024).toFixed(1)
 ---
@@ -10,7 +14,8 @@ const sizeGB = (release.sizeMB / 1024).toFixed(1)
 <section class="proof-section" aria-labelledby="proof-heading" id="download">
   <h2 id="proof-heading" class="section-heading">Verify &amp; download</h2>
   <p class="proof-intro">
-    Every PAI release is cryptographically signed. Verify the image before flashing.
+    Every PAI release is cryptographically signed. Verify the image before
+    flashing.
   </p>
 
   <div class="proof-card">
@@ -32,19 +37,27 @@ const sizeGB = (release.sizeMB / 1024).toFixed(1)
     </dl>
 
     <div class="proof-actions">
-      {isUnreleased ? (
-        <span class="btn btn--primary" aria-disabled="true">Release coming soon</span>
-      ) : (
-        <a href={release.downloadUrl} class="btn btn--primary">Download {release.isoName} ({sizeGB} GB)</a>
-      )}
+      {
+        isUnreleased ? (
+          <span class="btn btn--primary" aria-disabled="true">
+            Release coming soon
+          </span>
+        ) : (
+          <a href={release.downloadUrl} class="btn btn--primary">
+            Download {release.isoName} ({sizeGB} GB)
+          </a>
+        )
+      }
       <a href="/apps/verify" class="btn btn--secondary">Verify in browser →</a>
     </div>
   </div>
 
   <p class="proof-source">
     Source code and release artifacts:
-    <a href="https://github.com/nirholas/pai" class="source-link" rel="noopener noreferrer"
-      >github.com/nirholas/pai →</a
+    <a
+      href="https://github.com/nirholas/pai"
+      class="source-link"
+      rel="noopener noreferrer">github.com/nirholas/pai →</a
     >
   </p>
 </section>

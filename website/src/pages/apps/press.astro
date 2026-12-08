@@ -34,14 +34,26 @@ const palette = [
 ]
 
 const fonts = [
-  { name: 'UI', stack: 'system-ui, sans-serif', note: 'All body copy and UI elements' },
-  { name: 'Monospace', stack: "'Monaco', 'Courier New', monospace", note: 'Terminal, code blocks' },
+  {
+    name: 'UI',
+    stack: 'system-ui, sans-serif',
+    note: 'All body copy and UI elements',
+  },
+  {
+    name: 'Monospace',
+    stack: "'Monaco', 'Courier New', monospace",
+    note: 'Terminal, code blocks',
+  },
 ]
 
 const logos = [
   { label: 'PNG (color)', file: '/logo/pai-logo.png', mime: 'image/png' },
   { label: 'SVG (vector)', file: '/logo/pai-logo.svg', mime: 'image/svg+xml' },
-  { label: 'On black (JPG)', file: '/logo/pai-logo-onblack.jpg', mime: 'image/jpeg' },
+  {
+    label: 'On black (JPG)',
+    file: '/logo/pai-logo-onblack.jpg',
+    mime: 'image/jpeg',
+  },
   { label: 'Favicon 256px', file: '/logo/favicon-256.png', mime: 'image/png' },
   { label: 'Favicon 32px', file: '/logo/favicon-32.png', mime: 'image/png' },
 ]
@@ -57,20 +69,45 @@ const logos = [
     />
     <link rel="icon" type="image/svg+xml" href="/icons/press.svg" />
     <style>
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { height: 100%; font-family: system-ui, sans-serif; background: #0f0f1a; color: #e0e0e0; }
-      body { display: flex; flex-direction: column; overflow: hidden; }
-      #app-root { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: system-ui, sans-serif;
+        background: #0f0f1a;
+        color: #e0e0e0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      #app-root {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
 
       /* ── Layout ── */
-      .press-shell { display: flex; flex: 1; overflow: hidden; }
+      .press-shell {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
 
       /* ── Sidebar nav ── */
       .press-nav {
         width: 180px;
         flex-shrink: 0;
-        background: rgba(8,8,18,0.85);
-        border-right: 1px solid rgba(255,255,255,0.07);
+        background: rgba(8, 8, 18, 0.85);
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
         padding: 0.875rem 0;
         display: flex;
         flex-direction: column;
@@ -90,15 +127,23 @@ const logos = [
         font-size: 0.8125rem;
         color: #999;
         text-decoration: none;
-        transition: color 0.12s, background 0.12s;
+        transition:
+          color 0.12s,
+          background 0.12s;
         cursor: pointer;
         border: none;
         background: none;
         width: 100%;
         text-align: left;
       }
-      .press-nav-item:hover { color: #e0e0e0; background: rgba(255,255,255,0.04); }
-      .press-nav-item.active { color: #7aa2f7; background: rgba(122,162,247,0.1); }
+      .press-nav-item:hover {
+        color: #e0e0e0;
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .press-nav-item.active {
+        color: #7aa2f7;
+        background: rgba(122, 162, 247, 0.1);
+      }
 
       /* ── Content ── */
       .press-content {
@@ -110,25 +155,37 @@ const logos = [
         gap: 2rem;
         max-width: 720px;
       }
-      .press-content::-webkit-scrollbar { width: 5px; }
-      .press-content::-webkit-scrollbar-track { background: transparent; }
-      .press-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+      .press-content::-webkit-scrollbar {
+        width: 5px;
+      }
+      .press-content::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .press-content::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
 
       /* ── Section ── */
-      .press-section { display: flex; flex-direction: column; gap: 0.875rem; scroll-margin-top: 1rem; }
+      .press-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+        scroll-margin-top: 1rem;
+      }
       .press-section-title {
         font-size: 0.6875rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
         color: #555;
         padding-bottom: 0.5rem;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       }
 
       /* ── Blurbs ── */
       .blurb-card {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 8px;
         padding: 0.875rem;
         display: flex;
@@ -152,18 +209,28 @@ const logos = [
         align-self: flex-start;
         padding: 0.25rem 0.625rem;
         border-radius: 5px;
-        border: 1px solid rgba(255,255,255,0.1);
-        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
         color: #888;
         font-size: 0.75rem;
         cursor: pointer;
-        transition: background 0.15s, color 0.15s, border-color 0.15s;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
         display: flex;
         align-items: center;
         gap: 0.25rem;
       }
-      .copy-btn:hover { background: rgba(255,255,255,0.1); color: #ccc; }
-      .copy-btn.copied { border-color: rgba(74,222,128,0.4); color: #4ade80; background: rgba(74,222,128,0.08); }
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ccc;
+      }
+      .copy-btn.copied {
+        border-color: rgba(74, 222, 128, 0.4);
+        color: #4ade80;
+        background: rgba(74, 222, 128, 0.08);
+      }
 
       /* ── Logos ── */
       .logo-grid {
@@ -172,8 +239,8 @@ const logos = [
         gap: 0.75rem;
       }
       .logo-item {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 8px;
         padding: 0.875rem;
         display: flex;
@@ -186,32 +253,42 @@ const logos = [
         width: 80px;
         height: 80px;
         object-fit: contain;
-        background: rgba(255,255,255,0.03);
+        background: rgba(255, 255, 255, 0.03);
         border-radius: 6px;
         padding: 4px;
       }
-      .logo-label { font-size: 0.75rem; color: #888; text-align: center; }
+      .logo-label {
+        font-size: 0.75rem;
+        color: #888;
+        text-align: center;
+      }
       .logo-dl {
         font-size: 0.75rem;
         color: #7aa2f7;
         text-decoration: none;
         padding: 0.2rem 0.5rem;
         border-radius: 4px;
-        border: 1px solid rgba(122,162,247,0.25);
-        background: rgba(122,162,247,0.06);
+        border: 1px solid rgba(122, 162, 247, 0.25);
+        background: rgba(122, 162, 247, 0.06);
         transition: background 0.15s;
       }
-      .logo-dl:hover { background: rgba(122,162,247,0.18); }
+      .logo-dl:hover {
+        background: rgba(122, 162, 247, 0.18);
+      }
 
       /* ── Palette ── */
-      .palette-list { display: flex; flex-direction: column; gap: 0.5rem; }
+      .palette-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
       .palette-row {
         display: flex;
         align-items: center;
         gap: 0.75rem;
         padding: 0.5rem 0.75rem;
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.06);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
         border-radius: 6px;
       }
       .palette-swatch {
@@ -219,34 +296,83 @@ const logos = [
         height: 28px;
         border-radius: 5px;
         flex-shrink: 0;
-        border: 1px solid rgba(255,255,255,0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
       }
-      .palette-name { font-size: 0.8125rem; color: #ccc; flex: 1; min-width: 80px; }
-      .palette-hex { font-size: 0.8125rem; font-family: monospace; color: #7aa2f7; min-width: 72px; }
-      .palette-role { font-size: 0.75rem; color: #666; flex: 1; }
+      .palette-name {
+        font-size: 0.8125rem;
+        color: #ccc;
+        flex: 1;
+        min-width: 80px;
+      }
+      .palette-hex {
+        font-size: 0.8125rem;
+        font-family: monospace;
+        color: #7aa2f7;
+        min-width: 72px;
+      }
+      .palette-role {
+        font-size: 0.75rem;
+        color: #666;
+        flex: 1;
+      }
 
       /* ── Fonts ── */
-      .font-list { display: flex; flex-direction: column; gap: 0.625rem; }
+      .font-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+      }
       .font-row {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.06);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
         border-radius: 6px;
         padding: 0.625rem 0.875rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
       }
-      .font-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: #555; }
-      .font-stack { font-size: 0.8125rem; color: #7aa2f7; font-family: monospace; }
-      .font-note { font-size: 0.75rem; color: #666; }
+      .font-label {
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #555;
+      }
+      .font-stack {
+        font-size: 0.8125rem;
+        color: #7aa2f7;
+        font-family: monospace;
+      }
+      .font-note {
+        font-size: 0.75rem;
+        color: #666;
+      }
 
       /* ── Contact / Meta ── */
-      .meta-list { display: flex; flex-direction: column; gap: 0.375rem; }
-      .meta-row { display: flex; gap: 0.75rem; font-size: 0.8125rem; }
-      .meta-key { color: #666; min-width: 120px; flex-shrink: 0; }
-      .meta-val { color: #ccc; }
-      .meta-val a { color: #7aa2f7; text-decoration: none; }
-      .meta-val a:hover { text-decoration: underline; }
+      .meta-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+      }
+      .meta-row {
+        display: flex;
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+      }
+      .meta-key {
+        color: #666;
+        min-width: 120px;
+        flex-shrink: 0;
+      }
+      .meta-val {
+        color: #ccc;
+      }
+      .meta-val a {
+        color: #7aa2f7;
+        text-decoration: none;
+      }
+      .meta-val a:hover {
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
@@ -266,83 +392,148 @@ const logos = [
 
         <!-- Content -->
         <div class="press-content" id="press-content">
-
           <!-- Blurbs -->
-          <section class="press-section" id="blurbs" aria-labelledby="blurbs-title">
+          <section
+            class="press-section"
+            id="blurbs"
+            aria-labelledby="blurbs-title"
+          >
             <h2 class="press-section-title" id="blurbs-title">Blurbs</h2>
-            {Object.entries(blurbs).map(([key, text]) => (
-              <div class="blurb-card">
-                <span class="blurb-label">{key}</span>
-                <p class="blurb-text">{text}</p>
-                <button class="copy-btn" data-copy={text} aria-label={`Copy ${key} blurb`}>
-                  📋 Copy
-                </button>
-              </div>
-            ))}
+            {
+              Object.entries(blurbs).map(([key, text]) => (
+                <div class="blurb-card">
+                  <span class="blurb-label">{key}</span>
+                  <p class="blurb-text">{text}</p>
+                  <button
+                    class="copy-btn"
+                    data-copy={text}
+                    aria-label={`Copy ${key} blurb`}
+                  >
+                    📋 Copy
+                  </button>
+                </div>
+              ))
+            }
           </section>
 
           <!-- Logos -->
-          <section class="press-section" id="logos" aria-labelledby="logos-title">
+          <section
+            class="press-section"
+            id="logos"
+            aria-labelledby="logos-title"
+          >
             <h2 class="press-section-title" id="logos-title">Logos</h2>
             <div class="logo-grid">
-              {logos.map((logo) => (
-                <div class="logo-item">
-                  <img class="logo-preview" src={logo.file} alt={logo.label} loading="lazy" />
-                  <span class="logo-label">{logo.label}</span>
-                  <a class="logo-dl" href={logo.file} download aria-label={`Download ${logo.label}`}>↓ Download</a>
-                </div>
-              ))}
+              {
+                logos.map((logo) => (
+                  <div class="logo-item">
+                    <img
+                      class="logo-preview"
+                      src={logo.file}
+                      alt={logo.label}
+                      loading="lazy"
+                    />
+                    <span class="logo-label">{logo.label}</span>
+                    <a
+                      class="logo-dl"
+                      href={logo.file}
+                      download
+                      aria-label={`Download ${logo.label}`}
+                    >
+                      ↓ Download
+                    </a>
+                  </div>
+                ))
+              }
             </div>
           </section>
 
           <!-- Color palette -->
-          <section class="press-section" id="palette" aria-labelledby="palette-title">
-            <h2 class="press-section-title" id="palette-title">Color Palette</h2>
+          <section
+            class="press-section"
+            id="palette"
+            aria-labelledby="palette-title"
+          >
+            <h2 class="press-section-title" id="palette-title">
+              Color Palette
+            </h2>
             <div class="palette-list">
-              {palette.map((c) => (
-                <div class="palette-row">
-                  <div class="palette-swatch" style={`background: ${c.hex}`} aria-hidden="true"></div>
-                  <span class="palette-name">{c.name}</span>
-                  <code class="palette-hex">{c.hex}</code>
-                  <span class="palette-role">{c.role}</span>
-                  <button class="copy-btn" data-copy={c.hex} aria-label={`Copy hex ${c.hex}`}>📋</button>
-                </div>
-              ))}
+              {
+                palette.map((c) => (
+                  <div class="palette-row">
+                    <div
+                      class="palette-swatch"
+                      style={`background: ${c.hex}`}
+                      aria-hidden="true"
+                    />
+                    <span class="palette-name">{c.name}</span>
+                    <code class="palette-hex">{c.hex}</code>
+                    <span class="palette-role">{c.role}</span>
+                    <button
+                      class="copy-btn"
+                      data-copy={c.hex}
+                      aria-label={`Copy hex ${c.hex}`}
+                    >
+                      📋
+                    </button>
+                  </div>
+                ))
+              }
             </div>
           </section>
 
           <!-- Font stack -->
-          <section class="press-section" id="fonts" aria-labelledby="fonts-title">
+          <section
+            class="press-section"
+            id="fonts"
+            aria-labelledby="fonts-title"
+          >
             <h2 class="press-section-title" id="fonts-title">Font Stack</h2>
             <div class="font-list">
-              {fonts.map((f) => (
-                <div class="font-row">
-                  <span class="font-label">{f.name}</span>
-                  <code class="font-stack">{f.stack}</code>
-                  <span class="font-note">{f.note}</span>
-                </div>
-              ))}
+              {
+                fonts.map((f) => (
+                  <div class="font-row">
+                    <span class="font-label">{f.name}</span>
+                    <code class="font-stack">{f.stack}</code>
+                    <span class="font-note">{f.note}</span>
+                  </div>
+                ))
+              }
             </div>
           </section>
 
           <!-- Contact -->
-          <section class="press-section" id="contact" aria-labelledby="contact-title">
+          <section
+            class="press-section"
+            id="contact"
+            aria-labelledby="contact-title"
+          >
             <h2 class="press-section-title" id="contact-title">Contact</h2>
             <div class="meta-list">
               <div class="meta-row">
                 <span class="meta-key">Press email</span>
-                <span class="meta-val"><a href="mailto:press@pai.direct">press@pai.direct</a></span>
+                <span class="meta-val"
+                  ><a href="mailto:press@pai.direct">press@pai.direct</a></span
+                >
               </div>
               <div class="meta-row">
                 <span class="meta-key">GitHub</span>
-                <span class="meta-val"><a href="https://github.com/nirholas/pai" target="_blank" rel="noopener">github.com/nirholas/pai</a></span>
+                <span class="meta-val"
+                  ><a
+                    href="https://github.com/nirholas/pai"
+                    target="_blank"
+                    rel="noopener">github.com/nirholas/pai</a
+                  ></span
+                >
               </div>
             </div>
           </section>
 
           <!-- Boilerplate metadata -->
           <section class="press-section" id="meta" aria-labelledby="meta-title">
-            <h2 class="press-section-title" id="meta-title">Boilerplate Metadata</h2>
+            <h2 class="press-section-title" id="meta-title">
+              Boilerplate Metadata
+            </h2>
             <div class="meta-list">
               <div class="meta-row">
                 <span class="meta-key">Full name</span>
@@ -354,7 +545,9 @@ const logos = [
               </div>
               <div class="meta-row">
                 <span class="meta-key">Category</span>
-                <span class="meta-val">Privacy software / Live OS / Local AI</span>
+                <span class="meta-val"
+                  >Privacy software / Live OS / Local AI</span
+                >
               </div>
               <div class="meta-row">
                 <span class="meta-key">License</span>
@@ -378,11 +571,14 @@ const logos = [
               </div>
               <div class="meta-row">
                 <span class="meta-key">Website</span>
-                <span class="meta-val"><a href="https://pai.direct" target="_blank" rel="noopener">pai.direct</a></span>
+                <span class="meta-val"
+                  ><a href="https://pai.direct" target="_blank" rel="noopener"
+                    >pai.direct</a
+                  ></span
+                >
               </div>
             </div>
           </section>
-
         </div>
       </div>
     </div>
@@ -424,13 +620,17 @@ const logos = [
   const navItems = document.querySelectorAll('.press-nav-item')
   const content = document.getElementById('press-content')
 
-  content?.addEventListener('scroll', () => {
-    let active = sections[0]?.id
-    sections.forEach((s) => {
-      if (s.getBoundingClientRect().top <= 80) active = s.id
-    })
-    navItems.forEach((a) => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${active}`)
-    })
-  }, { passive: true })
+  content?.addEventListener(
+    'scroll',
+    () => {
+      let active = sections[0]?.id
+      sections.forEach((s) => {
+        if (s.getBoundingClientRect().top <= 80) active = s.id
+      })
+      navItems.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${active}`)
+      })
+    },
+    { passive: true },
+  )
 </script>

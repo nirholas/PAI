@@ -30,26 +30,38 @@
   font: inherit;
   border-radius: var(--r-icon, 6px);
   cursor: pointer;
-  transition: background var(--motion-duration, 200ms), border-color var(--motion-duration, 200ms);
+  transition:
+    background var(--motion-duration, 200ms),
+    border-color var(--motion-duration, 200ms);
 }
 .cm-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.15);
 }
-.cm-btn:focus-visible { outline: 2px solid var(--pai-blue, #7aa2f7); outline-offset: 1px; }
-.cm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.cm-btn:focus-visible {
+  outline: 2px solid var(--pai-blue, #7aa2f7);
+  outline-offset: 1px;
+}
+.cm-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 .cm-btn--primary {
   background: rgba(122, 162, 247, 0.18);
   border-color: rgba(122, 162, 247, 0.4);
   color: #c7d3ff;
 }
-.cm-btn--primary:hover:not(:disabled) { background: rgba(122, 162, 247, 0.28); }
+.cm-btn--primary:hover:not(:disabled) {
+  background: rgba(122, 162, 247, 0.28);
+}
 .cm-btn--record {
   background: rgba(248, 113, 113, 0.18);
   border-color: rgba(248, 113, 113, 0.4);
   color: #fca5a5;
 }
-.cm-btn--record:hover:not(:disabled) { background: rgba(248, 113, 113, 0.28); }
+.cm-btn--record:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.28);
+}
 .cm-btn--active {
   background: rgba(122, 162, 247, 0.22);
   border-color: rgba(122, 162, 247, 0.5);
@@ -66,7 +78,10 @@
   border-radius: var(--r-icon, 6px);
   max-width: 220px;
 }
-.cm-select:focus-visible { outline: 2px solid var(--pai-blue, #7aa2f7); outline-offset: 1px; }
+.cm-select:focus-visible {
+  outline: 2px solid var(--pai-blue, #7aa2f7);
+  outline-offset: 1px;
+}
 
 .cm-stage {
   flex: 1;
@@ -85,7 +100,9 @@
   display: block;
   background: #000;
 }
-.cm-video.is-mirrored { transform: scaleX(-1); }
+.cm-video.is-mirrored {
+  transform: scaleX(-1);
+}
 
 .cm-permission {
   position: absolute;
@@ -96,7 +113,11 @@
   justify-content: center;
   gap: var(--s-3, 12px);
   padding: var(--s-5, 24px);
-  background: linear-gradient(180deg, rgba(15, 15, 26, 0.98), rgba(26, 26, 46, 0.98));
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 26, 0.98),
+    rgba(26, 26, 46, 0.98)
+  );
   text-align: center;
 }
 .cm-permission h2 {
@@ -158,8 +179,13 @@
   animation: cm-blink 1.1s step-start infinite;
 }
 @keyframes cm-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
 }
 
 .cm-filters {
@@ -190,4 +216,6 @@
   min-height: 24px;
 }
 
-.cm-hidden { display: none !important; }
+.cm-hidden {
+  display: none !important;
+}

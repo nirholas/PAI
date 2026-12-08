@@ -118,7 +118,8 @@ export function formatCombo(combo: string): string {
 }
 
 function onKeyDown(e: KeyboardEvent): void {
-  const inIframe = (document.activeElement as HTMLElement | null)?.tagName === 'IFRAME'
+  const inIframe =
+    (document.activeElement as HTMLElement | null)?.tagName === 'IFRAME'
   const combo = comboFromEvent(e)
   // Iterate in registration order; first matching wins.
   for (const entry of entries) {

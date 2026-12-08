@@ -6,16 +6,22 @@
 // CTRL's Studio is actually a code editor; we adapt — a sketch app fits
 // the "creative work in a privacy OS" theme better alongside Notepad.
 
-import { bridge } from '../_bridge.js'
-
 const PREF_KEY = 'pai-studio-prefs'
 const CANVAS_W = 1200
 const CANVAS_H = 800
 const MAX_HISTORY = 30
 const LAYER_COUNT = 3
 const DEFAULT_PALETTE = [
-  '#111111', '#ffffff', '#f87171', '#fbbf24', '#4ade80',
-  '#7aa2f7', '#9f7aea', '#f472b6', '#64748b', '#1e3a8a',
+  '#111111',
+  '#ffffff',
+  '#f87171',
+  '#fbbf24',
+  '#4ade80',
+  '#7aa2f7',
+  '#9f7aea',
+  '#f472b6',
+  '#64748b',
+  '#1e3a8a',
 ]
 
 type Tool = 'pen' | 'eraser' | 'bucket' | 'line' | 'rect' | 'ellipse'
@@ -36,7 +42,9 @@ function loadPrefs(): Prefs {
         color: typeof p.color === 'string' ? p.color : '#111111',
         size: typeof p.size === 'number' ? clamp(p.size, 1, 200) : 6,
         opacity: typeof p.opacity === 'number' ? clamp(p.opacity, 0.05, 1) : 1,
-        tool: (['pen', 'eraser', 'bucket', 'line', 'rect', 'ellipse'] as Tool[]).includes(p.tool as Tool)
+        tool: (
+          ['pen', 'eraser', 'bucket', 'line', 'rect', 'ellipse'] as Tool[]
+        ).includes(p.tool as Tool)
           ? (p.tool as Tool)
           : 'pen',
       }
@@ -46,14 +54,19 @@ function loadPrefs(): Prefs {
 }
 
 function savePrefs(p: Prefs): void {
-  try { localStorage.setItem(PREF_KEY, JSON.stringify(p)) } catch {}
+  try {
+    localStorage.setItem(PREF_KEY, JSON.stringify(p))
+  } catch {}
 }
 
 function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v))
 }
 
-function hexToRgba(hex: string, alpha: number): [number, number, number, number] {
+function hexToRgba(
+  hex: string,
+  alpha: number,
+): [number, number, number, number] {
   const m = /^#?([a-f\d]{6})$/i.exec(hex)
   if (!m) return [0, 0, 0, Math.round(alpha * 255)]
   const n = parseInt(m[1], 16)
@@ -168,8 +181,12 @@ export class StudioApp {
       </div>
     `
     this.stack = this.container.querySelector('#st-stack') as HTMLElement
-    this.statusLeft = this.container.querySelector('#st-status-left') as HTMLElement
-    this.statusRight = this.container.querySelector('#st-status-right') as HTMLElement
+    this.statusLeft = this.container.querySelector(
+      '#st-status-left',
+    ) as HTMLElement
+    this.statusRight = this.container.querySelector(
+      '#st-status-right',
+    ) as HTMLElement
   }
 
   private initLayers(): void {
@@ -248,7 +265,9 @@ export class StudioApp {
     })
 
     // Color picker
-    const colorEl = this.container.querySelector('#st-color') as HTMLInputElement
+    const colorEl = this.container.querySelector(
+      '#st-color',
+    ) as HTMLInputElement
     colorEl.addEventListener('input', () => {
       this.prefs.color = colorEl.value
       savePrefs(this.prefs)
@@ -282,14 +301,26 @@ export class StudioApp {
     })
 
     // Undo / redo / clear / export / import
-    this.container.querySelector('#st-undo')!.addEventListener('click', () => this.undo())
-    this.container.querySelector('#st-redo')!.addEventListener('click', () => this.redo())
-    this.container.querySelector('#st-clear')!.addEventListener('click', () => this.clearActive())
-    this.container.querySelector('#st-export')!.addEventListener('click', () => this.exportPng())
-    this.container.querySelector('#st-import')!.addEventListener('click', () => {
-      (this.container.querySelector('#st-file') as HTMLInputElement).click()
-    })
-    const fileInput = this.container.querySelector('#st-file') as HTMLInputElement
+    this.container
+      .querySelector('#st-undo')!
+      .addEventListener('click', () => this.undo())
+    this.container
+      .querySelector('#st-redo')!
+      .addEventListener('click', () => this.redo())
+    this.container
+      .querySelector('#st-clear')!
+      .addEventListener('click', () => this.clearActive())
+    this.container
+      .querySelector('#st-export')!
+      .addEventListener('click', () => this.exportPng())
+    this.container
+      .querySelector('#st-import')!
+      .addEventListener('click', () => {
+        ;(this.container.querySelector('#st-file') as HTMLInputElement).click()
+      })
+    const fileInput = this.container.querySelector(
+      '#st-file',
+    ) as HTMLInputElement
     fileInput.addEventListener('change', () => {
       const f = fileInput.files?.[0]
       if (f) this.importImage(f)
@@ -312,7 +343,9 @@ export class StudioApp {
       if (row) {
         this.activeLayer = parseInt(row.dataset.idx!, 10)
         this.renderLayersUi()
-        this.updateStatus(`${CANVAS_W} × ${CANVAS_H} · Layer ${this.activeLayer + 1}`)
+        this.updateStatus(
+          `${CANVAS_W} × ${CANVAS_H} · Layer ${this.activeLayer + 1}`,
+        )
       }
     })
 
@@ -352,15 +385,32 @@ export class StudioApp {
     }
     if (mod) return
     switch (e.key.toLowerCase()) {
-      case 'b': this.prefs.tool = 'pen'; break
-      case 'e': this.prefs.tool = 'eraser'; break
-      case 'g': this.prefs.tool = 'bucket'; break
-      case 'l': this.prefs.tool = 'line'; break
-      case 'r': this.prefs.tool = 'rect'; break
-      case 'o': this.prefs.tool = 'ellipse'; break
-      case '[': this.adjustSize(-2); return
-      case ']': this.adjustSize(+2); return
-      default: return
+      case 'b':
+        this.prefs.tool = 'pen'
+        break
+      case 'e':
+        this.prefs.tool = 'eraser'
+        break
+      case 'g':
+        this.prefs.tool = 'bucket'
+        break
+      case 'l':
+        this.prefs.tool = 'line'
+        break
+      case 'r':
+        this.prefs.tool = 'rect'
+        break
+      case 'o':
+        this.prefs.tool = 'ellipse'
+        break
+      case '[':
+        this.adjustSize(-2)
+        return
+      case ']':
+        this.adjustSize(+2)
+        return
+      default:
+        return
     }
     savePrefs(this.prefs)
     this.applyPrefs()
@@ -428,13 +478,19 @@ export class StudioApp {
         if (this.currentStroke) this.currentStroke.pts.push(pt)
         break
       case 'line':
-        this.drawOverlay(() => this.drawLine(this.overlayCtx, this.startPt!, pt))
+        this.drawOverlay(() =>
+          this.drawLine(this.overlayCtx, this.startPt!, pt),
+        )
         break
       case 'rect':
-        this.drawOverlay(() => this.drawRect(this.overlayCtx, this.startPt!, pt))
+        this.drawOverlay(() =>
+          this.drawRect(this.overlayCtx, this.startPt!, pt),
+        )
         break
       case 'ellipse':
-        this.drawOverlay(() => this.drawEllipse(this.overlayCtx, this.startPt!, pt))
+        this.drawOverlay(() =>
+          this.drawEllipse(this.overlayCtx, this.startPt!, pt),
+        )
         break
     }
   }
@@ -463,7 +519,9 @@ export class StudioApp {
         this.blitActive()
         break
     }
-    try { this.overlay.releasePointerCapture(e.pointerId) } catch {}
+    try {
+      this.overlay.releasePointerCapture(e.pointerId)
+    } catch {}
     this.isDrawing = false
     this.startPt = null
     this.lastPt = null
@@ -506,7 +564,10 @@ export class StudioApp {
     ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over'
   }
 
-  private strokeSegment(a: { x: number; y: number }, b: { x: number; y: number }): void {
+  private strokeSegment(
+    a: { x: number; y: number },
+    b: { x: number; y: number },
+  ): void {
     const ctx = this.activeCtx()
     this.configureStroke(ctx, this.prefs.tool === 'eraser')
     ctx.beginPath()
@@ -518,7 +579,11 @@ export class StudioApp {
     this.blitActive()
   }
 
-  private drawLine(ctx: CanvasRenderingContext2D, a: { x: number; y: number }, b: { x: number; y: number }): void {
+  private drawLine(
+    ctx: CanvasRenderingContext2D,
+    a: { x: number; y: number },
+    b: { x: number; y: number },
+  ): void {
     this.configureStroke(ctx)
     ctx.beginPath()
     ctx.moveTo(a.x, a.y)
@@ -527,7 +592,11 @@ export class StudioApp {
     ctx.globalAlpha = 1
   }
 
-  private drawRect(ctx: CanvasRenderingContext2D, a: { x: number; y: number }, b: { x: number; y: number }): void {
+  private drawRect(
+    ctx: CanvasRenderingContext2D,
+    a: { x: number; y: number },
+    b: { x: number; y: number },
+  ): void {
     this.configureStroke(ctx)
     const x = Math.min(a.x, b.x)
     const y = Math.min(a.y, b.y)
@@ -537,7 +606,11 @@ export class StudioApp {
     ctx.globalAlpha = 1
   }
 
-  private drawEllipse(ctx: CanvasRenderingContext2D, a: { x: number; y: number }, b: { x: number; y: number }): void {
+  private drawEllipse(
+    ctx: CanvasRenderingContext2D,
+    a: { x: number; y: number },
+    b: { x: number; y: number },
+  ): void {
     this.configureStroke(ctx)
     const cx = (a.x + b.x) / 2
     const cy = (a.y + b.y) / 2

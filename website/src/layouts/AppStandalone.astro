@@ -16,21 +16,27 @@ const requiresJS = JS_REQUIRED.has(appId)
 <!--
   No-JS message for interactive apps — shown when JavaScript is disabled.
   Content apps (docs, faq, etc.) degrade gracefully; interactive apps show this notice.
--->
-{requiresJS && (
-  <noscript>
-    <div class="noscript-app" role="note">
-      <strong>{app.title}</strong> requires JavaScript to run.{' '}
-      <a href="/">Return to PAI home →</a>
-    </div>
-  </noscript>
-)}
+-->{
+  requiresJS && (
+    <noscript>
+      <div class="noscript-app" role="note">
+        <strong>{app.title}</strong> requires JavaScript to run.{' '}
+        <a href="/">Return to PAI home →</a>
+      </div>
+    </noscript>
+  )
+}
 
 <!--
   Standalone header: visible only when page is accessed directly (not in iframe).
   On mobile, this provides navigation back to PAI home and a deep link to open in the desktop.
 -->
-<header id="standalone-header" hidden role="banner" aria-label={`${app.title} — standalone`}>
+<header
+  id="standalone-header"
+  hidden
+  role="banner"
+  aria-label={`${app.title} — standalone`}
+>
   <a href="/" class="app-info" aria-label={`PAI home — ${app.title}`}>
     <img src={app.icon} alt="" width="24" height="24" class="app-icon" />
     <span class="app-title">{app.title}</span>
@@ -89,7 +95,11 @@ const requiresJS = JS_REQUIRED.has(appId)
   }
 
   .noscript-app {
-    background: color-mix(in srgb, var(--pai-yellow, #fbbf24) 12%, var(--bg-elev, #1a1a2e));
+    background: color-mix(
+      in srgb,
+      var(--pai-yellow, #fbbf24) 12%,
+      var(--bg-elev, #1a1a2e)
+    );
     border-bottom: 1px solid
       color-mix(in srgb, var(--pai-yellow, #fbbf24) 30%, var(--border, #2a2a3e));
     color: var(--fg, #e0e0e0);

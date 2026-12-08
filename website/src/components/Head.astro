@@ -23,7 +23,8 @@ const {
   structuredData,
 } = Astro.props
 
-const canonicalUrl = canonical ?? SITE_URL + Astro.url.pathname.replace(/\/$/, '') + '/'
+const canonicalUrl =
+  canonical ?? SITE_URL + Astro.url.pathname.replace(/\/$/, '') + '/'
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : SITE_URL + ogImage
 ---
 
@@ -37,8 +38,18 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : SITE_URL + ogImage
 <!-- Favicons -->
 <link rel="icon" href="/logo/favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="/logo/favicon-32.png" />
-<link rel="icon" type="image/png" sizes="128x128" href="/logo/favicon-128.png" />
-<link rel="icon" type="image/png" sizes="256x256" href="/logo/favicon-256.png" />
+<link
+  rel="icon"
+  type="image/png"
+  sizes="128x128"
+  href="/logo/favicon-128.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="256x256"
+  href="/logo/favicon-256.png"
+/>
 <link rel="apple-touch-icon" href="/logo/favicon-256.png" />
 
 <!-- Open Graph -->
@@ -60,8 +71,18 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : SITE_URL + ogImage
 <meta name="twitter:image:alt" content={title} />
 
 <!-- RSS -->
-<link rel="alternate" type="application/rss+xml" title="PAI Changelog" href="/changelog.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="PAI Changelog"
+  href="/changelog.xml"
+/>
 
-{structuredData && (
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-)}
+{
+  structuredData && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  )
+}

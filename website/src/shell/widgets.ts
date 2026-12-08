@@ -238,7 +238,9 @@ function ensureLayer(): HTMLDivElement {
 
 function renderWidget(def: WidgetDef): void {
   const layer = ensureLayer()
-  const existing = layer.querySelector<HTMLDivElement>(`[data-widget-id="${def.id}"]`)
+  const existing = layer.querySelector<HTMLDivElement>(
+    `[data-widget-id="${def.id}"]`,
+  )
   if (existing) return // already live
   const pos = _state.positions[def.id] ?? def.defaultPos
   const box = document.createElement('div')
@@ -369,9 +371,12 @@ export function openWidgetManager(): void {
   document.body.appendChild(el)
   _mgrEl = el
 
-  el.querySelector('.widget-mgr__backdrop')?.addEventListener('mousedown', (e) => {
-    if (e.target === e.currentTarget) closeWidgetManager()
-  })
+  el.querySelector('.widget-mgr__backdrop')?.addEventListener(
+    'mousedown',
+    (e) => {
+      if (e.target === e.currentTarget) closeWidgetManager()
+    },
+  )
   el.querySelector('.widget-mgr__close')?.addEventListener('click', () =>
     closeWidgetManager(),
   )
@@ -399,13 +404,15 @@ export function initWidgets(): void {
 }
 
 if (typeof window !== 'undefined') {
-  ;(window as unknown as {
-    __widgets: {
-      toggle: (id: WidgetId) => void
-      set: (id: WidgetId, on: boolean) => void
-      openManager: () => void
+  ;(
+    window as unknown as {
+      __widgets: {
+        toggle: (id: WidgetId) => void
+        set: (id: WidgetId, on: boolean) => void
+        openManager: () => void
+      }
     }
-  }).__widgets = {
+  ).__widgets = {
     toggle: toggleWidget,
     set: setWidgetEnabled,
     openManager: openWidgetManager,

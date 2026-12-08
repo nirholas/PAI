@@ -24,8 +24,14 @@ import Head from '../../components/Head.astro'
       body {
         height: 100%;
         font-family:
-          ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-          Helvetica, Arial, sans-serif;
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
         background: #0f0f1a;
         color: #e0e0e0;
       }
@@ -102,7 +108,9 @@ import Head from '../../components/Head.astro'
         font-size: 0.875rem;
         font-family: inherit;
         cursor: pointer;
-        transition: background 120ms, border-color 120ms;
+        transition:
+          background 120ms,
+          border-color 120ms;
       }
       .btn:hover {
         background: rgba(255, 255, 255, 0.05);
@@ -126,9 +134,9 @@ import Head from '../../components/Head.astro'
         <div>
           <h1>Welcome to PAI</h1>
           <p class="lede">
-            PAI is a bootable, private AI workstation that lives on a USB
-            drive. This page is a quick tour of the preview desktop you're
-            looking at — the same look and feel as the live OS.
+            PAI is a bootable, private AI workstation that lives on a USB drive.
+            This page is a quick tour of the preview desktop you're looking at —
+            the same look and feel as the live OS.
           </p>
         </div>
 
@@ -138,9 +146,7 @@ import Head from '../../components/Head.astro'
           <button class="btn btn--primary" id="start-tour">
             Run interactive tour
           </button>
-          <button class="btn" id="reset-tour">
-            Reset tour flag
-          </button>
+          <button class="btn" id="reset-tour"> Reset tour flag </button>
         </div>
       </div>
     </div>
@@ -171,7 +177,6 @@ import Head from '../../components/Head.astro'
         // The interactive tour requires the shell UI, which only exists
         // in the shell window (the parent). Ask the shell to run it.
         if (window.self !== window.top) {
-          ;(window.parent as any).__startmenu // eslint-disable-line no-unused-expressions
           // Best effort: dispatch a custom event the shell can hook.
           window.parent.postMessage(
             { v: 1, source: 'pai-app', type: 'run-welcome-tour' },

@@ -42,8 +42,7 @@ export const GET: APIRoute = async () => {
     }))
 
   const docsById = new Map(docs.map((d) => [d.id, d]))
-  const orderedDocs: RecentItem[] = DOCS_ORDER
-    .map((id) => docsById.get(id))
+  const orderedDocs: RecentItem[] = DOCS_ORDER.map((id) => docsById.get(id))
     .filter((d): d is NonNullable<typeof d> => !!d)
     .slice(0, 4)
     .map((d) => ({

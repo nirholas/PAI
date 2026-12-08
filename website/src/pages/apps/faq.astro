@@ -56,17 +56,29 @@ function slugify(s: string): string {
 >
   <nav slot="sidebar">
     <p class="sb-brand">FAQ</p>
-    {entries.map((entry) => (
-      <a href={`#${slugify(entry.data.question)}`} class="sb-link">
-        {entry.data.question}
-      </a>
-    ))}
+    {
+      entries.map((entry) => (
+        <a href={`#${slugify(entry.data.question)}`} class="sb-link">
+          {entry.data.question}
+        </a>
+      ))
+    }
     <hr class="sb-divider" />
-    <a href="https://docs.pai.direct/reference/faq/" class="sb-link" style="font-size:0.8125rem" target="_blank" rel="noopener noreferrer">
+    <a
+      href="https://docs.pai.direct/reference/faq/"
+      class="sb-link"
+      style="font-size:0.8125rem"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Full reference FAQ ↗
     </a>
-    <a href="/apps/docs" class="sb-link" style="font-size:0.8125rem">Documentation →</a>
-    <a href="/apps/about" class="sb-link" style="font-size:0.8125rem">About PAI →</a>
+    <a href="/apps/docs" class="sb-link" style="font-size:0.8125rem"
+      >Documentation →</a
+    >
+    <a href="/apps/about" class="sb-link" style="font-size:0.8125rem"
+      >About PAI →</a
+    >
   </nav>
 
   <header class="faq-header">
@@ -78,24 +90,34 @@ function slugify(s: string): string {
   </header>
 
   <section class="faq-list">
-    {rendered.map(({ entry, Content }) => (
-      <article class="faq-item" id={slugify(entry.data.question)}>
-        <h2>{entry.data.question}</h2>
-        <div class="faq-answer">
-          <Content />
-        </div>
-      </article>
-    ))}
+    {
+      rendered.map(({ entry, Content }) => (
+        <article class="faq-item" id={slugify(entry.data.question)}>
+          <h2>{entry.data.question}</h2>
+          <div class="faq-answer">
+            <Content />
+          </div>
+        </article>
+      ))
+    }
   </section>
 
   <footer class="faq-footer">
     <p>
       Still have a question? Check the{' '}
-      <a href="https://docs.pai.direct/reference/faq/" target="_blank" rel="noopener noreferrer">
+      <a
+        href="https://docs.pai.direct/reference/faq/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         full reference FAQ ↗
       </a>{' '}
       or open a{' '}
-      <a href="https://github.com/nirholas/pai/discussions" target="_blank" rel="noopener noreferrer">
+      <a
+        href="https://github.com/nirholas/pai/discussions"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         GitHub discussion ↗
       </a>.
     </p>

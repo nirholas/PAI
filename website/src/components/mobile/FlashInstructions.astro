@@ -1,10 +1,14 @@
 ---
+
 ---
 
 <section class="flash-section" aria-labelledby="flash-heading">
-  <h2 id="flash-heading" class="section-heading">Flash &amp; boot in minutes</h2>
+  <h2 id="flash-heading" class="section-heading">
+    Flash &amp; boot in minutes
+  </h2>
   <p class="flash-intro">
-    Download the ISO, write it to a USB drive, and reboot. No installation, no partition changes.
+    Download the ISO, write it to a USB drive, and reboot. No installation, no
+    partition changes.
   </p>
 
   <ol class="steps">
@@ -12,7 +16,11 @@
       <span class="step__num" aria-hidden="true">1</span>
       <div class="step__content">
         <strong>Download</strong>
-        <p>Grab the latest PAI ISO from the <a href="#download">download section</a> below.</p>
+        <p>
+          Grab the latest PAI ISO from the <a href="#download"
+            >download section</a
+          > below.
+        </p>
       </div>
     </li>
     <li class="step">
@@ -21,26 +29,39 @@
         <strong>Flash to USB</strong>
         <!-- OS-specific instructions injected by JS; fallback shown by default -->
         <div data-os-block="default" class="os-block">
-          <p>Use <strong>Balena Etcher</strong> (Windows/macOS/Linux) or <code>dd</code> on Linux/macOS:</p>
-          <pre class="code-block"><code>dd if=pai.iso of=/dev/sdX bs=4M status=progress</code></pre>
+          <p>
+            Use <strong>Balena Etcher</strong> (Windows/macOS/Linux) or <code
+              >dd</code
+            > on Linux/macOS:
+          </p>
+          <pre
+            class="code-block"><code>dd if=pai.iso of=/dev/sdX bs=4M status=progress</code></pre>
           <p class="os-note">
             On mobile you cannot flash a USB directly — use a desktop computer.
           </p>
         </div>
         <div data-os-block="linux" class="os-block" hidden>
-          <pre class="code-block"><code>sudo dd if=pai.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
-          <p class="os-note">Replace <code>/dev/sdX</code> with your USB drive (check <code>lsblk</code>).</p>
+          <pre
+            class="code-block"><code>sudo dd if=pai.iso of=/dev/sdX bs=4M status=progress conv=fsync</code></pre>
+          <p class="os-note">
+            Replace <code>/dev/sdX</code> with your USB drive (check <code
+              >lsblk</code
+            >).
+          </p>
         </div>
         <div data-os-block="mac" class="os-block" hidden>
-          <pre class="code-block"><code>sudo dd if=pai.iso of=/dev/rdiskN bs=4m && sync</code></pre>
+          <pre
+            class="code-block"><code>sudo dd if=pai.iso of=/dev/rdiskN bs=4m && sync</code></pre>
           <p class="os-note">
-            Replace <code>/dev/rdiskN</code> with your USB disk (check <code>diskutil list</code>).
+            Replace <code>/dev/rdiskN</code> with your USB disk (check <code
+              >diskutil list</code
+            >).
           </p>
         </div>
         <div data-os-block="windows" class="os-block" hidden>
           <p>
-            Use <strong>Rufus</strong> or <strong>Balena Etcher</strong> — select the ISO and your
-            USB drive, then click Flash.
+            Use <strong>Rufus</strong> or <strong>Balena Etcher</strong> — select
+            the ISO and your USB drive, then click Flash.
           </p>
         </div>
       </div>
@@ -50,20 +71,25 @@
       <div class="step__content">
         <strong>Boot</strong>
         <p>
-          Plug the USB into your PC, reboot, and select the USB from your BIOS/UEFI boot menu
-          (usually <kbd>F12</kbd> or <kbd>F2</kbd>).
+          Plug the USB into your PC, reboot, and select the USB from your
+          BIOS/UEFI boot menu (usually <kbd>F12</kbd> or <kbd>F2</kbd>).
         </p>
       </div>
     </li>
   </ol>
 
-  <a href="/apps/flash" class="flash-cta">Open the Flash app for guided setup →</a>
+  <a href="/apps/flash" class="flash-cta"
+    >Open the Flash app for guided setup →</a
+  >
 </section>
 
 <script>
   // Detect OS and show the matching instructions block
-  const platform = (navigator as Navigator & { userAgentData?: { platform: string } })
-    .userAgentData?.platform ?? navigator.platform ?? ''
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform: string } })
+      .userAgentData?.platform ??
+    navigator.platform ??
+    ''
   const os = /mac/i.test(platform)
     ? 'mac'
     : /win/i.test(platform)
@@ -73,8 +99,12 @@
         : null
 
   if (os) {
-    const defaultBlock = document.querySelector('[data-os-block="default"]') as HTMLElement | null
-    const osBlock = document.querySelector(`[data-os-block="${os}"]`) as HTMLElement | null
+    const defaultBlock = document.querySelector(
+      '[data-os-block="default"]',
+    ) as HTMLElement | null
+    const osBlock = document.querySelector(
+      `[data-os-block="${os}"]`,
+    ) as HTMLElement | null
     if (defaultBlock) defaultBlock.hidden = true
     if (osBlock) osBlock.hidden = false
   }
