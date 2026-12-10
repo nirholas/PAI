@@ -159,3 +159,21 @@ We would rather tell you than have you find out the hard way.
 ---
 
 *Last reviewed: 2026-04-17.*
+
+<!-- pq-crypto:start -->
+## Cryptography and post-quantum readiness
+
+Reviewed 2026-12-10 against NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), NIST IR 8547 and NSA CNSA 2.0.
+
+| Area | What this repository uses | Quantum status |
+|---|---|---|
+| Build host images | `Dockerfile.build` in the root, `arm64/`, `desktop/` and `web/` are based on `debian:trixie-slim` and run `lb config` with the same options as before (checked with live-build 20250505 on trixie). | The build container's `curl` and Python use OpenSSL 3.5 and can negotiate X25519MLKEM768 when fetching packages and sources. This changes the build host only, not the ISO. |
+| Live OS (the ISO) | The ISO is still built from Debian 12 (bookworm), set by `--distribution bookworm` in each `build.sh` and `config/bootstrap`. | Bookworm ships OpenSSL 3.0 and cannot negotiate the hybrid ML-KEM key exchange in system TLS (curl, Python, apt over HTTPS). Moving the ISO to Debian 13 (trixie) changes the whole package set and needs a full ISO build and boot test, so it is tracked as a separate migration. OpenSSH 9.2 on bookworm offers `sntrup761x25519-sha512@openssh.com`, a post-quantum hybrid, by default. |
+| Disk encryption | Persistence uses LUKS2 with Argon2id (`cryptsetup luksFormat --type luks2 --pbkdf argon2id`), unlocked by live-boot. | The LUKS2 default cipher is AES-256-XTS, a 256-bit-class symmetric cipher that keeps its margin against quantum search. The passphrase carries the protection, so use a long one. |
+| SSH keys | `pai-ssh-setup` (and the arm64 Settings app) create Ed25519 keys with `ssh-keygen -a 100`. `pai-ssh-setup` now asks for a passphrase and no longer forces an empty one. | Ed25519 is quantum-vulnerable for authentication, but the SSH session key exchange is the hybrid on OpenSSH 9.0 and later, so a recorded session stays protected against harvest-now, decrypt-later when both ends run OpenSSH 9.0 or later. |
+| Wallet sign-in (`demo/`) | Sign-In with Ethereum verifies a wallet's secp256k1 signature with viem. | Verifies a signature made by the user's wallet, so only an Ethereum protocol change can move it. There is no signature scheme of PAI's own. |
+
+Dates that apply: NIST IR 8547 (final, October 2026) deprecates quantum-vulnerable signatures and key establishment (RSA, ECDSA, EdDSA, ECDH) after 2030 and disallows them after 2035, and disallows 112-bit symmetric ciphers in 2030. CNSA 2.0 requires quantum-resistant algorithms in new US National Security System acquisitions from 2027-01-01. AES-256 and SHA-256 or stronger keep their security margin against quantum search.
+
+Report a weakness in this section the same way as any other vulnerability. To re-run the scan: `node scripts/pq-scan.mjs <path-to-this-repo>` from [nirholas/three.ws](https://github.com/nirholas/three.ws).
+<!-- pq-crypto:end -->
