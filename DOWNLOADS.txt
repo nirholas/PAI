@@ -1,5 +1,5 @@
-PAI 0.1.0 — ISO download instructions
-======================================
+PAI 0.1.0: ISO download instructions
+=====================================
 
 STATUS (2026-07-30): hosted downloads are temporarily offline while the
 site moves hosts (get.pai.direct DNS does not currently resolve). The
@@ -21,10 +21,13 @@ Or with wget:
   wget https://get.pai.direct/pai-amd64.iso
   wget https://get.pai.direct/pai-arm64.iso
 
-Verify checksums after downloading (SHA256SUMS is attached to this release):
+Verify checksums after downloading. The v0.1.0 release attaches one
+.sha256 file per image (pai-0.1.0-amd64.iso.sha256 and
+pai-0.1.0-arm64.iso.sha256), and the same hashes are in SHA256SUMS in this
+repository:
 
-  sha256sum -c SHA256SUMS
+  sha256sum -c SHA256SUMS --ignore-missing
 
 Expected hashes:
-  9f27ee062f0f514e55a0fbc80316d5307e470a973505c9be0077c2f7e901b049  pai-0.1.0-amd64.iso
-  2b56662a1e84dd272d6c1a9c22dbae7ca191cd6b23077578cf6dff165b8335d3  pai-0.1.0-arm64.iso
+  e55b5b3c9190f1dd465bcf8e3bd73d718505a5e83583d0a9ca28be3528085f4a  pai-amd64.iso
+  524320aff82602a76a20ac120dbb3b82756f457b33c36e8e71d5389ec1fed830  pai-arm64.iso
