@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/try", "destination": "/try.sh" }],
+  "rewrites": [
+    { "source": "/try", "destination": "/try.sh" },
+    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml" }
+  ],
   "redirects": [
     { "source": "/flash", "destination": "/apps/flash", "statusCode": 301 },
     { "source": "/docs", "destination": "/apps/docs", "statusCode": 301 },

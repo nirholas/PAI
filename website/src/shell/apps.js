@@ -180,7 +180,7 @@ export const APPS = {
     description:
       'Local-only audio player with queue, visualizer, and keyboard controls. Drag in files — nothing leaves your device.',
     icon: '/icons/music.svg',
-    ogImage: '/og/default.svg',
+    ogImage: '/og/music.png',
     default: { w: 520, h: 640 },
   },
   camera: {
@@ -189,7 +189,7 @@ export const APPS = {
     description:
       'Capture stills and record video from your webcam. Everything stays local — photos and clips download straight to your device.',
     icon: '/icons/camera.svg',
-    ogImage: '/og/default.svg',
+    ogImage: '/og/camera.png',
     default: { w: 720, h: 540 },
     single: true,
   },
@@ -199,7 +199,7 @@ export const APPS = {
     description:
       'A creative sketch canvas — draw, fill, layer, and export as PNG. Private by design, no cloud sync.',
     icon: '/icons/studio.svg',
-    ogImage: '/og/default.svg',
+    ogImage: '/og/studio.png',
     default: { w: 900, h: 640 },
   },
   backup: {

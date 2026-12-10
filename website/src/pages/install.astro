@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import release from '../data/release.json'
+import Head from '../components/Head.astro'
 
 const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
 ---
@@ -8,19 +9,10 @@ const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Install PAI</title>
-    <meta
-      name="description"
-      content="Install PAI on a USB drive — one PowerShell command on Windows (flash.ps1), dd on macOS/Linux, Pi Imager for Raspberry Pi, or drag-and-drop with Ventoy."
-    />
-    <link rel="icon" href="/logo/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/logo/favicon-32.png"
+    <Head
+      title="Install PAI on a USB drive | PAI"
+      description="Install PAI on a USB drive: one PowerShell command on Windows (flash.ps1), dd on macOS and Linux, Pi Imager for Raspberry Pi, or drag-and-drop with Ventoy."
+      ogImage="/og/flash.png"
     />
   </head>
   <body class="install-body">
@@ -49,7 +41,7 @@ const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
         <div class="install-container">
           <h1>Install PAI</h1>
           <p class="install-hero__sub">
-            Flash a USB, or try it instantly in a local VM — no commitment, no
+            Flash a USB, or try it instantly in a local VM, no commitment, no
             reboot.
           </p>
           <div class="install-hero__ctas">
@@ -67,7 +59,7 @@ const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
         id="try-it-now"
         class="install-section install-section--highlight"
       >
-        <h2>Try PAI in a VM — no USB, no reboot</h2>
+        <h2>Try PAI in a VM, no USB, no reboot</h2>
         <p>
           The fastest way to see PAI. Runs in a local VM on your machine, boots
           in about 30 seconds, and cleans itself up when you close the window.
@@ -113,10 +105,10 @@ const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
         id="flash-in-browser"
         class="install-section install-section--highlight"
       >
-        <h2>Flash PAI from your browser — no tools required</h2>
+        <h2>Flash PAI from your browser, no tools required</h2>
         <p>
           Download and verify the PAI ISO in your browser, then get a one-click
-          command tailored to your OS. Firefox and Safari supported — with an
+          command tailored to your OS. Firefox and Safari supported, with an
           experimental in-browser WebUSB write for Chrome and Edge users.
         </p>
         <a href="/flash-web" class="install-btn install-btn--primary"
@@ -126,7 +118,7 @@ const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
 
       <div id="pick-your-os"></div>
       <p class="install-lede">
-        Pick the platform you're installing PAI on — a USB drive for PCs and
+        Pick the platform you're installing PAI on, a USB drive for PCs and
         Macs, or a Raspberry Pi SD card via Raspberry Pi Imager.
       </p>
 
@@ -266,8 +258,8 @@ const sizeFmt = (release.sizeMB / 1024).toFixed(1) + ' GB'
         <div>
           <p>
             <strong>PAI doesn't run on phones or tablets.</strong> Mobile hardware
-            can't boot arbitrary Linux distributions — you need a PC, a Mac, or a
-            supported Raspberry Pi.
+            can't boot arbitrary Linux distributions, you need a PC, a Mac, or a supported
+            Raspberry Pi.
           </p>
         </div>
       </aside>
@@ -415,8 +407,8 @@ yay -S pai-cli-git</code></pre>
         <h2>Console (Windows / Linux / macOS)</h2>
         <p class="warn">
           ⚠ Double-check the device path before running <code>dd</code> or
-          <code>flash.ps1</code> — the wrong path will permanently destroy data on
-          that drive.
+          <code>flash.ps1</code>: the wrong path will permanently destroy data
+          on that drive.
         </p>
         <h3>Windows (PowerShell as Administrator)</h3>
         <pre><code>irm https://pai.direct/flash.ps1 | iex</code></pre>
@@ -455,7 +447,7 @@ sudo dd if={release.isoName} of=/dev/rdiskN bs=4m</code></pre>
       </section>
 
       <section id="ventoy" class="install-section">
-        <h2>Ventoy — drag-and-drop (no wipe)</h2>
+        <h2>Ventoy, drag-and-drop (no wipe)</h2>
         <p>
           <a href="https://www.ventoy.net" rel="noreferrer" target="_blank"
             >Ventoy</a

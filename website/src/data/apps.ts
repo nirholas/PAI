@@ -22,10 +22,10 @@ export const apps: AppMeta[] = [
   },
   {
     id: 'how-it-works',
-    title: 'How PAI works — PAI',
+    title: 'PAI explained: amnesic live USB and offline AI | PAI',
     description:
-      'How PAI works: amnesic live USB, offline AI, hardened networking, and free software — explained.',
-    ogImage: '/logo/pai-logo.png',
+      'How the PAI live USB works: it boots into a separate Debian 12 system, runs local AI models offline, hardens the network, and keeps nothing on the host by default.',
+    ogImage: '/og/how-it-works.png',
   },
   {
     id: 'security',

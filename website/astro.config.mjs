@@ -28,6 +28,7 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),
+      filter: (page) => !/^https:\/\/pai\.direct\/apps\/docs\/?$/.test(page),
       serialize(item) {
         const url = new URL(item.url)
         if (url.pathname === '/') item.priority = 1.0

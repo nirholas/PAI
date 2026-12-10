@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import release from '../data/release.json'
+import Head from '../components/Head.astro'
 import Stepper from '../components/flash-web/Stepper.astro'
 import StepDetect from '../components/flash-web/StepDetect.astro'
 import StepDownload from '../components/flash-web/StepDownload.astro'
@@ -8,25 +9,15 @@ import StepMethod from '../components/flash-web/StepMethod.astro'
 import StepFlash from '../components/flash-web/StepFlash.astro'
 import StepBoot from '../components/flash-web/StepBoot.astro'
 
-const title = 'Browser Installer — PAI'
+const title = 'Browser Installer, PAI'
 const description =
-  'Download, verify, and flash PAI to a USB drive — entirely from your browser. No tools required.'
+  'Download, verify, and flash PAI to a USB drive, entirely from your browser. No tools required.'
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" href="/logo/favicon.ico" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/logo/favicon-32.png"
-    />
+    <Head title={title} description={description} ogImage="/og/flash.png" />
   </head>
   <body class="flash-body">
     <a href="#flash-main" class="skip-link">Skip to main content</a>
@@ -50,7 +41,7 @@ const description =
     <main id="flash-main" class="flash-container flash-main">
       <h1 class="flash-title">Browser Installer</h1>
       <p class="flash-lede">
-        Download, verify, and flash PAI to a USB drive — entirely from your
+        Download, verify, and flash PAI to a USB drive, entirely from your
         browser.
       </p>
 

@@ -14,8 +14,8 @@ const sections = [
 ---
 
 <ContentApp
-  title="How PAI works"
-  description="How PAI works: amnesic live USB, offline AI, hardened networking, and free software — explained."
+  title="PAI explained: amnesic live USB and offline AI"
+  description="How the PAI live USB works: it boots into a separate Debian 12 system, runs local AI models offline, hardens the network, and keeps nothing on the host by default."
 >
   <nav slot="sidebar">
     <p class="sb-brand">How PAI works</p>
@@ -41,7 +41,7 @@ const sections = [
   <h1>How PAI works</h1>
   <p class="lede">
     PAI is a bootable USB operating system that turns any x86-64 computer into a
-    private AI workstation — offline, amnesic, and leaving nothing behind.
+    private AI workstation, offline, amnesic, and leaving nothing behind.
   </p>
 
   <!-- ──────────────────────────────────────────── Pillar 1 -->
@@ -94,7 +94,7 @@ const sections = [
     <p>
       PAI never writes anything to the host hard disk and only runs from the
       memory of the computer. Memory is fully cleared when you shut down,
-      erasing all possible traces — including AI conversations, which exist only
+      erasing all possible traces, including AI conversations, which exist only
       in RAM while PAI is running.
     </p>
   </section>
@@ -106,7 +106,7 @@ const sections = [
       encrypted partition on the USB stick: your AI model weights, chat history,
       SSH keys, Wi-Fi passwords, wallets, and additional software. The
       persistent partition is optional, LUKS2-encrypted, and you always decide
-      what is persistent — everything else stays amnesic.
+      what is persistent, everything else stays amnesic.
     </p>
     <ul class="see-also">
       <li><a href="/apps/docs">Set up encrypted persistence</a></li>
@@ -120,7 +120,7 @@ const sections = [
   <section id="private-ai">
     <h3>Local models, no cloud</h3>
     <p>
-      Every major AI service — ChatGPT, Claude, Gemini — sends your prompts to
+      Every major AI service, ChatGPT, Claude, Gemini, sends your prompts to
       remote servers where you have no control over who reads them, how long
       they are stored, or who they are shared with.
     </p>
@@ -156,25 +156,26 @@ const sections = [
     </p>
     <ul>
       <li>
-        <strong>MAC address randomized on every boot</strong> — the host machine presents
-        a fresh hardware identity each session, so Wi-Fi operators can't link you
-        across visits.
+        <strong>MAC address randomized on every boot</strong>: the host machine
+        presents a fresh hardware identity each session, so Wi-Fi operators
+        can't link you across visits.
       </li>
       <li>
-        <strong>UFW firewall, default-deny inbound</strong> — nothing on the local
-        network can reach services running on PAI, including Ollama and the PAI UI.
+        <strong>UFW firewall, default-deny inbound</strong>: nothing on the
+        local network can reach services running on PAI, including Ollama and
+        the PAI UI.
       </li>
       <li>
         <strong>No telemetry, no analytics, no auto-updates phoning home</strong
-        > — PAI does not make a single network call unless you initiate it.
+        >: PAI does not make a single network call unless you initiate it.
       </li>
     </ul>
     <h3>Tor for everything (opt-in)</h3>
     <p>
-      Run <code>sudo pai-privacy on</code> and all outbound traffic — including DNS
-      — is routed through the Tor network. This hides your IP from whatever server
-      you're talking to, and hides what you're doing on the network from your ISP
-      or local observer.
+      Run <code>sudo pai-privacy on</code> and all outbound traffic, including DNS,
+      is routed through the Tor network. This hides your IP from whatever server you're
+      talking to, and hides what you're doing on the network from your ISP or local
+      observer.
     </p>
     <p>
       Unlike Tails, PAI does not force Tor by default. PAI's focus is <em
@@ -191,29 +192,30 @@ const sections = [
     <h3>Digital toolbox</h3>
     <p>
       PAI includes a curated selection of applications to work on sensitive
-      material and communicate securely — ready to use and configured with safe
+      material and communicate securely, ready to use and configured with safe
       defaults:
     </p>
     <ul>
       <li>
-        <strong>Chat</strong> — local LLM chat UI, talks to Ollama over localhost
+        <strong>Chat</strong>: local LLM chat UI, talks to Ollama over localhost
         only
       </li>
       <li>
-        <strong>Ollama</strong> — run and manage 100+ open-weight models offline
+        <strong>Ollama</strong>: run and manage 100+ open-weight models offline
       </li>
       <li>
-        <strong>Firefox ESR</strong> — with uBlock Origin and hardened defaults
+        <strong>Firefox ESR</strong>: with uBlock Origin and hardened defaults
       </li>
       <li>
-        <strong>Terminal (foot)</strong> — zsh, tmux, and common dev tools pre-installed
+        <strong>Terminal (foot)</strong>: zsh, tmux, and common dev tools
+        pre-installed
       </li>
       <li>
-        <strong>Electrum & Monero wallets</strong> — pre-configured with sane privacy
-        defaults
+        <strong>Electrum & Monero wallets</strong>: pre-configured with sane
+        privacy defaults
       </li>
       <li>
-        <strong>Sway + Waybar</strong> — a keyboard-first Wayland tiling desktop
+        <strong>Sway + Waybar</strong>: a keyboard-first Wayland tiling desktop
       </li>
     </ul>
     <p>

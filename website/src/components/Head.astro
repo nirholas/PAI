@@ -6,7 +6,7 @@ interface Props {
   description: string
   /**
    * Absolute or root-relative path to OG image (1200×630 PNG).
-   * Falls back to the PAI logo until per-app PNGs are generated.
+   * Falls back to the generated home card (/og/home.png).
    */
   ogImage?: string
   /** Overrides the canonical URL; defaults to current page URL. */
@@ -18,7 +18,7 @@ interface Props {
 const {
   title,
   description,
-  ogImage = '/logo/pai-logo.png',
+  ogImage = '/og/home.png',
   canonical,
   structuredData,
 } = Astro.props

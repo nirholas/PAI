@@ -13,22 +13,37 @@ import MobileFooter from '../components/mobile/MobileFooter.astro'
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'PAI',
-  applicationCategory: 'OperatingSystem',
-  operatingSystem: 'Live USB, runs on x86_64 and ARM64',
-  description:
-    'Boot from USB on any PC and run local AI models with zero cloud, zero accounts, and zero telemetry. PAI is an open-source Linux OS built for private, offline AI.',
-  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-  url: 'https://pai.direct',
-  downloadUrl: 'https://pai.direct/apps/flash',
-  offers: { '@type': 'Offer', price: '0' },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://pai.direct/#website',
+      name: 'PAI',
+      url: 'https://pai.direct/',
+      description:
+        'PAI is a bootable Debian 12 live USB operating system that runs Ollama and Open WebUI locally for private, offline AI.',
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://pai.direct/#software',
+      name: 'PAI',
+      applicationCategory: 'OperatingSystem',
+      operatingSystem: 'Debian 12 live USB for x86_64 and ARM64',
+      softwareVersion: '0.1.0',
+      description:
+        'PAI is a bootable Debian 12 live USB operating system that runs Ollama and Open WebUI locally, so you can chat with open-source AI models privately and offline, with no cloud, no accounts and nothing kept on the host machine by default.',
+      url: 'https://pai.direct/',
+      downloadUrl: 'https://pai.direct/apps/flash',
+      sameAs: ['https://github.com/nirholas/PAI'],
+      isPartOf: { '@id': 'https://pai.direct/#website' },
+    },
+  ],
 }
 ---
 
 <Shell
-  title="PAI — AI that runs on your machine. Not theirs."
-  description="Boot from USB on any PC and run local AI models with zero cloud, zero accounts, and zero telemetry. PAI is an open-source Linux OS built for private, offline AI."
+  title="PAI, AI that runs on your machine. Not theirs."
+  description="PAI is a bootable Debian 12 live USB that runs Ollama and Open WebUI locally. Boot it on a PC and chat with open-source AI models privately and offline, with no cloud, no accounts and nothing kept on the machine."
   ogImage="/og/home.png"
   structuredData={structuredData}
 >
@@ -55,7 +70,7 @@ const structuredData = {
   -->
   <div id="pai-mobile">
     <div class="mobile-desktop-banner" role="note" aria-label="Desktop notice">
-      Best experienced on a desktop — visit on a PC to run the live OS →
+      Best experienced on a desktop, visit on a PC to run the live OS →
     </div>
 
     <main id="mobile-main" class="mobile-main">
