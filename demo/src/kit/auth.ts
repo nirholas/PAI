@@ -2,9 +2,10 @@ import { ed25519 } from '@noble/curves/ed25519.js';
 import { base58 } from '@scure/base';
 import { createPublicClient, getAddress, http, isAddress, recoverMessageAddress, type Chain } from 'viem';
 import { arbitrum, base, baseSepolia, bsc, mainnet, optimism, polygon, sepolia } from 'viem/chains';
-import { createSiweMessage, generateSiweNonce } from 'viem/siwe';
+import { createSiweMessage } from 'viem/siwe';
 
 import { HttpError } from './http';
+import { challengeNonce } from './nonce';
 
 export type ChainKind = 'evm' | 'sol';
 
@@ -30,7 +31,7 @@ export function buildChallenge(opts: {
   statement: string;
 }): Challenge {
   const url = new URL(opts.origin);
-  const nonce = generateSiweNonce();
+  const nonce = challengeNonce();
   const issuedAt = new Date();
   const expirationTime = new Date(issuedAt.getTime() + NONCE_TTL_MS);
   if (opts.chain === 'evm') {
