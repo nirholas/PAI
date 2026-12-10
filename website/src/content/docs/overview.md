@@ -463,7 +463,7 @@ The `-v "$PWD/output:/output"` mount is what gets the ISO out of the container: 
 
 ```
 Dockerfile.build
-├── debian:bookworm-slim (base)
+├── debian:trixie-slim (build host base)
 ├── live-build, debootstrap, debian-archive-keyring
 ├── squashfs-tools, xorriso
 ├── grub-pc-bin, grub-efi-amd64-bin

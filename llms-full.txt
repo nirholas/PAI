@@ -474,7 +474,7 @@ ls -lh output/*.iso
 
 ```
 Dockerfile.build
-├── debian:bookworm-slim (base)
+├── debian:trixie-slim (build host base)
 ├── live-build, debootstrap, squashfs-tools, xorriso
 ├── grub-pc-bin, grub-efi-amd64-bin
 ├── isolinux, syslinux-common

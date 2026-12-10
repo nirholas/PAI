@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # Force fresh apt state (avoids stale GPG signature errors in Docker layer cache)
 RUN rm -rf /var/lib/apt/lists/* && \
