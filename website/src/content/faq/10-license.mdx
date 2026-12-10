@@ -1,26 +1,13 @@
 ---
-question: 'Is it GPL?'
+question: 'What license does PAI use?'
 order: 10
 ---
 
-Yes — PAI's system integration code is released under the **GNU General Public License v3.0** (GPL-3.0).
+PAI's own source code is published on GitHub, and the repository's [LICENSE](https://github.com/nirholas/PAI/blob/main/LICENSE) file says **all rights reserved**. It grants no right to use, copy, modify or redistribute PAI beyond what the copyright owner permits in writing, so read that file before you redistribute or fork it. Contributions by pull request are welcome.
 
-You are free to:
+**Included software keeps its own licenses.** PAI is assembled from third-party components, and each stays under its own terms:
 
-- Use PAI for any purpose, including commercial
-- Study how PAI works and modify it
-- Redistribute PAI to others
-- Distribute your modified versions
-
-The only condition: if you distribute a modified version, you must make the source code available under the same GPL-3.0 license.
-
-**Included software retains its own licenses:**
-
+- Debian packages: various free-software licenses (GPL, LGPL, BSD, MIT and others)
 - Ollama: MIT license
-- PAI UI (derived from LobeChat): MIT license
-- Debian packages: various (GPL, LGPL, BSD, MIT) — all DFSG-compliant
 - Firefox ESR: Mozilla Public License 2.0
-
-**In practice:** you can fork PAI, add your own tools, and distribute it — as long as you publish your fork's source code. The GPL ensures PAI remains open and improvements flow back to the community.
-
-See the [LICENSE](https://github.com/nirholas/pai/blob/main/LICENSE) file for the full text.
+- Open WebUI: see the [Open WebUI repository](https://github.com/open-webui/open-webui) for its current license

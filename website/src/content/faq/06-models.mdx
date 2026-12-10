@@ -3,9 +3,9 @@ question: 'What models does it ship with?'
 order: 6
 ---
 
-PAI ships without any pre-bundled models to keep the ISO small (~912 MB). You download models on first use.
+PAI ships with one small model baked into the image, `llama3.2:1b`, so the first boot works offline. The v0.1.0 images are 8 to 9 GB. You download any other model on first use.
 
-Any model supported by Ollama works — that's hundreds of models:
+Any model supported by Ollama works:
 
 | Model               | Size  | Best for                      |
 | ------------------- | ----- | ----------------------------- |
@@ -31,4 +31,4 @@ Or through the PAI chat interface at `localhost:8080`.
 - 8 GB RAM: use `llama3.1:8b` or `mistral:7b`
 - 16 GB+ RAM: use larger 13B+ models
 
-**Pre-bundling roadmap:** a future release will include a small model (e.g., Phi-3 Mini) baked into the ISO for instant offline use without any downloads.
+A first-boot model picker that is aware of your RAM is still on the roadmap.

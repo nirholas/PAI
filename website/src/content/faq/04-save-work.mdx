@@ -3,12 +3,12 @@ question: 'Can I save my work?'
 order: 4
 ---
 
-Yes — with opt-in encrypted persistence.
+Yes, with opt-in encrypted persistence. It is in the source tree but not in the v0.1.0 release, so build from source to get it.
 
 By default, PAI is amnesic: everything is wiped at shutdown. To save data across sessions, set up the encrypted persistence partition:
 
 ```bash
-# First-time setup (creates LUKS partition on your USB)
+# First-time setup (creates a LUKS partition on a second USB drive, never the one you booted from)
 sudo pai-persistence setup
 
 # Save your data manually at any time
