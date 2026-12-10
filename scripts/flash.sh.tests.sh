@@ -88,10 +88,20 @@ while [[ $# -gt 0 ]]; do
 done
 case "$url" in
     *api.github.com*)
-        echo '{"assets":[{"name":"SHA256SUMS","browser_download_url":"https://github.com/nirholas/pai/releases/download/v0.1.0/SHA256SUMS"}]}'
+        if [[ "${FAKE_RELEASE_MODE:-}" == "per-arch" ]]; then
+            echo '{"assets":[{"name":"pai-0.1.0-amd64.iso.sha256","browser_download_url":"https://github.com/nirholas/pai/releases/download/v0.1.0/pai-0.1.0-amd64.iso.sha256"},{"name":"pai-0.1.0-arm64.iso.sha256","browser_download_url":"https://github.com/nirholas/pai/releases/download/v0.1.0/pai-0.1.0-arm64.iso.sha256"}]}'
+        else
+            echo '{"assets":[{"name":"SHA256SUMS","browser_download_url":"https://github.com/nirholas/pai/releases/download/v0.1.0/SHA256SUMS"}]}'
+        fi
         ;;
     *SHA256SUMS)
         cat "$FAKE_SUMS"
+        ;;
+    *amd64.iso.sha256)
+        grep 'amd64' "$FAKE_SUMS"
+        ;;
+    *arm64.iso.sha256)
+        grep 'arm64' "$FAKE_SUMS"
         ;;
     *.iso)
         echo "$url" >> "$FAKE_LOG.urls"
@@ -238,7 +248,35 @@ run_file "$FLASH_SH" '1\nYES\n'
 check "amd64: a download that does not match its hash is never flashed" bash -c "! grep -q '^dd ' '$FAKE_LOG'"
 check "amd64: the mismatch is reported" out_has "SHA256 mismatch"
 
+# The published v0.1.0 release has no SHA256SUMS asset, only one
+# pai-<version>-<arch>.iso.sha256 file per image. The flasher must use those.
 reset
+printf '%s\n' \
+    "$ISO_SHA  pai-amd64.iso" \
+    "0000000000000000000000000000000000000000000000000000000000000000  pai-arm64.iso" > "$FAKE_SUMS"
+FAKE_RELEASE_MODE=per-arch run_file "$FLASH_SH" '1\nYES\n'
+check "amd64: a release with only per-image .sha256 assets is verified" out_has "SHA256 OK: $ISO_SHA"
+check "amd64: the image verified from a per-image .sha256 asset is flashed" grep -q "^dd if=.* of=/dev/sdz " "$FAKE_LOG"
+
+reset
+printf '%s\n' \
+    "0000000000000000000000000000000000000000000000000000000000000000  pai-amd64.iso" \
+    "$ISO_SHA  pai-arm64.iso" > "$FAKE_SUMS"
+FAKE_RELEASE_MODE=per-arch run_file "$FLASH_SH" '1\nYES\n'
+check "amd64: a mismatch against a per-image .sha256 asset is never flashed" bash -c "! grep -q '^dd ' '$FAKE_LOG'"
+check "amd64: a mismatch against a per-image .sha256 asset is reported" out_has "SHA256 mismatch"
+
+reset
+printf '%s\n' \
+    "0000000000000000000000000000000000000000000000000000000000000000  pai-amd64.iso" \
+    "$ISO_SHA  pai-arm64.iso" > "$FAKE_SUMS"
+FAKE_RELEASE_MODE=per-arch run_file "$FLASH_SH" '1\nYES\n' --arch arm64
+check "arm64: the arm64 .sha256 asset is the one used" out_has "SHA256 OK: $ISO_SHA"
+
+reset
+printf '%s\n' \
+    "0000000000000000000000000000000000000000000000000000000000000000  pai-0.1.0-amd64.iso" \
+    "$ISO_SHA  pai-0.1.0-arm64.iso" > "$FAKE_SUMS"
 run_file "$FLASH_SH" '1\nYES\n' --arch arm64
 check "--arch arm64 downloads the arm64 image" grep -q "pai-arm64.iso" "$FAKE_LOG.urls"
 check "--arch arm64 verifies against the arm64 hash" out_has "SHA256 OK: $ISO_SHA"

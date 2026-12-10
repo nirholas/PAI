@@ -280,8 +280,10 @@ check_release_host() {
     return 1
 }
 
-# Fetch expected SHA256 from the latest GitHub release's SHA256SUMS asset
-# when the caller did not pass --sha256. Writes the hash to stdout.
+# Fetch expected SHA256 from the latest GitHub release when the caller did not
+# pass --sha256. Writes the hash to stdout.
+# A release may attach one SHA256SUMS file, or one checksum file per image
+# (pai-<version>-<arch>.iso.sha256, as v0.1.0 does). Both are accepted.
 # Releases list the image as pai-<version>-<arch>.iso; the mirror serves the
 # same bytes as pai-<arch>.iso, so either spelling is accepted.
 fetch_expected_sha256() {
@@ -289,11 +291,16 @@ fetch_expected_sha256() {
     command -v curl &>/dev/null || return 1
     local release_json
     release_json=$(curl -fsSL "$GITHUB_API" 2>/dev/null) || return 1
-    local sums_url
+    local urls
     if command -v jq &>/dev/null; then
-        sums_url=$(echo "$release_json" | jq -r '[.assets[] | select(.name == "SHA256SUMS")] | first | .browser_download_url // empty')
+        urls=$(echo "$release_json" | jq -r '.assets[].browser_download_url // empty')
     else
-        sums_url=$(echo "$release_json" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*SHA256SUMS"' | head -1 | sed 's/.*"browser_download_url"[[:space:]]*:[[:space:]]*"//;s/"$//')
+        urls=$(echo "$release_json" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"browser_download_url"[[:space:]]*:[[:space:]]*"//;s/"$//')
+    fi
+    local sums_url
+    sums_url=$(echo "$urls" | grep '/SHA256SUMS$' | head -1)
+    if [[ -z "$sums_url" ]]; then
+        sums_url=$(echo "$urls" | grep -E "/pai-(.+-)?${arch}\.iso\.sha256$" | head -1)
     fi
     [[ -n "$sums_url" ]] || return 1
     local sums
@@ -362,7 +369,7 @@ else
         warn "Skipping SHA256 verification (--skip-verify --force)."
     else
         if [[ -z "$EXPECTED_SHA256" ]]; then
-            info "Fetching SHA256SUMS from latest GitHub release..."
+            info "Fetching the checksum from the latest GitHub release..."
             EXPECTED_SHA256=$(fetch_expected_sha256 "$ARCH" || true)
         fi
         if [[ -z "$EXPECTED_SHA256" ]]; then
