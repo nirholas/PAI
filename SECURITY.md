@@ -1,9 +1,9 @@
 # Security Policy
 
 PAI is a privacy-focused live operating system. Security is not a feature
-bolted on — it is the reason the project exists. This document describes
+bolted on, it is the reason the project exists. This document describes
 how security updates flow, how to report vulnerabilities, what is in and
-out of scope, and — honestly — where PAI's defenses end.
+out of scope, and, honestly, where PAI's defenses end.
 
 See also: [PRIVACY.md](docs/src/PRIVACY.md) · [ETHICS.md](ETHICS.md)
 
@@ -27,8 +27,9 @@ Check your running version with `cat /etc/pai-release`.
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
+- **Private advisory (preferred):** <https://github.com/nirholas/PAI/security/advisories/new>
 - **Email:** `support@pai.direct` (monitored by the maintainers)
-- **PGP fingerprint:** published at <https://pai-os.org/.well-known/security.txt> once the domain is live; until then, contact `support@pai.direct` directly.
+- **PGP:** no PGP key is published yet. Use the private advisory form above, or email and ask for an encrypted channel.
 - **Acknowledgement window:** within **72 hours**
 - **Coordinated disclosure window:** **90 days** from acknowledgement,
   extendable by mutual agreement if a fix requires more time
@@ -65,7 +66,7 @@ publish an advisory. We do not offer paid bounties at this time.
 - Vulnerabilities in Linux kernel, Wayland/Sway, or other upstream
   components → report to the relevant upstream maintainers.
 
-If you are not sure where an issue belongs, email us anyway — we will
+If you are not sure where an issue belongs, email us anyway, we will
 help route it.
 
 ---
@@ -76,7 +77,7 @@ Thanks to researchers who have responsibly disclosed issues in PAI:
 
 <!-- Researchers will be listed here once the first coordinated disclosure lands. -->
 
-*(empty — be the first)*
+*(empty, be the first)*
 
 ---
 
@@ -87,13 +88,13 @@ pending)*. Brief recap:
 
 **PAI is designed to defend against:**
 
-- **Local forensic analysis** of the host PC after shutdown — the live
+- **Local forensic analysis** of the host PC after shutdown: the live
   system leaves no files on the internal disk by default.
-- **Passive network observers** on the local link — Tor, UFW defaults,
+- **Passive network observers** on the local link: Tor, UFW defaults,
   and MAC spoofing reduce what a watcher on the same Wi-Fi can learn.
-- **Casual anti-virus and EDR on borrowed hardware** — PAI runs entirely
+- **Casual anti-virus and EDR on borrowed hardware**: PAI runs entirely
   from RAM / USB and does not touch the internal OS.
-- **Upstream telemetry** — no distro analytics, no model-usage pings,
+- **Upstream telemetry**: no distro analytics, no model-usage pings,
   no crash reporters. See [PRIVACY.md](docs/src/PRIVACY.md).
 
 **PAI is NOT designed to defend against:**
@@ -105,7 +106,7 @@ pending)*. Brief recap:
   controllers). PAI cannot see below the OS.
 - **Physical coercion** ("rubber-hose cryptanalysis"). A passphrase you
   are forced to reveal protects nothing.
-- **Compromised hardware** — keyloggers, tampered USB sticks, screen
+- **Compromised hardware**: keyloggers, tampered USB sticks, screen
   cameras. Trust your hardware before you trust PAI.
 - **Malicious models.** PAI runs models you load. A malicious
   fine-tune can produce malicious output; PAI does not vet model weights.
