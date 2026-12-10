@@ -22,7 +22,8 @@ fi
 mkdir -p "$SSH_DIR"
 chmod 700 "$SSH_DIR"
 
-ssh-keygen -t ed25519 -C "$email" -f "$SSH_DIR/id_ed25519" -N ""
+# ssh-keygen prompts for a passphrase (press Enter for none); -a 100 slows offline guessing of the passphrase
+ssh-keygen -t ed25519 -a 100 -C "$email" -f "$SSH_DIR/id_ed25519"
 
 echo ""
 echo "=== Your SSH public key ==="
