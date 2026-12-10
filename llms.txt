@@ -1,8 +1,8 @@
 # PAI
 
-> A complete private computer on a USB stick. PAI is a bootable Debian 12 Linux distro that runs Ollama locally on any x86_64 or ARM64 machine: full desktop, local AI, hardened networking, all in RAM. Plug in, boot in seconds, work anywhere, pull the stick and nothing stays behind. Your AI on your hardware, no cloud, no accounts. https://pai.direct
+> A complete private computer on a USB stick. PAI is a bootable Debian 12 Linux live USB that runs Ollama and Open WebUI locally on x86_64 PCs (and ARM64 machines with the separate ARM64 image): full desktop, local AI, hardened networking, and by default nothing persisted after shutdown. Plug in, boot, work anywhere, pull the stick and nothing stays behind. Your AI on your hardware, no cloud, no accounts. https://pai.direct
 
-PAI is an open-source repository by nirholas, part of the three.ws ecosystem.
+PAI is a public repository by nirholas, part of the three.ws ecosystem. The LICENSE file says all rights reserved. Prebuilt ISOs are not hosted at the moment: build from source (see the README Quick Start).
 
 ## Docs
 
@@ -15,6 +15,7 @@ PAI is an open-source repository by nirholas, part of the three.ws ecosystem.
 - [Included Software](https://github.com/nirholas/PAI/blob/HEAD/README.md#included-software)
 - [Try in a VM](https://github.com/nirholas/PAI/blob/HEAD/README.md#try-in-a-vm)
 - [Flash to USB](https://github.com/nirholas/PAI/blob/HEAD/README.md#flash-to-usb)
+- [FAQ](https://github.com/nirholas/PAI/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/PAI/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/PAI/blob/HEAD/llms-full.txt): the README inlined
 
