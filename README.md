@@ -19,12 +19,12 @@ PAI is a bootable Debian 12 live USB operating system that runs [Ollama](https:/
 
 <p align="center">
   <strong>Private AI on a bootable USB drive.</strong><br>
-  <em>Your secure, offline-first AI assistant — carry it anywhere, leave no trace.</em>
+  <em>Your secure, offline-first AI assistant. Carry it anywhere, leave no trace.</em>
 </p>
 
 <p align="center">
   <strong>A complete computer. In your pocket.</strong><br>
-  <em>PAI is an entire operating system — lean enough to fit on a USB stick, powerful enough to run local AI. Forgot your laptop? Plug the drive into any machine and you're home.</em>
+  <em>PAI is an entire operating system, lean enough to fit on a USB stick, powerful enough to run local AI. Forgot your laptop? Plug the drive into any machine and you're home.</em>
 </p>
 
 <p align="center">
@@ -76,7 +76,7 @@ Then reboot, select USB from your boot menu (F12/F2/DEL), and you're in.
 
 PAI is a **bootable live USB operating system** built on Debian 12 (bookworm) that gives you a private, portable AI workstation. Plug it into an x86_64 PC (or run the ARM64 image on Apple Silicon through UTM), boot from USB, and you have:
 
-- **An offline AI assistant** running locally via [Ollama](https://ollama.com/) — no cloud, no API keys, no data leaving your machine
+- **An offline AI assistant** running locally via [Ollama](https://ollama.com/): no cloud, no API keys, no data leaving your machine
 - **A privacy-hardened environment** with MAC spoofing, firewall, and Tor integration
 - **A complete desktop** with Sway (Wayland), Firefox ESR, and essential tools
 - **Zero installation**: the host machine's hard drive is not used or modified
@@ -85,7 +85,7 @@ Like [Tails](https://tails.net/) is to privacy-focused browsing, **PAI is to pri
 
 ### A computer you can carry anywhere
 
-Take a second to sit with what this is: **a full desktop operating system that fits on a USB stick**. Not a recovery disk. Not a rescue tool. Not a stripped-down appliance. A real, working computer — desktop, browser, terminal, files, local AI — on a piece of plastic you can slip into a pocket or a wallet.
+Take a second to sit with what this is: **a full desktop operating system that fits on a USB stick**. Not a recovery disk. Not a rescue tool. Not a stripped-down appliance. A real, working computer, desktop, browser, terminal, files, local AI, on a piece of plastic you can slip into a pocket or a wallet.
 
 - **Forgot your laptop?** Plug PAI into an x86_64 machine (a library PC, a hotel business-center terminal, a friend's desktop, an airport kiosk) and you're home. Same desktop, same AI, same environment. Pull the stick when you leave; the host remembers nothing.
 - **Travel lighter than light.** A 16 GB USB drive weighs a few grams and holds the entire OS, the AI, and every tool you need to get work done.
@@ -95,12 +95,12 @@ This is the headline feature, and it bears repeating: PAI is a legit computer on
 
 ### The Problem
 
-Every major AI service — ChatGPT, Claude, Gemini — requires sending your prompts, documents, and conversations to remote servers operated by third parties. You have no control over:
+Every major AI service, ChatGPT, Claude, Gemini, requires sending your prompts, documents, and conversations to remote servers operated by third parties. You have no control over:
 
-- **Who reads your data** — your prompts are processed on hardware you don't own
-- **How long it's stored** — retention policies change, breaches happen
-- **Who it's shared with** — training data pipelines, government requests, partnerships
-- **Where it goes** — cross-border data transfers, jurisdictional exposure
+- **Who reads your data**: your prompts are processed on hardware you don't own
+- **How long it's stored**: retention policies change, breaches happen
+- **Who it's shared with**: training data pipelines, government requests, partnerships
+- **Where it goes**: cross-border data transfers, jurisdictional exposure
 
 Even "private" or "enterprise" tiers ultimately require trust in a corporation's infrastructure and policies.
 
@@ -110,10 +110,10 @@ PAI eliminates the entire trust chain:
 
 | | Cloud AI | PAI |
 |---|---|---|
-| **Where your prompts go** | Remote servers | Nowhere — stays on your hardware |
+| **Where your prompts go** | Remote servers | Nowhere: stays on your hardware |
 | **Who can read them** | The provider, their employees, subprocessors | Only you |
 | **Network required** | Always | Never (fully offline) |
-| **Traces left behind** | Server logs, training data, analytics | None — RAM is wiped on shutdown |
+| **Traces left behind** | Server logs, training data, analytics | None: RAM is wiped on shutdown |
 | **Cost** | Subscription or per-token pricing | No subscription and no API fees (you supply the hardware) |
 | **Data jurisdiction** | Wherever their servers are | Wherever you are |
 
@@ -156,7 +156,7 @@ USB plugged in → BIOS/UEFI selects USB → GRUB/ISOLINUX loads kernel
 PAI is built using [Debian live-build](https://live-team.pages.debian.net/live-manual/), the same toolchain used by Debian, Tails, and Kali Linux. The build process:
 
 1. **Bootstrap**: debootstraps a minimal Debian 12 (bookworm) root filesystem
-2. **Chroot** — installs packages and runs hook scripts inside the chroot:
+2. **Chroot**: installs packages and runs hook scripts inside the chroot:
    - `0050`: profile system
    - `0100`: Ollama (pinned release, GPU libs stripped for CPU-only operation)
    - `0150`: pre-pulls the default model so first boot works offline
@@ -177,8 +177,8 @@ PAI is built using [Debian live-build](https://live-team.pages.debian.net/live-m
    - `0830`: encryption (GnuPG, LUKS)
    - `0840`: system utilities
    - `0900`: opt-in encrypted persistence
-3. **Cleanup** — strips GPU libs (~2GB), docs, man pages, non-English locales, caches
-4. **Binary** — compresses the filesystem into squashfs, generates hybrid ISO
+3. **Cleanup**: strips GPU libs (~2GB), docs, man pages, non-English locales, caches
+4. **Binary**: compresses the filesystem into squashfs, generates hybrid ISO
 
 ### ISO Size
 
@@ -190,7 +190,7 @@ The result is measured in gigabytes, not megabytes: the v0.1.0 images were 8 to 
 
 ## Privacy & Security Model
 
-PAI implements defense-in-depth across multiple layers. The goal is not just privacy but **operational security** — making it difficult for an adversary to determine what you did, when, or where.
+PAI implements defense-in-depth across multiple layers. The goal is not just privacy but **operational security**: making it difficult for an adversary to determine what you did, when, or where.
 
 ### Layer 1: Amnesic by Design
 
@@ -198,7 +198,7 @@ Like Tails, PAI is **amnesic** by default. It runs from the read-only squashfs o
 
 - **No hard disk access**: PAI does not mount the host machine's internal drives on its own
 - **RAM-held state**: by default, everything you write lives only in volatile memory
-- **Clean shutdown** — powering off clears all RAM, destroying:
+- **Clean shutdown**: powering off clears all RAM, destroying:
   - Chat history and AI conversations
   - Downloaded files and browser history
   - Wi-Fi credentials and network logs
@@ -213,12 +213,12 @@ There is no forensic residue. The machine returns to its pre-boot state.
 | Feature | Implementation | Default State |
 |---|---|---|
 | **MAC spoofing** | `macchanger` via `pai-mac-spoof.service` | ✅ Active on every boot |
-| **Firewall** | `ufw` — deny incoming, allow outgoing, localhost only | ✅ Active on every boot |
+| **Firewall** | `ufw`: deny incoming, allow outgoing, localhost only | ✅ Active on every boot |
 | **Tor routing** | Transparent proxy via `tor` + `iptables` | ⬡ Opt-in (`sudo pai-privacy on`) |
 | **DNS privacy** | Tor DNS resolution when privacy mode is active | ⬡ Opt-in |
 | **Wi-Fi randomization** | NetworkManager `cloned-mac-address=random` | ✅ Active on every boot |
 
-**MAC spoofing** randomizes your hardware address on every boot. The access point, ISP, and any local network observer sees a different device each time. Combined with Tor, your traffic is encrypted through three relays — no single relay knows both your identity and your destination.
+**MAC spoofing** randomizes your hardware address on every boot. The access point, ISP, and any local network observer sees a different device each time. Combined with Tor, your traffic is encrypted through three relays, no single relay knows both your identity and your destination.
 
 **Firewall** denies all incoming connections by default. Ollama binds to `127.0.0.1`. The Chat UI listens on port 8080 and the firewall keeps it off the network, so neither is reachable from other machines, even on the local subnet. The SSH server is installed but masked: nothing accepts remote logins unless you unmask it.
 
@@ -229,10 +229,10 @@ The AI runs **entirely on-device** using [Ollama](https://ollama.com/). No token
 - **Model execution**: CPU-only (GPU libs stripped to save space)
 - **Model storage**: Pulled into RAM or persistent storage on first use
 - **Network**: Ollama never phones home. It binds to `127.0.0.1:11434`
-- **Supported models**: Any GGUF-compatible model — Llama 3.1, Mistral, Phi-3, Gemma, Qwen, DeepSeek, etc.
+- **Supported models**: Any GGUF-compatible model: Llama 3.1, Mistral, Phi-3, Gemma, Qwen, DeepSeek, etc.
 - **Chat UI**: [Open WebUI](https://github.com/open-webui/open-webui), branded as PAI, served on `localhost:8080`
 
-The trade-off is speed — CPU inference on a laptop is 5–20 tokens/sec depending on the model and hardware. A 7B parameter model runs comfortably on 8 GB RAM. For faster inference, use a machine with more cores or AVX-512 support.
+The trade-off is speed, CPU inference on a laptop is 5-20 tokens/sec depending on the model and hardware. A 7B parameter model runs comfortably on 8 GB RAM. For faster inference, use a machine with more cores or AVX-512 support.
 
 ### Layer 4: Hardened Defaults
 
@@ -281,7 +281,7 @@ This is not a silver bullet. PAI raises the cost of surveillance significantly, 
 
 | Software | Purpose |
 |---|---|
-| [Ollama](https://ollama.com/) | Local LLM inference engine — runs Llama, Mistral, Phi, Gemma, etc. |
+| [Ollama](https://ollama.com/) | Local LLM inference engine: runs Llama, Mistral, Phi, Gemma, etc. |
 | Chat UI | [Open WebUI](https://github.com/open-webui/open-webui), branded as PAI, for conversing with Ollama models |
 | Firefox ESR | Privacy-focused web browser with hardened policies |
 | Thunar | Lightweight file manager |
@@ -292,8 +292,8 @@ This is not a silver bullet. PAI raises the cost of surveillance significantly, 
 
 | Software | Purpose |
 |---|---|
-| [Tor](https://www.torproject.org/) | Anonymous communication — transparent proxy mode |
-| [UFW](https://wiki.ubuntu.com/UncomplicatedFirewall) | Firewall — deny incoming by default |
+| [Tor](https://www.torproject.org/) | Anonymous communication: transparent proxy mode |
+| [UFW](https://wiki.ubuntu.com/UncomplicatedFirewall) | Firewall: deny incoming by default |
 | [macchanger](https://github.com/alobbs/macchanger) | MAC address randomization |
 | [WireGuard](https://www.wireguard.com/) | Modern VPN tunneling |
 | [GnuPG](https://gnupg.org/) | OpenPGP encryption and signing |
@@ -332,7 +332,7 @@ This is not a silver bullet. PAI raises the cost of surveillance significantly, 
 
 ## Try in a VM
 
-Want to kick the tires before flashing a USB? PAI boots fine in a virtual machine — handy for testing, demos, or development.
+Want to kick the tires before flashing a USB? PAI boots fine in a virtual machine, handy for testing, demos, or development.
 
 > **Note:** prebuilt ISOs are not published yet, so the ISO download links in this section have nothing to fetch. [Build from source](#build-from-source) first and use `output/live-image-amd64.hybrid.iso` wherever a step says "the PAI ISO".
 
@@ -345,7 +345,7 @@ Want to kick the tires before flashing a USB? PAI boots fine in a virtual machin
 3. Select **Boot from ISO** and pick the PAI ISO
 4. Recommended resources: **4 GB RAM**, **2+ CPU cores**
 5. Architecture: **x86_64** for the amd64 image (works on Intel Macs, and on Apple Silicon through emulation), or **ARM64** with the `arm64` image for native-speed virtualization on Apple Silicon
-6. Start the VM — PAI boots straight into Sway + the Chat UI
+6. Start the VM: PAI boots straight into Sway + the Chat UI
 
 > On Apple Silicon, x86_64 emulation is slower than native: fine for testing the UI, but AI inference will crawl. For faster inference on M-series, build and boot the ARM64 image from [arm64/](arm64/README.md) in UTM. Apple Silicon Macs cannot boot PAI from a USB stick, so a VM is the way to run it there.
 
@@ -369,10 +369,10 @@ qemu-system-x86_64 \
 
 ### VM caveats
 
-- **No MAC spoofing benefit** — the VM's virtual NIC is already isolated from your host
-- **Performance** — CPU-only inference is slow under emulation; expect 1–5 tokens/sec for 7B models
-- **Secure Boot** — disable it in the VM firmware if prompted
-- **Graphics** — Sway is configured to fall back to software rendering automatically if the VM has no GPU
+- **No MAC spoofing benefit**: the VM's virtual NIC is already isolated from your host
+- **Performance**: CPU-only inference is slow under emulation; expect 1-5 tokens/sec for 7B models
+- **Secure Boot**: disable it in the VM firmware if prompted
+- **Graphics**: Sway is configured to fall back to software rendering automatically if the VM has no GPU
 
 ---
 
@@ -436,7 +436,7 @@ diskutil eject /dev/diskN              # Safe to remove
 ### Method 4: Rufus (Windows)
 
 1. Get a PAI ISO ([build one](#build-from-source))
-2. Download [Rufus](https://rufus.ie/) (free, open-source, portable — no install needed)
+2. Download [Rufus](https://rufus.ie/) (free, open-source, portable: no install needed)
 3. Open Rufus → select your USB → select the ISO → click **START**
 4. Reboot, select USB from boot menu (F12/F2/DEL)
 
@@ -499,7 +499,7 @@ build.sh (runs inside container)
 └── Copy live-image-amd64.hybrid.iso and its .sha256 to /output
 ```
 
-### Build in the Cloud (Google Cloud — $300 free credits)
+### Build in the Cloud (Google Cloud, $300 free credits)
 
 Building the ISO on a laptop is slow and eats ~30 GB of disk. If you want to iterate on a **custom flavor** (extra packages, different desktop, pre-bundled models) without melting your machine, spin up a high-powered VM on Google Cloud, [new accounts get $300 in free credits](https://cloud.google.com/free), which goes a long way for builds.
 
@@ -540,7 +540,7 @@ See [docs/src/build-in-cloud.md](docs/src/build-in-cloud.md) for AWS/Azure equiv
 
 **Add a build hook**: Create `config/hooks/live/NNNN-description.hook.chroot` (must be executable)
 
-**Include files in the ISO**: Place them under `config/includes.chroot_after_packages/` — the directory structure maps 1:1 to the root filesystem:
+**Include files in the ISO**: Place them under `config/includes.chroot_after_packages/`: the directory structure maps 1:1 to the root filesystem:
 ```
 config/includes.chroot_after_packages/
 ├── etc/
@@ -652,13 +652,13 @@ ollama run llama3.1 "Explain quantum computing in simple terms"
 ## Roadmap
 
 - [x] **Persistent encrypted storage**: opt-in LUKS2 partition for saving models and chat history across sessions (in the source tree, not in the v0.1.0 release)
-- [ ] **GPU passthrough** — detect and use discrete GPU for faster inference when available
+- [ ] **GPU passthrough**: detect and use discrete GPU for faster inference when available
 - [x] **Model pre-bundling**: `llama3.2:1b` is baked into the image for instant offline use
 - [x] **Landing page**: [pai.direct](https://pai.direct) with OS detection and one-click flash instructions (Cloudflare Pages)
-- [ ] **GitHub Actions CI** — automated ISO builds on every tagged release
-- [ ] **Secure Boot support** — signed bootloader for machines with Secure Boot enabled
+- [ ] **GitHub Actions CI**: automated ISO builds on every tagged release
+- [ ] **Secure Boot support**: signed bootloader for machines with Secure Boot enabled
 - [x] **ARM64 build**: separate `arm64/` build tree (Apple Silicon through UTM, Raspberry Pi 4/5 experimental); a published, hosted ARM64 image is still pending
-- [ ] **i2p integration** — alternative anonymity network alongside Tor
+- [ ] **i2p integration**: alternative anonymity network alongside Tor
 - [x] **Voice input**: whisper.cpp is built into the image (hook `0650`); a polished UI for it is still open
 
 ---
@@ -700,7 +700,7 @@ PAI's source is public on GitHub, and contributions by pull request are welcome.
 
 Read the full contribution guide before opening a PR:
 
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** — dev setup, branching, commit style, PR checklist
+- **[CONTRIBUTING.md](CONTRIBUTING.md)**: dev setup, branching, commit style, PR checklist
 - **[Governance](docs/src/governance.md)**: decision-making, maintainership, funding
 - **[Maintainers](docs/src/MAINTAINERS.md)**: who maintains PAI
 
@@ -731,24 +731,24 @@ git push origin feat/my-change
 
 ### Why Debian 12?
 
-- **Stability** — Bookworm is a stable release with 5 years of security updates
-- **live-build toolchain** — first-class support for generating live ISOs
-- **Package ecosystem** — 59,000+ packages available via APT
-- **Track record** — Tails, Kali, and Parrot are all Debian-based for the same reasons
+- **Stability**: Bookworm is a stable release with 5 years of security updates
+- **live-build toolchain**: first-class support for generating live ISOs
+- **Package ecosystem**: 59,000+ packages available via APT
+- **Track record**: Tails, Kali, and Parrot are all Debian-based for the same reasons
 
 ### Why Sway?
 
-- **Wayland-native** — no X11 security issues (X11 allows any app to keylog any other app)
-- **Minimal footprint** — ~50 MB RAM vs ~300 MB for GNOME
-- **Tiling** — keyboard-driven workflow, no mouse needed
-- **i3-compatible config** — familiar to Linux power users
+- **Wayland-native**: no X11 security issues (X11 allows any app to keylog any other app)
+- **Minimal footprint**: ~50 MB RAM vs ~300 MB for GNOME
+- **Tiling**: keyboard-driven workflow, no mouse needed
+- **i3-compatible config**: familiar to Linux power users
 
 ### Why Ollama?
 
-- **Simple API** — `ollama pull model && ollama run model`
-- **GGUF support** — runs quantized models efficiently on CPU
-- **No dependencies** — single binary, no Python, no CUDA runtime
-- **Model library** — Llama, Mistral, Phi, Gemma, Qwen, CodeLlama, DeepSeek, and hundreds more
+- **Simple API**: `ollama pull model && ollama run model`
+- **GGUF support**: runs quantized models efficiently on CPU
+- **No dependencies**: single binary, no Python, no CUDA runtime
+- **Model library**: Llama, Mistral, Phi, Gemma, Qwen, CodeLlama, DeepSeek, and hundreds more
 
 ### Why Open WebUI?
 
@@ -777,7 +777,7 @@ A: Debian 12 (bookworm). The build containers use `debian:trixie-slim` as a host
 A: By default no: PAI is amnesic and everything is wiped on shutdown. The source tree includes opt-in LUKS2-encrypted persistence on a second USB stick (it saves Ollama models, Open WebUI chat history and saved Wi-Fi networks). The v0.1.0 release notes list persistence as not included, so build from source to get it. See [docs/src/persistence](docs/src/persistence/introduction.md).
 
 **Q: What AI models can I run?**
-A: Any model supported by Ollama — Llama 3.1, Mistral, Phi-3, Gemma, Qwen, DeepSeek, CodeLlama, and more. Use `ollama pull <model>` to download.
+A: Any model supported by Ollama, Llama 3.1, Mistral, Phi-3, Gemma, Qwen, DeepSeek, CodeLlama, and more. Use `ollama pull <model>` to download.
 
 **Q: How much RAM do I need for AI?**
 A: 4 GB minimum for small models (Phi-3 Mini). 8 GB for 7B parameter models. 16 GB+ for 13B+ models.
@@ -789,7 +789,7 @@ A: Not by default. PAI runs from the USB drive with writes held in RAM and does 
 A: On Intel Macs, yes: boot from USB with the Option key at startup. Apple Silicon Macs cannot boot it from USB, but the ARM64 image runs in a UTM virtual machine (see [Try in a VM](#try-in-a-vm) and [arm64/README.md](arm64/README.md)).
 
 **Q: Is this like Tails?**
-A: Similar philosophy — amnesic, live USB, privacy-focused. But PAI's primary goal is **private local AI**, not anonymous browsing. PAI includes Tor as opt-in; Tails routes everything through Tor by default.
+A: Similar philosophy, amnesic, live USB, privacy-focused. But PAI's primary goal is **private local AI**, not anonymous browsing. PAI includes Tor as opt-in; Tails routes everything through Tor by default.
 
 **Q: Can I install PAI permanently on a hard drive?**
 A: Not currently. PAI is designed as a live system. Persistent installation may be supported in the future.
@@ -803,9 +803,9 @@ A: Portability and amnesia. PAI leaves no trace on the machine, requires no inst
 
 PAI's promises around security, privacy, and intended use live in three documents:
 
-- [SECURITY.md](SECURITY.md) — supported versions, vulnerability reporting, known weaknesses.
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute code, docs, and translations.
+- [SECURITY.md](SECURITY.md): supported versions, vulnerability reporting, known weaknesses.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): community standards.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute code, docs, and translations.
 
 ---
 
