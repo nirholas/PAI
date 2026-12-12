@@ -20,22 +20,22 @@
     "test": "node tests/og-render.mjs && node tests/sha256-test.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.2",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.2",
-    "@resvg/resvg-wasm": "2.4.1",
-    "@tailwindcss/vite": "^4.2.2",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@resvg/resvg-wasm": "2.6.2",
+    "@tailwindcss/vite": "^4.3.5",
     "@vercel/og": "^1.0.3",
-    "astro": "^7.4.12",
-    "satori": "0.33.5",
+    "astro": "^7.4.14",
+    "satori": "0.64.3",
     "tailwindcss": "^4.2.2"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.58.2",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.58.2",
-    "eslint": "^10.2.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-astro": "^1.7.0",
-    "prettier": "^3.8.3",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^0.14.1"
   },
   "overrides": {
